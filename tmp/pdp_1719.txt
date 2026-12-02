@@ -1,0 +1,26 @@
+<!-- Caskade 1719 PDP компакт -->
+<style id="cs-pdp1719">
+@media (max-width:767px){
+html.cs2 .product__block--gallery{margin-bottom:10px!important}
+html.cs2 .product__block--header{margin-bottom:14px!important}
+html.cs2 .product-meta{margin:6px 0 0!important;display:flex!important;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+html.cs2 .product-meta__item{white-space:nowrap!important;margin:0!important;display:flex!important;gap:5px;align-items:baseline}
+html.cs2 .product-meta__reviews{margin:0!important}
+html.cs2 .product__block--modifications{margin-bottom:14px!important}
+html.cs2 .product__block--modifications form{display:flex!important;flex-direction:column!important;gap:14px!important}
+html.cs2 .product__block--modifications .modification{margin:0!important}
+html.cs2 .product__block--modifications .modification:has(input[data-prop="volume"]){order:-1}
+html.cs2 .modification:has(input[data-prop="color"]):not(:has(.modification__list > :nth-child(2))){display:none!important}
+html.cs2 .modification:has(input[data-prop="color"]) .modification__item{width:44px!important;height:44px!important;margin-right:8px!important}
+html.cs2 .modification__head{margin-bottom:8px!important}
+html.cs2 .cs-model{margin-top:8px!important}
+}
+</style>
+<script>(function(){if(window.__csCol)return;window.__csCol=1;var D=document;
+function run(){try{var m=[].slice.call(D.querySelectorAll('.product__block--modifications .modification')).filter(function(x){return x.querySelector('input[data-prop="color"]')})[0];
+var meta=D.querySelector('.product-meta');if(!m||!meta||meta.querySelector('.cs-col'))return;
+var it=m.querySelectorAll('.modification__list > .modification__item');if(it.length!==1)return;
+var t=(it[0].getAttribute('title')||'').trim();if(!t||/мульти|multi|різнокол|разноцв|кольоров/i.test(t))return;
+var s=D.createElement('div');s.className='product-meta__item cs-col';s.innerHTML='<span class="product-meta__label">'+(/\/ru\//.test(location.pathname)?'Цвет:':'Колір:')+'</span> <span>'+t.replace(/</g,'')+'</span>';meta.appendChild(s);}catch(e){}}
+if(D.readyState!=='loading')run();else D.addEventListener('DOMContentLoaded',run);})();</script>
+<!-- /Caskade 1719 -->
