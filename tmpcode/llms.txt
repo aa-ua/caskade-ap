@@ -1,0 +1,72 @@
+# Caskade Store
+> Caskade Store — магазин брендового одягу, взуття та аксесуарів у Дніпрі (ТЦ «Вавілон», Сонячна набережна, 2) та інтернет-магазин caskade-store.com.ua з доставкою Новою поштою по всій Україні. Найбільший вибір — Stone Island, C.P. Company та кросівки Premiata. Також Patagonia, Carhartt, Louis Vuitton, Nike, Stussy, Dior, Coach, Jordan, Lacoste, Manto, Moncler, Goyard, Nike ACG, Adidas та інші — усього 89 брендів, понад 1700 моделей. Сайт українською та російською.
+
+## Коротко
+- Магазин у Дніпрі + онлайн-замовлення з доставкою в будь-яке місто України: Київ, Львів, Одеса, Харків, Запоріжжя, Вінниця, Полтава, Черкаси, Житомир, Чернігів, Суми, Рівне, Луцьк, Тернопіль, Івано-Франківськ, Ужгород, Чернівці, Хмельницький, Кропивницький, Миколаїв, Херсон, Кривий Ріг, Камʼянське, Павлоград, Нікополь та інші.
+- Спеціалізація: Stone Island і C.P. Company — куртки, овершоти, вітрівки, жилетки, худі, зіп-худі, світшоти, светри, штани карго, шорти, футболки, шапки, кепки, сумки та месенджери. Кросівки Premiata.
+- Майже всі речі унісекс; є окремий жіночий розділ і дитячий розділ Junior.
+- Рейтинг магазину в Google Картах — 4,9.
+- Як нас шукають: «Stone Island Україна», «Stone Island Київ», «стонік», «стон айленд», «стоун айленд», «C.P. Company Україна», «сіпі компані», «си пи компани», «Premiata кросівки», «преміата», «брендовий одяг Дніпро», «Caskade», «Каскад магазин».
+
+## Адреса і контакти
+- Адреса: Дніпро, Сонячна набережна, 2, ТЦ «Вавілон».
+- Графік: щодня 9:00–21:00, без вихідних.
+- Телефон: +380 66 241 15 21.
+- Telegram: @caskade01 — найшвидше відповідаємо тут: розмір, наявність, фото.
+- Контакти і мапа: https://caskade-store.com.ua/kontaktna-informatsiya/
+
+## Доставка і оплата (вся Україна)
+- Доставка Новою поштою по всій Україні, 1–3 дні. Речі під замовлення — 3–20 днів.
+- Оплата: накладений платіж з передоплатою 200 ₴, або повна оплата без передоплати (з комісією Нової пошти).
+- У Дніпрі можна приміряти і купити в магазині.
+- Детально: https://caskade-store.com.ua/oplata-i-dostavka/
+
+## Обмін і повернення
+- 14 днів від дня купівлі; річ без слідів носіння, в повній комплектації.
+- Детально: https://caskade-store.com.ua/obmin-ta-povernennya/
+
+## Розміри
+- Одяг: XS–3XL. Якщо потрібного розміру немає в наявності — привеземо під замовлення за тією ж ціною.
+- Кросівки: 36–45.
+- Не впевнені в розмірі — напишіть у Telegram @caskade01, підкажемо за замірами.
+
+## Головні бренди
+- Stone Island — https://caskade-store.com.ua/stone-island/
+- C.P. Company — https://caskade-store.com.ua/c.p.-company/
+- Patagonia — https://caskade-store.com.ua/patagonia/
+- Carhartt — https://caskade-store.com.ua/carhartt/
+- Louis Vuitton — https://caskade-store.com.ua/katalog/search/?q=Louis%20Vuitton
+- Nike — https://caskade-store.com.ua/nike/
+- Premiata — https://caskade-store.com.ua/premiata/
+- Stussy — https://caskade-store.com.ua/stussy/
+- Dior — https://caskade-store.com.ua/dior/
+- Coach — https://caskade-store.com.ua/coach/
+- Jordan — https://caskade-store.com.ua/katalog/search/?q=Jordan
+- Lacoste — https://caskade-store.com.ua/katalog/search/?q=Lacoste
+- Manto — https://caskade-store.com.ua/manto/
+- Moncler — https://caskade-store.com.ua/moncler/
+- Goyard — https://caskade-store.com.ua/goyard/
+- Nike ACG — https://caskade-store.com.ua/nike-acg/
+- Adidas — https://caskade-store.com.ua/katalog/search/?q=Adidas
+- New Balance — https://caskade-store.com.ua/new-balance/
+- Arc'teryx — https://caskade-store.com.ua/arcteryx/
+- The North Face — https://caskade-store.com.ua/katalog/search/?q=The%20North%20Face
+- Off-White — https://caskade-store.com.ua/off-white/
+- Dickies — https://caskade-store.com.ua/dickies/
+- Guess — https://caskade-store.com.ua/guess/
+- Chanel — https://caskade-store.com.ua/katalog/search/?q=Chanel
+- Calvin Klein — https://caskade-store.com.ua/katalog/search/?q=Calvin%20Klein
+- Усі 89 брендів (одяг, взуття, аксесуари, парфуми) — у повній версії: https://caskade-store.com.ua/llms-full.txt
+
+## Каталог
+- Одяг: Куртки https://caskade-store.com.ua/cholovichyi-odiah/kurtky/ · Зимові куртки https://caskade-store.com.ua/cholovichyi-odiah/zymovi-kurtky/ · Демісезонні куртки https://caskade-store.com.ua/cholovichyi-odiah/demisezonni-kurtky/ · Вітрівки https://caskade-store.com.ua/cholovichyi-odiah/vitrivky/ · Овершоти https://caskade-store.com.ua/cholovichyi-odiah/overshoty/ · Анораки https://caskade-store.com.ua/anoraky/ · Джинсові куртки https://caskade-store.com.ua/dzhynsovi-kurtky/ · Жилетки https://caskade-store.com.ua/cholovichyi-odiah/zhyletky/ · Кофти https://caskade-store.com.ua/cholovichyi-odiah/kofty/ · Худі https://caskade-store.com.ua/cholovichyi-odiah/khudi/ · Зіп-худі https://caskade-store.com.ua/cholovichyi-odiah/zip-khudi/ · Світшоти https://caskade-store.com.ua/cholovichyi-odiah/svitshoty/ · Зіп-світшоти https://caskade-store.com.ua/cholovichyi-odiah/zip-svitshoty/ · Олімпійки https://caskade-store.com.ua/cholovichyi-odiah/olimpiiky/ · Худі на флісі https://caskade-store.com.ua/khudi-na-flisi/ · Зіп-худі на флісі https://caskade-store.com.ua/zip-khudi-na-flisi/ · Світшоти на флісі https://caskade-store.com.ua/svitshoty-na-flisi/ · Зіп-світшоти на флісі https://caskade-store.com.ua/zip-svitshoty-na-flisi/ · Светри https://caskade-store.com.ua/cholovichyi-odiah/svetry/ · Штани https://caskade-store.com.ua/cholovichyi-odiah/shtany/ · Штани карго https://caskade-store.com.ua/cholovichyi-odiah/shtany-karho/ · Штани нейлонові https://caskade-store.com.ua/cholovichyi-odiah/neilonovi-shtany/ · Штани спортивні https://caskade-store.com.ua/cholovichyi-odiah/sportyvni-shtany/ · Штани зимові https://caskade-store.com.ua/shtany-zymovi/ · Джинси https://caskade-store.com.ua/cholovichyi-odiah/dzhynsy/ · Футболки https://caskade-store.com.ua/cholovichyi-odiah/futbolky/ · Поло https://caskade-store.com.ua/polo/ · Сорочки https://caskade-store.com.ua/cholovichi-sorochky/ · Майки https://caskade-store.com.ua/maiky/ · Шорти https://caskade-store.com.ua/cholovichyi-odiah/shorty/ · Шорти нейлонові https://caskade-store.com.ua/shorty-neilonovi/ · Шорти карго https://caskade-store.com.ua/shorty-karho/ · Шорти тканинні https://caskade-store.com.ua/shorty-tkanynni/ · Шорти джинсові https://caskade-store.com.ua/dzhynsovi-shorty/
+- Жіночий одяг: Усе для дівчат https://caskade-store.com.ua/zhinochyi-odiah/ · Куртки https://caskade-store.com.ua/zhinochyi-odiah/kurtky/ · Кофти https://caskade-store.com.ua/zhinochyi-odiah/kofty/ · Штани https://caskade-store.com.ua/zhinochyi-odiah/shtany/ · Светри https://caskade-store.com.ua/zhinochyi-odiah/svetry/ · Жилетки https://caskade-store.com.ua/zhinochyi-odiah/zhylety/ · Футболки https://caskade-store.com.ua/zhinochyi-odiah/futbolky/ · Аксесуари https://caskade-store.com.ua/zhinochyi-odiah/aksesuary/ · Головні убори https://caskade-store.com.ua/zhinochyi-odiah/holovni-ubory/
+- Дитяче: Junior https://caskade-store.com.ua/junior/
+- Взуття: Кросівки https://caskade-store.com.ua/vzuttia/krosivky/ · Капці https://caskade-store.com.ua/vzuttia/kaptsi/
+- Головні убори: Шапки https://caskade-store.com.ua/holovni-ubory/hapku/ · Кепки https://caskade-store.com.ua/holovni-ubory/kepku/ · Панами https://caskade-store.com.ua/holovni-ubory/panamy/
+- Аксесуари: Сумки та месенджери https://caskade-store.com.ua/sumky-ta-mesendzhery/ · Рюкзаки https://caskade-store.com.ua/aksesuary/riukzaky/ · Гаманці https://caskade-store.com.ua/aksesuary/hamantsi/ · Ремені https://caskade-store.com.ua/aksesuary/remeni/ · Шарфи https://caskade-store.com.ua/aksesuary/sharfy/ · Рукавиці https://caskade-store.com.ua/aksesuary/rukavytsi/ · Окуляри https://caskade-store.com.ua/aksesuary/okuliary/ · Шкарпетки https://caskade-store.com.ua/aksesuary/shkarpetky/ · Чохли для телефонів https://caskade-store.com.ua/aksesuary/chokhly/ · Патчі https://caskade-store.com.ua/aksesuary/patchi/ · Лінзи https://caskade-store.com.ua/aksesuary/linzy/ · Набори https://caskade-store.com.ua/nabory/ · Парфуми https://caskade-store.com.ua/aksesuary/parfiumy/
+- Інше: Готові образи https://caskade-store.com.ua/hotovi-obrazy/ · Знижки (SALE) https://caskade-store.com.ua/sale/ · Відгуки покупців https://caskade-store.com.ua/vidhuky-pro-mahazyn/
+- Версія сайту російською: https://caskade-store.com.ua/ru/ (ті самі адреси з /ru/ на початку)
+
+## Повна версія
+- [llms-full.txt](https://caskade-store.com.ua/llms-full.txt): усі бренди, розділи, питання й відповіді українською, російською та англійською, і всі 1416 моделей з описами та посиланнями.
