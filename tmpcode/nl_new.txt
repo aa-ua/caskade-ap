@@ -1,0 +1,25 @@
+ function normLogo(img){
+  var src = img.getAttribute('src'), A = mob ? 2300 : 4000, HMAX = mob ? 42 : 58, WMAX = mob ? 120 : 170;
+  function size(r, data){ var h = Math.sqrt(A / r), w = h * r; if (h > HMAX) { h = HMAX; w = h * r; } if (w > WMAX) { w = WMAX; h = w / r; } if (data) img.src = data; img.style.height = Math.round(h) + 'px'; img.style.width = Math.round(w) + 'px'; }
+  function go(){
+   if (LOGO[src]) { size(LOGO[src].r, LOGO[src].d); return; }
+   var ck = 'csLogo3:' + src;
+   try { var sv = localStorage.getItem(ck); if (sv) { sv = JSON.parse(sv); LOGO[src] = sv; size(sv.r, sv.d); return; } } catch(e) {}
+   try {
+    var W0 = img.naturalWidth, H0 = img.naturalHeight; if (!W0 || !H0) return;
+    var s = Math.min(1, 320 / Math.max(W0, H0)), W = Math.max(1, Math.round(W0 * s)), H1 = Math.max(1, Math.round(H0 * s));
+    var c = D.createElement('canvas'); c.width = W; c.height = H1; var x = c.getContext('2d'); x.drawImage(img, 0, 0, W, H1);
+    var px = x.getImageData(0, 0, W, H1).data, x0 = W, y0 = H1, x1 = -1, y1 = -1;
+    for (var y = 0; y < H1; y++) for (var i = 0; i < W; i++) { var k = (y * W + i) * 4; if (px[k + 3] > 24 && (px[k] + px[k + 1] + px[k + 2]) < 705) { if (i < x0) x0 = i; if (i > x1) x1 = i; if (y < y0) y0 = y; if (y > y1) y1 = y; } }
+    if (x1 < x0) { LOGO[src] = {r: W0 / H0}; size(W0 / H0); return; }
+    var fx = W0 / W, fy = H0 / H1, sx = Math.max(0, Math.floor(x0 * fx)), sy = Math.max(0, Math.floor(y0 * fy)), sw = Math.min(W0 - sx, Math.ceil((x1 - x0 + 1) * fx)), sh = Math.min(H0 - sy, Math.ceil((y1 - y0 + 1) * fy));
+    var r = sw / sh, oh = Math.min(sh, HMAX * 3), ow = Math.round(oh * r); if (ow > WMAX * 3) { ow = WMAX * 3; oh = Math.max(1, Math.round(ow / r)); }
+    var c2 = D.createElement('canvas'); c2.width = ow; c2.height = oh; c2.getContext('2d').drawImage(img, sx, sy, sw, sh, 0, 0, ow, oh);
+    var dt = c2.toDataURL('image/webp', 0.92); if (dt.indexOf('data:image/webp') !== 0) dt = c2.toDataURL('image/png');
+    LOGO[src] = {r: r, d: dt}; size(r, dt);
+    try { localStorage.setItem(ck, JSON.stringify(LOGO[src])); } catch(e) {}
+   } catch(e) { size(img.naturalWidth / img.naturalHeight || 3); }
+  }
+  img.loading = 'eager';
+  if (img.complete && img.naturalWidth) go(); else img.addEventListener('load', go, {once: true});
+ }
