@@ -61,7 +61,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.
 #legend i{display:inline-block;width:8px;height:8px;border-radius:2px;margin-right:5px}
 #panel{position:fixed;right:0;top:48px;bottom:0;width:440px;max-width:100%;background:#0f1216;border-left:1px solid var(--ln2);z-index:20;transform:translateX(100%);transition:transform .18s;overflow-y:auto;padding:18px 18px 40px}
 #panel.on{transform:none}
-#panel .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+#panel .x{position:sticky;top:0;float:right;margin:-8px -6px 6px 8px;background:#232831;border:1px solid var(--ln2);border-radius:6px;color:var(--tx);font-size:13px;font-weight:600;padding:7px 12px;cursor:pointer;z-index:2}#panel .x:hover{border-color:var(--tx)}
 #panel h2{margin:0 26px 2px 0;font-size:17px;font-weight:600}
 .b-sum{background:#12161c;border-color:#3a4350}.b-sum h4{color:var(--tx)}
 .rsn{display:grid;gap:4px;margin-top:6px}.rsn div{display:grid;grid-template-columns:1fr 90px 26px;gap:8px;align-items:center;font-size:12.5px}.rsn i{display:block;height:7px;border-radius:3px;background:var(--no)}.rsn b{text-align:right;font-weight:600}
@@ -70,6 +70,7 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.
 details.dt{margin:12px 0;border:1px solid var(--ln2);border-radius:8px;padding:0 12px}details.dt summary{cursor:pointer;padding:10px 0;font-weight:600}details.dt[open]{padding-bottom:10px}
 .flt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.flt button{background:var(--n);border:1px solid var(--ln2);color:var(--tx);border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}.flt button.on{border-color:var(--tx);background:#232831}
 .kr{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;margin:4px 0;cursor:pointer}.kr:hover{border-color:var(--ln2)}
+.fold{display:block;width:100%;margin:14px 0 4px;background:#232831;border:1px solid var(--ln2);border-radius:6px;color:var(--tx);padding:9px;font-weight:600;cursor:pointer}.fold:hover{border-color:var(--tx)}
 .crumb{font:10.5px var(--mono);color:var(--mut);margin-bottom:12px}
 .sec{font:600 10.5px var(--mono);color:var(--mut);letter-spacing:.6px;text-transform:uppercase;margin:18px 0 6px}
 .box{border-radius:8px;padding:10px 12px;margin:8px 0;border:1px solid}
@@ -110,7 +111,7 @@ img.ex{max-width:100%;border-radius:6px;margin-top:10px}
 <div id="legend"><span><i style="background:var(--ok)"></i>работает</span><span><i style="background:var(--no)"></i>не работает</span><span><i style="background:var(--test)"></i>проверяем</span><span>тяни мышью · колесо — масштаб · клик — раскрыть</span></div>
 <div id="ctrl"><button id="zi">＋</button><button id="zo">－</button><button id="fit">Вписать</button><button id="ex">Развернуть всё</button><button id="cp">Заметки → Claude</button></div>
 <div id="mini"><canvas id="mc" width="400" height="260"></canvas></div>
-<div id="panel"><button class="x" id="px">×</button><div id="pc"></div></div>
+<div id="panel"><button class="x" id="px">✕ Закрыть</button><div id="pc"></div></div>
 <div id="page"><div class="in" id="pg"></div></div>
 <script>
 const $=s=>document.querySelector(s);
@@ -165,7 +166,16 @@ function nodeLines(n,k){const t=k==='det'?(n.tries||[]):tries(n.id),c=cnt(t);let
  return h}
 let flat=[];
 function collect(v,d){v.d=d;flat.push(v);v.ch.forEach(c=>collect(c,d+1))}
-function layout(v,x,lv){if(!v.ch.length){v.x=x.v;x.v+=NW+GX}else{v.ch.forEach(c=>layout(c,x,lv));const a=v.ch[0].x,b=v.ch[v.ch.length-1].x;v.x=(a+b)/2;if(v.x<x.v-NW-GX&&false)v.x=x.v}v.y=lv[v.d]}
+const IND=26,SG=12;
+function stackH(v){return v.h+(v.ch.length?SG+6+v.ch.reduce((a,c)=>a+c.h+SG,0):0)}
+function placeDet(v,x,y){v.x=x;v.y=y;let yy=v.y+v.h+SG+6;v.ch.forEach(c=>{c.x=v.x+IND;c.y=yy;c.stk=1;yy+=c.h+SG})}
+const COLS=4;
+function layout(v,x,lv){v.y=lv[v.d];
+ if(v.k==='grp'&&v.ch.length&&v.ch.every(c=>c.k==='det')){const n=v.ch.length,cols=Math.min(COLS,n),gw=cols*(NW+GX)-GX,x0=x.v;let y=v.y+v.h+GY;
+  for(let r=0;r*cols<n;r++){const row=v.ch.slice(r*cols,r*cols+cols);row.forEach((c,i)=>placeDet(c,x0+i*(NW+GX),y));y+=Math.max(...row.map(stackH))+GY*0.8}
+  v.x=x0+(gw-NW)/2;x.v+=gw+GX;return}
+ if(v.k==='det'||!v.ch.length){v.x=x.v;x.v+=NW+GX;if(v.k==='det')placeDet(v,v.x,v.y);return}
+ v.ch.forEach(c=>layout(c,x,lv));const a=v.ch[0].x,b=v.ch[v.ch.length-1].x;v.x=(a+b)/2}
 const short=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s};
 const BIG=['root','cat','grp','det'];
 function timeline(t){const days=byDay(t).slice(-14);if(!days.length)return'';const mx=Math.max(...days.map(d=>d.w+d.f+d.o),1);
@@ -176,7 +186,7 @@ function draw(){flat=[];const R=build(D.nodes.find(n=>n.id==='root'));collect(R,
  flat.forEach(v=>{const e=document.createElement('div');e.className='nd k-'+v.k+(sel===v.id?' sel':'');e.style.left=v.x+'px';e.style.top=v.y+'px';e.style.minHeight=NH+'px';e.style.setProperty('--c',`var(${KC[v.k]})`);e.dataset.id=v.id;
   let cntt='',sb='',tl='';const n=v.src;
   let lines='';
-  if(BIG.includes(v.k)){lines=v.k==='root'?'':nodeLines(n,v.k);if(v.k!=='root'&&!open.has(n.id)&&(kids(n.id).length||n.recipe))lines+=`<div class="ln" style="color:var(--c)">▾ нажмите — раскрыть</div>`}
+  if(BIG.includes(v.k)){lines=v.k==='root'?'':nodeLines(n,v.k);if(v.k!=='root'&&!open.has(n.id)&&(kids(n.id).length||n.recipe))lines+=`<div class="ln" style="color:var(--c)">▾ нажмите — раскрыть</div>`;else if(v.k!=='root'&&open.has(n.id))lines+=`<div class="ln" style="color:var(--mut)">▴ нажмите ещё раз — свернуть</div>`}
   if(v.k==='ok'){const ws=(n.tries||[]).filter(x=>x.r==='win');const w=lastOf(n.tries||[],'win');sb=ws.length?`сработал ${ws.length} раз · последний ${dd(w.d)} · ${esc(w.mdl||'модель не записана')}`:'взят из ваших правил, ещё не проверяли'}
   if(v.k==='no'){const m=(String(v.t).match(/\(([^)]*\d{3,4}[^)]*)\)/)||[])[1];sb=m?`видно на карточках: ${esc(m)}`:''}
   if(v.k==='test'){sb='ждёт вашей оценки на «Решениях»'}
@@ -185,12 +195,13 @@ function draw(){flat=[];const R=build(D.nodes.find(n=>n.id==='root'));collect(R,
   frag.appendChild(e)});
  W.appendChild(frag);
  const els={};W.querySelectorAll('.nd').forEach(e=>{els[e.dataset.id]=e;const v=flat.find(q=>q.id===e.dataset.id);v.h=e.offsetHeight});
- const lh=[];flat.forEach(v=>{lh[v.d]=Math.max(lh[v.d]||0,v.h)});const lv=[0];for(let i=1;i<lh.length;i++)lv[i]=lv[i-1]+lh[i-1]+GY;
- layout(R,{v:0},lv);flat.forEach(v=>{const e=els[v.id];e.style.left=v.x+'px';e.style.top=v.y+'px'});
+ const lh=[];flat.forEach(v=>{if(['ok','no','test','det'].includes(v.k))return;lh[v.d]=Math.max(lh[v.d]||0,v.h)});const lv=[0];for(let i=1;i<lh.length;i++)lv[i]=lv[i-1]+lh[i-1]+GY;
+ layout(R,{v:0},lv);flat.forEach(v=>{const e=els[v.id];e.style.left=v.x+'px';e.style.top=v.y+'px';if(v.stk)e.style.width=(NW-IND+30)+'px'});
  let paths='';const neutral=cssv('--ln2');
- flat.forEach(v=>v.ch.forEach(c=>{const x1=v.x+NW/2,y1=v.y+v.h,x2=c.x+NW/2,y2=c.y,my=(y1+y2)/2;
-  const col=['ok','no','test'].includes(c.k)?cssv(KC[c.k]):neutral;
-  paths+=`<path class="ed ${c.k==='ok'?'flow':''}" stroke="${col}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}"/>`}));
+ flat.forEach(v=>v.ch.forEach(c=>{const col=['ok','no','test'].includes(c.k)?cssv(KC[c.k]):neutral;
+  if(c.stk){const x1=v.x+12,y1=v.y+v.h,y2=c.y+22;paths+=`<path class="ed ${c.k==='ok'?'flow':''}" stroke="${col}" d="M${x1},${y1} V${y2-8} Q${x1},${y2} ${x1+8},${y2} H${c.x}"/>`;return}
+  const x1=v.x+NW/2,y1=v.y+v.h,x2=c.x+NW/2,y2=c.y,my=(y1+y2)/2;
+  paths+=`<path class="ed" stroke="${col}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}"/>`}));
  const maxX=Math.max(...flat.map(v=>v.x))+NW+40,maxY=Math.max(...flat.map(v=>v.y+v.h))+40;
  const S=$('#edges');S.setAttribute('width',maxX);S.setAttribute('height',maxY);S.innerHTML=paths;
  W.style.width=maxX+'px';W.style.height=maxY+'px';miniView()}
@@ -214,12 +225,17 @@ vp.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(
  if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=vp.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved+=10;return}
  const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);cam.x+=dx;cam.y+=dy;last={x:e.clientX,y:e.clientY};apply()});
 const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)vp.classList.remove('drag');
- if(moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const nd=el&&el.closest('.nd');if(nd)clickNode(nd.dataset.id,!!el.closest('.pt'))}};
+ if(moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const nd=el&&el.closest('.nd');if(nd)clickNode(nd.dataset.id,!!el.closest('.pt'));else closePanel()}};
 vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();
  if(e.ctrlKey||e.deltaMode||Math.abs(e.deltaY)>=40&&!e.deltaX)zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top);else{cam.x-=e.deltaX;cam.y-=e.deltaY;apply()}},{passive:false});
+function closeTree(id){open.delete(id);kids(id).forEach(k=>closeTree(k.id))}
+function centerOn(id){const v=flat.find(q=>q.id===id);if(!v)return;const r=$('#vp').getBoundingClientRect();const pw=$('#panel').classList.contains('on')&&r.width>760?440:0;cam.x=(r.width-pw)/2-(v.x+NW/2)*cam.s;cam.y=Math.min(140,r.height*.25)-v.y*cam.s;apply()}
+function closePanel(){$('#panel').classList.remove('on');sel=null;document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'))}
 function clickNode(id,toggleOnly){const base=id.split('~')[0];const n=D.nodes.find(x=>x.id===base);const k=kindOf(n);
- if(!id.includes('~')){if(k!=='det'||toggleOnly||!open.has(id)){open.has(id)?open.delete(id):open.add(id);draw()}if(k==='root')return}
+ if(!id.includes('~')){if(k==='root'){closePanel();return}
+  if(open.has(id)){closeTree(id);if(sel===id)closePanel();draw();return}
+  kids(n.parent).forEach(sb=>{if(sb.id!==id)closeTree(sb.id)});open.add(id);sel=id;draw();showPanel(n);centerOn(id);return}
  sel=id;document.querySelectorAll('.nd').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));showPanel(n)}
 function crumb(n){const a=[];let c=n;while(c){a.unshift(c.title);c=D.nodes.find(x=>x.id===c.parent)}return a.join(' → ')}
 let pf='all',ps='new';
@@ -235,13 +251,13 @@ function showPanel(n){const k=kindOf(n),t=k==='det'?(n.tries||[]):tries(n.id),c=
   if(ks.length)h+=`<div class="sec">Где больше всего неудач</div>${ks.map(o=>`<div class="kr" data-go="${esc(o.x.id)}"><span>${esc(o.x.title)}</span><span class="mut">✓${o.cc.w} ✕${o.cc.f} · ${pc(o.cc.w,o.cc.n)}%</span></div>`).join('')}`}
  const days=byDay(t);if(days.length)h+=`<details class="dt"><summary>По дням — видно, если GPT стал хуже (${days.length} дн.)</summary><div class="days">${days.slice().reverse().map(d=>{const tot=d.w+d.f+d.o;return`<span>${dd(d.d)}</span><div class="bar"><span style="width:${100*d.w/tot}%;background:var(--ok)"></span><span style="width:${100*d.f/tot}%;background:var(--no)"></span><span style="width:${100*d.o/tot}%;background:var(--mut2)"></span></div><span>✓${d.w} ✕${d.f} · ${esc([...d.mdl].join(', ')||'—')}</span>`}).join('')}</div></details>`;
  if(t.length)h+=`<details class="dt" id="exd"><summary>Примеры — все попытки (${t.length})</summary><div class="flt">${[['all','Все'],['win','Удачные'],['fail','Неудачные'],['part','Частично']].map(([v,l])=>`<button data-pf="${v}" class="${pf===v?'on':''}">${l}</button>`).join('')}<span style="flex:1"></span>${[['new','Новые'],['old','Старые']].map(([v,l])=>`<button data-ps="${v}" class="${ps===v?'on':''}">${l}</button>`).join('')}</div><div id="exl"></div></details>`;
- h+=`<div class="sec">Ваша заметка к этой ветке</div><textarea id="nt" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
+ h+=`<button class="fold" data-fold="${esc(n.id)}">▴ Свернуть эту ветку и закрыть панель</button><div class="sec">Ваша заметка к этой ветке</div><textarea id="nt" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
  $('#pc').innerHTML=h;$('#panel').classList.add('on');$('#panel').scrollTop=0;$('#nt').oninput=e=>setNote(n.id,e.target.value);
  const exl=()=>{const el=$('#exl');if(!el)return;let a=srt(t);if(ps==='new')a.reverse();if(pf!=='all')a=a.filter(x=>x.r===pf);
   el.innerHTML=a.length?a.map(x=>`<div class="tr"><div>${RI[x.r]||''} <b>${esc(x.art)}</b> <span class="mut">· ${dd(x.d)} · №${esc(x.card)} · ${esc(x.mdl||'модель не записана')}</span></div><div class="mut">${esc(x.m)}</div>${x.a?`<div class="ta">«${esc(x.a)}»</div>`:''}</div>`).join(''):'<div class="mut" style="padding:8px 0">Нет таких попыток.</div>';
   document.querySelectorAll('#pc [data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));document.querySelectorAll('#pc [data-ps]').forEach(b=>b.classList.toggle('on',b.dataset.ps===ps))};
- exl();$('#pc').onclick=e=>{const b=e.target.closest('[data-pf],[data-ps],[data-go]');if(!b)return;if(b.dataset.go){const x=D.nodes.find(q=>q.id===b.dataset.go);let p=x;while(p){open.add(p.id);p=D.nodes.find(q=>q.id===p.parent)}draw();sel=x.id;showPanel(x);return}if(b.dataset.pf)pf=b.dataset.pf;if(b.dataset.ps)ps=b.dataset.ps;exl()}}
-$('#px').onclick=()=>{$('#panel').classList.remove('on');sel=null;document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'))};
+ exl();$('#pc').onclick=e=>{const fb=e.target.closest('[data-fold]');if(fb){closeTree(fb.dataset.fold);closePanel();draw();return}const b=e.target.closest('[data-pf],[data-ps],[data-go]');if(!b)return;if(b.dataset.go){const x=D.nodes.find(q=>q.id===b.dataset.go);let p=x;while(p){open.add(p.id);p=D.nodes.find(q=>q.id===p.parent)}draw();sel=x.id;showPanel(x);return}if(b.dataset.pf)pf=b.dataset.pf;if(b.dataset.ps)ps=b.dataset.ps;exl()}}
+$('#px').onclick=closePanel;document.addEventListener('keydown',e=>{if(e.key==='Escape')closePanel()});
 $('#zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
 $('#zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
 $('#fit').onclick=fit;
@@ -287,7 +303,7 @@ ${G.tpl.map((t,i)=>`<div class="card"><h3>${i+1}. ${esc(t.name)}</h3><div class=
  const dl=$('#dlb');if(dl&&!location.hostname.endsWith('github.io'))dl.style.display='none';if(dl)dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([aiBrief()],{type:'text/plain'}));a.download='Инструкция_генерация_фото_Caskade.txt';a.click()}}
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;
  const c=cnt(tries('root'));$('#st').innerHTML=`<span><b>${c.n}</b> попыток</span><span><b style="color:var(--ok)">${c.w}</b> да</span><span><b style="color:var(--no)">${c.f}</b> переделки</span><span>обновлено <b>${esc(d.updated)}</b></span>`;
- ['root','shop','any','jk'].forEach(x=>open.add(x));menu();draw();fit()}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:20px">Не загрузилось: '+esc(e)+'</p>')});
+ ['root','shop'].forEach(x=>open.add(x));menu();draw();fit()}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:20px">Не загрузилось: '+esc(e)+'</p>')});
 addEventListener('resize',()=>D&&fit());
 if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
