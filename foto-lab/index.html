@@ -2,132 +2,184 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="robots" content="noindex,nofollow">
 <title>Лаборатория генерации фото — Caskade</title>
 <link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#101418">
+<meta name="theme-color" content="#0e1116">
 <style>
-:root{--ink:#101418;--paper:#f4f2ec;--line:#c9c4b6;--win:#1d7a46;--winb:#e3f1e8;--fail:#b3261e;--failb:#f8e4e1;--wait:#9a6b00;--waitb:#fbf0d4;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+:root{--bg:#0e1116;--card:#171c23;--card2:#1e252e;--line:#2a323d;--tx:#e8ecf1;--mut:#8b95a3;
+--root:#a78bfa;--cat:#60a5fa;--grp:#2dd4bf;--det:#cbd5e1;--ok:#34d399;--no:#f87171;--test:#fbbf24;--tries:#94a3b8;
+--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
 *{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
-header{background:var(--ink);color:#f4f2ec;padding:18px 20px 0}
-h1{margin:0;font:700 22px/1.2 var(--mono);letter-spacing:-.5px}
-h1 small{display:block;font:400 12px var(--mono);opacity:.65;margin-top:4px}
-.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 12px;font:12px var(--mono)}
-.stats b{display:block;font-size:22px}
-nav{display:flex;gap:2px;overflow-x:auto}
-nav button{background:none;border:0;color:#aab;padding:10px 14px;font:600 13px var(--mono);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
-nav button.on{color:#fff;border-color:#5fd38d}
-main{max-width:980px;margin:0 auto;padding:18px 16px 80px}
-.tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
-input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1.5px solid var(--ink);background:#fff;font:14px var(--mono)}
-.btn{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font:600 12px var(--mono);cursor:pointer}
-.btn:hover{background:var(--ink);color:#fff}
-/* дерево */
-.tree ul.tr{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}
-.tree>ul.tr{padding-left:0;border:0}
-.tree ul.tr>li{position:relative;margin:6px 0}
-.tree ul.tr ul.tr>li:before{content:"";position:absolute;left:-22px;top:17px;width:18px;border-top:2px solid var(--line)}
-.nd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border:1.5px solid var(--ink);cursor:pointer;flex-wrap:wrap}
-.nd.grp{background:var(--ink);color:#fff}
-.nd .t{font-weight:600;flex:1}
-.pill{font:600 11px var(--mono);padding:2px 7px;border-radius:2px}
-.p-win{background:var(--winb);color:var(--win)}.p-fail{background:var(--failb);color:var(--fail)}.p-wait{background:var(--waitb);color:var(--wait)}
-.conf{font:11px var(--mono);opacity:.75}
-.dots{display:flex;gap:2px;flex-wrap:wrap;max-width:260px}
-.dot{width:8px;height:8px;border-radius:50%}
-.d-win{background:var(--win)}.d-fail{background:var(--fail)}.d-part{background:#e08a00}.d-wait{background:#bbb}
-.det{display:none;border:1.5px solid var(--ink);border-top:0;background:#fff;padding:12px 14px}
-.open>.det{display:block}
-.box{padding:10px 12px;margin:8px 0;border-left:5px solid}
-.box h4{margin:0 0 4px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.5px}
-.b-win{background:var(--winb);border-color:var(--win)}
-.b-fail{background:var(--failb);border-color:var(--fail)}
-.b-wait{background:var(--waitb);border-color:var(--wait)}
-.b-fail li{text-decoration:line-through;text-decoration-color:rgba(179,38,30,.5)}
-pre{white-space:pre-wrap;background:#101418;color:#d7f5e2;padding:10px;font:12px/1.5 var(--mono);margin:6px 0}
-table{width:100%;border-collapse:collapse;font-size:13px}
-td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
-th{font:700 11px var(--mono);text-transform:uppercase}
-textarea{width:100%;min-height:60px;border:1.5px solid var(--ink);padding:8px;font:14px inherit}
-.card{background:#fff;border:1.5px solid var(--ink);padding:14px;margin:12px 0}
-.card h3{margin:0 0 6px}
-.v{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
-.v .k{font:700 16px var(--mono);min-width:28px}
-img.ex{max-width:100%;border:1px solid var(--line);margin-top:8px}
-.muted{opacity:.7;font-size:13px}
-.flow{font:13px var(--mono);line-height:1.9}
-.flow b{background:var(--ink);color:#fff;padding:1px 6px}
-.flow .y{color:var(--win);font-weight:700}.flow .n{color:var(--fail);font-weight:700}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:14px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;overflow:hidden}
+#top{position:fixed;left:0;right:0;top:0;height:52px;display:flex;align-items:center;gap:14px;padding:0 14px;background:rgba(14,17,22,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);z-index:20}
+#top h1{margin:0;font:700 14px var(--mono);letter-spacing:.5px;white-space:nowrap}
+#top h1 span{color:var(--ok)}
+.st{display:flex;gap:12px;font:12px var(--mono);color:var(--mut);white-space:nowrap}
+.st b{color:var(--tx)}
+#tabs{display:flex;gap:2px;margin-left:auto;overflow-x:auto}
+#tabs button{background:none;border:0;color:var(--mut);padding:8px 10px;font:600 12px var(--mono);cursor:pointer;border-radius:6px;white-space:nowrap}
+#tabs button.on{background:var(--card2);color:var(--tx)}
+#vp{position:fixed;inset:52px 0 0 0;overflow:hidden;cursor:grab;touch-action:none;background-image:radial-gradient(#232a34 1px,transparent 1px);background-size:24px 24px}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0}
+#edges{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.ed{fill:none;stroke-width:2;opacity:.75}
+.ed.flow{stroke-dasharray:6 6;animation:fl 1.2s linear infinite}
+@keyframes fl{to{stroke-dashoffset:-24}}
+.nd{position:absolute;width:230px;min-height:54px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 14px 8px 46px;cursor:pointer;user-select:none;transition:border-color .15s,box-shadow .15s}
+.nd:hover{border-color:#4b5563;box-shadow:0 6px 24px rgba(0,0,0,.45)}
+.nd.sel{border-color:var(--c);box-shadow:0 0 0 2px var(--c),0 8px 30px rgba(0,0,0,.5)}
+.nd .ic{position:absolute;left:8px;top:50%;margin-top:-15px;width:30px;height:30px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:15px;background:color-mix(in srgb,var(--c) 18%,transparent);color:var(--c)}
+.nd .tt{font-weight:600;font-size:13px;line-height:1.25}
+.nd .sb{font:11px var(--mono);color:var(--mut);margin-top:3px;display:flex;gap:8px;flex-wrap:wrap}
+.nd .sb .g{color:var(--ok)}.nd .sb .r{color:var(--no)}.nd .sb .y{color:var(--test)}
+.nd .tg{position:absolute;right:-11px;top:50%;margin-top:-11px;width:22px;height:22px;border-radius:50%;background:var(--card2);border:1px solid var(--line);color:var(--mut);font:700 12px var(--mono);display:flex;align-items:center;justify-content:center}
+.nd.k-no .tt,.nd.k-ok .tt,.nd.k-test .tt{font-weight:500;font-size:12px}
+.nd.k-no{background:#1f1719}.nd.k-ok{background:#14201b}.nd.k-test{background:#211d12}
+.lb{font:700 10px var(--mono);letter-spacing:.5px}
+#ctrl{position:fixed;left:14px;bottom:14px;display:flex;gap:6px;z-index:15;flex-wrap:wrap}
+#ctrl button{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:8px 11px;font:600 12px var(--mono);cursor:pointer}
+#ctrl button:hover{border-color:#4b5563}
+#legend{position:fixed;left:14px;top:66px;z-index:15;display:flex;gap:10px;font:11px var(--mono);color:var(--mut);background:rgba(14,17,22,.8);padding:6px 10px;border-radius:8px;border:1px solid var(--line);flex-wrap:wrap}
+#legend i{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+#panel{position:fixed;right:0;top:52px;bottom:0;width:420px;max-width:100%;background:#12161c;border-left:1px solid var(--line);z-index:18;transform:translateX(100%);transition:transform .2s;overflow-y:auto;padding:18px}
+#panel.on{transform:none}
+#panel .x{position:absolute;right:12px;top:10px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
+#panel h2{margin:0 26px 4px 0;font-size:17px}
+.crumb{font:11px var(--mono);color:var(--mut);margin-bottom:12px}
+.box{border-radius:10px;padding:10px 12px;margin:10px 0;border:1px solid}
+.box h4{margin:0 0 5px;font:700 11px var(--mono);letter-spacing:.6px;text-transform:uppercase}
+.b-ok{background:#14201b;border-color:#1f5a43}.b-ok h4{color:var(--ok)}
+.b-no{background:#1f1719;border-color:#5b2a2a}.b-no h4{color:var(--no)}
+.b-test{background:#211d12;border-color:#5c4a17}.b-test h4{color:var(--test)}
+.b-no li{text-decoration:line-through;text-decoration-color:rgba(248,113,113,.6);margin:3px 0}
+pre{white-space:pre-wrap;background:#0b0e12;border:1px solid var(--line);color:#a7f3d0;padding:10px;border-radius:8px;font:12px/1.5 var(--mono);margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:12px}
+td,th{border-bottom:1px solid var(--line);padding:6px 5px;text-align:left;vertical-align:top}
+th{font:700 10px var(--mono);color:var(--mut);text-transform:uppercase}
+
+.tr{border-bottom:1px solid var(--line);padding:8px 0;font-size:13px}.tr .th{margin-bottom:2px}.tr .ta{font-style:italic;color:#cbd5e1;margin-top:3px}
+.cpb{background:var(--card2);border:1px solid var(--line);color:var(--tx);border-radius:8px;padding:7px 11px;font:600 12px var(--mono);cursor:pointer}code{font:12px var(--mono);color:#a7f3d0}
+textarea{width:100%;min-height:70px;background:#0b0e12;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:8px;font:13px inherit}
+#page{position:fixed;inset:52px 0 0 0;overflow-y:auto;z-index:16;background:var(--bg);display:none;padding:20px 16px 60px}
+#page .in{max-width:900px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:12px 0}
+.card h3{margin:0 0 8px}
+.v{display:flex;gap:10px;align-items:flex-start;margin:8px 0}
+.v .k{font:700 14px var(--mono);min-width:44px;color:var(--mut)}
+img.ex{max-width:100%;border-radius:8px;margin-top:10px}
+.mut{color:var(--mut);font-size:12px}
+@media(max-width:760px){.st{display:none}#top h1{font-size:12px}#panel{width:100%;top:auto;height:70%;border-left:0;border-top:1px solid var(--line);transform:translateY(100%)}#legend{display:none}}
 </style>
 </head>
 <body>
-<header>
-<h1>ЛАБОРАТОРИЯ ГЕНЕРАЦИИ ФОТО<small>Caskade · что пробовали → что сработало → рецепт · обновлено <span id="upd"></span></small></h1>
-<div class="stats" id="stats"></div>
-<nav id="nav"></nav>
-</header>
-<main id="main"><p>Загрузка…</p></main>
+<div id="top"><h1>ЛАБОРАТОРИЯ <span>●</span> ГЕНЕРАЦИЯ ФОТО</h1><div class="st" id="st"></div><div id="tabs"></div></div>
+<div id="vp"><div id="world"><svg id="edges"></svg></div></div>
+<div id="legend"><span><i style="background:var(--ok)"></i>работает</span><span><i style="background:var(--no)"></i>не работает</span><span><i style="background:var(--test)"></i>проверяем</span><span><i style="background:var(--tries)"></i>попытки</span><span>· тяни мышью · колесо — масштаб · клик — раскрыть и подробно</span></div>
+<div id="ctrl"><button id="zi">＋</button><button id="zo">－</button><button id="fit">Вписать</button><button id="ex">Развернуть всё</button><button id="cp">Заметки → Claude</button></div>
+<div id="panel"><button class="x" id="px">×</button><div id="pc"></div></div>
+<div id="page"><div class="in" id="pg"></div></div>
 <script>
-const $=(s,e=document)=>e.querySelector(s);
+const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-let D=null,tab='tree',q='';
-const TABS=[['tree','Дерево'],['exp','Эксперименты'],['rules','Правила'],['models','Модели'],['drift','GPT меняется'],['how','Как работает']];
-const NOTE_KEY='lab_notes_v1';
-const notes=()=>{try{return JSON.parse(localStorage.getItem(NOTE_KEY)||'{}')}catch(e){return{}}};
-const saveNote=(id,v)=>{try{const n=notes();n[id]=v;localStorage.setItem(NOTE_KEY,JSON.stringify(n))}catch(e){}};
-const RES={win:['✅','d-win'],fail:['❌','d-fail'],part:['◐','d-part'],wait:['…','d-wait']};
+let D=null,tab='map',sel=null;const open=new Set();
+const NW=230,NH=58,GX=300,GY=18;
+const KC={root:'--root',cat:'--cat',grp:'--grp',det:'--det',ok:'--ok',no:'--no',test:'--test',tries:'--tries'};
+const KI={root:'◎',cat:'▣',grp:'◆',det:'●',ok:'✓',no:'✕',test:'⧗',tries:'≡'};
+const NOTE='lab_notes_v1';
+const notes=()=>{try{return JSON.parse(localStorage.getItem(NOTE)||'{}')}catch(e){return{}}};
+const setNote=(k,v)=>{try{const n=notes();n[k]=v;localStorage.setItem(NOTE,JSON.stringify(n))}catch(e){}};
+const RI={win:'✅',fail:'❌',part:'◐',wait:'⧗'};
+const cssv=k=>getComputedStyle(document.documentElement).getPropertyValue(k).trim();
 function kids(id){return D.nodes.filter(n=>n.parent===id)}
-function allTries(id){let t=[...(D.nodes.find(n=>n.id===id).tries||[])];kids(id).forEach(k=>t=t.concat(allTries(k.id)));return t}
-function stat(t){const w=t.filter(x=>x.r==='win').length,f=t.filter(x=>x.r==='fail'||x.r==='part').length;return{w,f,n:t.length}}
-function renderStats(){const t=allTries('root'),s=stat(t);const pct=s.w+s.f?Math.round(100*s.w/(s.w+s.f)):0;
-$('#stats').innerHTML=`<div><b>${s.n}</b>попыток с оценкой</div><div><b style="color:#5fd38d">${s.w}</b>приняты («Да»)</div><div><b style="color:#ff8a80">${s.f}</b>переделки</div><div><b>${pct}%</b>принято</div><div><b>${D.nodes.filter(n=>n.recipe&&n.conf==='проверено').length}</b>проверенных рецептов</div>`}
-function renderNav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
-$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}}}
-function nodeHTML(n){const ch=kids(n.id);const t=allTries(n.id),s=stat(t);const grp=ch.length>0;
-const match=!q||JSON.stringify(t).toLowerCase().includes(q)||n.title.toLowerCase().includes(q)||(n.recipe||'').toLowerCase().includes(q);
-if(!match&&!ch.some(c=>JSON.stringify(allTries(c.id)).toLowerCase().includes(q)||c.title.toLowerCase().includes(q)))return'';
-let h=`<li data-id="${n.id}" class="${q&&!grp?'open':''}"><div class="nd ${grp?'grp':''}"><span class="t">${esc(n.title)}</span>`;
-if(s.n)h+=`<span class="pill p-win">✅ ${s.w}</span><span class="pill p-fail">❌ ${s.f}</span>`;
-if(n.conf)h+=`<span class="conf">рецепт: ${esc(n.conf)}</span>`;
-if(!grp&&t.length)h+=`<span class="dots">${t.slice(-40).map(x=>`<span class="dot ${RES[x.r][1]}" title="${esc(x.d+' '+x.art)}"></span>`).join('')}</span>`;
-h+=`</div>`;
-if(!grp)h+=`<div class="det">${detHTML(n)}</div>`;
-if(grp)h+=`<ul class="tr">${ch.map(nodeHTML).join('')}</ul>`;
-return h+'</li>'}
-function detHTML(n){let h='';
-if(n.recipe)h+=`<div class="box b-win"><h4>Рецепт сейчас (${esc(n.conf)})</h4>${esc(n.recipe)}</div>`;
-if(n.prompt)h+=`<div class="muted">Ключевая фраза для GPT:</div><pre>${esc(n.prompt)}</pre>`;
-if(n.nogo&&n.nogo.length)h+=`<div class="box b-fail"><h4>Не работает — выкинуто</h4><ul>${n.nogo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
-if(n.open)h+=`<div class="box b-wait"><h4>Сейчас проверяем</h4>${esc(n.open)}</div>`;
-const t=(n.tries||[]).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
-if(t.length)h+=`<h4 style="font:700 12px var(--mono);margin:12px 0 4px">ПОПЫТКИ (${t.length})</h4><table><tr><th></th><th>дата</th><th>№</th><th>товар</th><th>как делали</th><th>слова Артема</th></tr>${t.slice().reverse().map(x=>`<tr><td>${RES[x.r][0]}</td><td>${esc(x.d.slice(5))}</td><td>${esc(x.card)}</td><td>${esc(x.art)}</td><td>${esc(x.m)}</td><td>${esc(x.a)}</td></tr>`).join('')}</table>`;
-h+=`<h4 style="font:700 12px var(--mono);margin:12px 0 4px">ВАША ЗАМЕТКА К ЭТОЙ ВЕТКЕ</h4><textarea data-note="${n.id}" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
-return h}
-function render(){renderNav();const m=$('#main');let h='';
-if(tab==='tree'){h=`<div class="tools"><input type="search" id="q" placeholder="поиск: артикул, деталь, слово…" value="${esc(q)}"><button class="btn" id="cp">Скопировать мои заметки для Claude</button></div>
-<div class="flow" style="margin-bottom:12px">Как читать: <b>задача</b> → <b>вещь</b> → <b>деталь</b> → попытки <span class="y">✅ да</span> / <span class="n">❌ нет</span> → <b>рецепт</b>. Нажмите на деталь — откроется.</div>
-<div class="tree"><ul class="tr">${nodeHTML(D.nodes.find(n=>n.id==='root'))}</ul></div>`}
-if(tab==='exp'){h=D.exp.map(e=>`<div class="card"><div class="muted">${esc(e.d)} · ветка: ${esc((D.nodes.find(n=>n.id===e.node)||{}).title)}</div><h3>${esc(e.title)}</h3>${e.variants.map(v=>`<div class="v"><span class="k">${esc(v.k)}</span><span>${RES[v.r][0]}</span><div><b>${esc(v.how)}</b><br><span class="muted">${esc(v.note)}</span></div></div>`).join('')}${e.img?`<img class="ex" src="${esc(e.img)}" alt=""><div class="muted">${esc(e.imgcap||'')}</div>`:''}<div class="box b-wait"><h4>Дальше</h4>${esc(e.next)}</div></div>`).join('')}
-if(tab==='rules'){h=`<div class="card"><h3>Общие правила (выведены из ваших оценок)</h3><table><tr><th>#</th><th>правило</th><th>откуда</th></tr>${D.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.t)}</td><td class="muted">${esc(r.ev)}</td></tr>`).join('')}</table></div>`}
-if(tab==='models'){h=`<div class="card"><h3>Чем генерируем и что знаем по тестам</h3><table><tr><th>инструмент</th><th>что выяснили</th><th>вывод</th><th>тесты</th></tr>${D.models.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.note)}</td><td>${esc(r.verdict)}</td><td class="muted">${esc(r.tests)}</td></tr>`).join('')}</table></div>
-<div class="card"><h3>Контрольные тесты</h3><p class="muted">Один и тот же промпт на одной и той же вещи раз в неделю (и при смене модели). Если результат хуже прошлого — GPT поменялся, записываю во вкладку «GPT меняется».</p><table><tr><th>тест</th><th>что проверяет</th></tr>${D.bench.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.why)}</td></tr>`).join('')}</table></div>`}
-if(tab==='drift'){h=`<div class="card"><h3>GPT отвечает иначе — журнал</h3><table><tr><th>дата</th><th>что заметили</th><th>как влияет</th><th>что делаем</th></tr>${D.drift.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.what)}</td><td>${esc(r.effect)}</td><td>${esc(r.do)}</td></tr>`).join('')}</table></div>`}
-if(tab==='how'){h=`<div class="card"><h3>Как это работает</h3><div class="flow">
-1. Новая картинка → я открываю ветку этой вещи и детали здесь.<br>
-2. Есть <span class="y">рецепт «проверено»</span> → делаю строго по нему.<br>
-3. Рецепта нет или «гипотеза» → <b>А/Б тест</b>: 2–3 разных способа одновременно, сам сравниваю с оригиналом, вам показываю только лучший.<br>
-4. Ваша оценка → строка в «попытках»: <span class="y">✅</span> — способ поднимается в рецепт, <span class="n">❌</span> — уходит в «не работает» и больше не пробуется.<br>
-5. Раз в неделю — контрольные тесты: видно, когда GPT начинает отвечать иначе.</div>
-<p class="muted">Страница не зависит от серверов Anthropic: лежит на GitHub (бесплатно), после первого открытия работает и без интернета. На телефоне: «Поделиться → На экран Домой». Ваши заметки хранятся в этом браузере; кнопка «Скопировать мои заметки для Claude» — и вставьте мне в чат.</p></div>`}
-m.innerHTML=h;
-const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value.trim().toLowerCase();const pos=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
-const cp=$('#cp');if(cp)cp.onclick=()=>{const n=notes();const txt='ЗАМЕТКИ ЛАБОРАТОРИИ:\n'+Object.entries(n).filter(([k,v])=>v).map(([k,v])=>'— '+((D.nodes.find(x=>x.id===k)||{}).title||k)+': '+v).join('\n');navigator.clipboard.writeText(txt).then(()=>cp.textContent='Скопировано ✓',()=>prompt('Скопируйте:',txt))};
-m.querySelectorAll('.nd').forEach(d=>d.onclick=()=>{const li=d.parentElement;if(!d.classList.contains('grp'))li.classList.toggle('open')});
-m.querySelectorAll('textarea[data-note]').forEach(t=>t.oninput=()=>saveNote(t.dataset.note,t.value))}
-fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;$('#upd').textContent=d.updated;renderStats();render()}).catch(e=>{$('#main').textContent='Не загрузилось: '+e});
-if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function tries(id){let t=[...(D.nodes.find(n=>n.id===id).tries||[])];kids(id).forEach(k=>t=t.concat(tries(k.id)));return t}
+function cnt(t){return{w:t.filter(x=>x.r==='win').length,f:t.filter(x=>x.r==='fail'||x.r==='part').length,n:t.length}}
+function kindOf(n){if(n.id==='root')return'root';if(n.parent==='root')return'cat';return kids(n.id).length?'grp':'det'}
+function build(n){const k=kindOf(n);const v={id:n.id,k,t:n.title,src:n,ch:[]};
+ if(k!=='det'){if(open.has(n.id))v.ch=kids(n.id).map(build)}
+ else if(open.has(n.id)){
+  if(n.recipe&&n.recipe!=='—')v.ch.push({id:n.id+'~ok',k:'ok',t:n.recipe,src:n,ch:[]});
+  (n.nogo||[]).forEach((x,i)=>v.ch.push({id:n.id+'~no'+i,k:'no',t:x,src:n,ch:[]}));
+  if(n.open)v.ch.push({id:n.id+'~test',k:'test',t:n.open,src:n,ch:[]});
+  if((n.tries||[]).length)v.ch.push({id:n.id+'~tries',k:'tries',t:'Попытки: '+n.tries.length,src:n,ch:[]});
+ }
+ return v}
+let flat=[];
+function layout(v,d,y){v.x=d*GX;if(!v.ch.length){v.y=y.v;y.v+=NH+GY}else{v.ch.forEach(c=>layout(c,d+1,y));v.y=(v.ch[0].y+v.ch[v.ch.length-1].y)/2}flat.push(v)}
+const short=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s};
+const BIG=['root','cat','grp','det'];
+function draw(){flat=[];layout(build(D.nodes.find(n=>n.id==='root')),0,{v:0});
+ const W=$('#world');W.querySelectorAll('.nd').forEach(e=>e.remove());let paths='';
+ flat.forEach(v=>v.ch.forEach(c=>{const x1=v.x+NW,y1=v.y+NH/2,x2=c.x,y2=c.y+NH/2,mx=(x1+x2)/2;
+  paths+=`<path class="ed ${c.k==='ok'?'flow':''}" stroke="${cssv(KC[c.k])}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`}));
+ const maxX=Math.max(...flat.map(v=>v.x))+NW+40,maxY=Math.max(...flat.map(v=>v.y))+NH+40;
+ const S=$('#edges');S.setAttribute('width',maxX);S.setAttribute('height',maxY);S.innerHTML=paths;
+ const frag=document.createDocumentFragment();
+ flat.forEach(v=>{const e=document.createElement('div');e.className='nd k-'+v.k+(sel===v.id?' sel':'');e.style.left=v.x+'px';e.style.top=v.y+'px';e.style.setProperty('--c',`var(${KC[v.k]})`);e.dataset.id=v.id;
+  let sb='';
+  if(BIG.includes(v.k)){const c=cnt(tries(v.src.id));if(c.n)sb=`<span class="g">✓ ${c.w}</span><span class="r">✕ ${c.f}</span>`;if(v.k==='det'&&v.src.conf)sb+=`<span class="${v.src.conf==='проверено'?'g':'y'}">${esc(v.src.conf)}</span>`}
+  if(v.k==='tries'){const c=cnt(v.src.tries);sb=`<span class="g">✓ ${c.w}</span><span class="r">✕ ${c.f}</span>`}
+  const lab={ok:'РАБОТАЕТ',no:'НЕ РАБОТАЕТ',test:'ПРОВЕРЯЕМ'}[v.k];
+  e.innerHTML=`<div class="ic">${KI[v.k]}</div><div class="tt">${lab?`<span class="lb" style="color:var(${KC[v.k]})">${lab}</span><br>`:''}${esc(short(v.t,lab?70:48))}</div>${sb?`<div class="sb">${sb}</div>`:''}`+(BIG.includes(v.k)?`<div class="tg">${open.has(v.src.id)?'−':'+'}</div>`:'');
+  frag.appendChild(e)});
+ W.appendChild(frag);W.style.width=maxX+'px';W.style.height=maxY+'px'}
+let cam={x:40,y:80,s:1};
+function apply(){$('#world').style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`}
+function fit(){const r=$('#vp').getBoundingClientRect();const w=Math.max(...flat.map(v=>v.x))+NW,h=Math.max(...flat.map(v=>v.y))+NH;
+ cam.s=Math.min(1.1,Math.max(.15,Math.min((r.width-80)/w,(r.height-130)/h)));cam.x=Math.max(30,(r.width-w*cam.s)/2);cam.y=Math.max(60,(r.height-h*cam.s)/2);apply()}
+function zoomAt(f,cx,cy){const ns=Math.min(2.5,Math.max(.12,cam.s*f));cam.x=cx-(cx-cam.x)*ns/cam.s;cam.y=cy-(cy-cam.y)*ns/cam.s;cam.s=ns;apply()}
+const vp=$('#vp');const ptrs=new Map();let last=null,moved=0,pinch=null;
+vp.addEventListener('pointerdown',e=>{vp.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});moved=0;last={x:e.clientX,y:e.clientY};vp.classList.add('drag');
+ if(ptrs.size===2){const [a,b]=[...ptrs.values()];pinch={d:Math.hypot(a.x-b.x,a.y-b.y)}}});
+vp.addEventListener('pointermove',e=>{if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ if(ptrs.size===2&&pinch){const [a,b]=[...ptrs.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);const r=vp.getBoundingClientRect();zoomAt(d/pinch.d,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch.d=d;moved+=10;return}
+ const dx=e.clientX-last.x,dy=e.clientY-last.y;moved+=Math.abs(dx)+Math.abs(dy);cam.x+=dx;cam.y+=dy;last={x:e.clientX,y:e.clientY};apply()});
+const up=e=>{ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size)vp.classList.remove('drag');
+ if(moved<6&&e.type==='pointerup'){const el=document.elementFromPoint(e.clientX,e.clientY);const nd=el&&el.closest('.nd');if(nd)clickNode(nd.dataset.id,!!el.closest('.tg'))}};
+vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
+vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();
+ if(e.ctrlKey||e.deltaMode||Math.abs(e.deltaY)>=40&&!e.deltaX)zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top);else{cam.x-=e.deltaX;cam.y-=e.deltaY;apply()}},{passive:false});
+function clickNode(id,toggleOnly){const base=id.split('~')[0];const n=D.nodes.find(x=>x.id===base);const k=kindOf(n);
+ if(!id.includes('~')){if(k!=='det'||toggleOnly||!open.has(id)){open.has(id)?open.delete(id):open.add(id);draw()}if(k!=='det')return}
+ sel=id;document.querySelectorAll('.nd').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));showPanel(n,id.split('~')[1]||'')}
+function crumb(n){const a=[];let c=n;while(c){a.unshift(c.title);c=D.nodes.find(x=>x.id===c.parent)}return a.join(' → ')}
+function showPanel(n,part){let h=`<div class="crumb">${esc(crumb(n))}</div><h2>${esc(n.title)}</h2>`;
+ if(n.recipe&&n.recipe!=='—')h+=`<div class="box b-ok"><h4>✓ Работает — рецепт (${esc(n.conf)})</h4>${esc(n.recipe)}${n.prompt?`<pre>${esc(n.prompt)}</pre>`:''}</div>`;
+ if(n.nogo&&n.nogo.length)h+=`<div class="box b-no"><h4>✕ Не работает — выкинуто</h4><ul style="margin:0;padding-left:18px">${n.nogo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+ if(n.open)h+=`<div class="box b-test"><h4>⧗ Проверяем сейчас</h4>${esc(n.open)}</div>`;
+ const t=n.tries||[];if(t.length)h+=`<h4 id="trh" style="font:700 11px var(--mono);color:var(--mut);margin:16px 0 4px">ПОПЫТКИ (${t.length}) — новые сверху</h4>${t.slice().reverse().map(x=>`<div class="tr"><div class="th">${RI[x.r]||''} <b>${esc(x.art)}</b> <span class="mut">· ${esc(x.d.slice(5).replace('-','.'))} · №${esc(x.card)}</span></div><div class="mut">${esc(x.m)}</div>${x.a?`<div class="ta">«${esc(x.a)}»</div>`:''}</div>`).join('')}`;
+ h+=`<h4 style="font:700 11px var(--mono);color:var(--mut);margin:16px 0 4px">ВАША ЗАМЕТКА</h4><textarea id="nt" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
+ $('#pc').innerHTML=h;$('#panel').classList.add('on');$('#panel').scrollTop=0;$('#nt').oninput=e=>setNote(n.id,e.target.value);
+ if(part==='tries')setTimeout(()=>{const x=$('#trh');x&&x.scrollIntoView({behavior:'smooth'})},60)}
+$('#px').onclick=()=>{$('#panel').classList.remove('on');sel=null;document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'))};
+$('#zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
+$('#zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
+$('#fit').onclick=fit;
+$('#ex').onclick=()=>{const all=$('#ex').dataset.all==='1';open.clear();if(!all)D.nodes.forEach(n=>open.add(n.id));else['root','shop','any'].forEach(x=>open.add(x));$('#ex').dataset.all=all?'':'1';$('#ex').textContent=all?'Развернуть всё':'Свернуть';draw();fit()};
+$('#cp').onclick=()=>{const n=notes();const txt='ЗАМЕТКИ ЛАБОРАТОРИИ:\n'+Object.entries(n).filter(([k,v])=>v).map(([k,v])=>'— '+((D.nodes.find(x=>x.id===k)||{}).title||k)+': '+v).join('\n');
+ (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>$('#cp').textContent='Скопировано ✓',()=>prompt('Скопируйте:',txt))};
+const TABS=[['map','Карта'],['tpl','Шаблоны промпта'],['exp','Эксперименты'],['rules','Правила'],['models','Модели'],['drift','GPT меняется'],['how','Как работает']];
+function tabs(){$('#tabs').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
+ $('#tabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;tab=b.dataset.t;tabs();page()}}
+function page(){const P=$('#page');if(tab==='map'){P.style.display='none';return}P.style.display='block';$('#panel').classList.remove('on');let h='';
+ if(tab==='exp')h=D.exp.map(e=>`<div class="card"><div class="mut">${esc(e.d)} · ветка: ${esc((D.nodes.find(n=>n.id===e.node)||{}).title)}</div><h3>${esc(e.title)}</h3>${e.variants.map(v=>`<div class="v"><span class="k">${esc(v.k)}</span><span>${RI[v.r]||''}</span><div><b>${esc(v.how)}</b><br><span class="mut">${esc(v.note)}</span></div></div>`).join('')}${e.img?`<img class="ex" src="${esc(e.img)}" alt=""><div class="mut">${esc(e.imgcap||'')}</div>`:''}<div class="box b-test"><h4>Дальше</h4>${esc(e.next)}</div></div>`).join('');
+
+ if(tab==='tpl'){const G=D.guide;h=`<div class="card"><h3>Как писать промпт самому — порядок блоков</h3><table><tr><th>блок</th><th>как пишется</th><th>зачем</th></tr>${G.order.map(r=>`<tr><td><b>${esc(r[0])}</b></td><td><code>${esc(r[1])}</code></td><td class="mut">${esc(r[2])}</td></tr>`).join('')}</table></div>
+<div class="card"><h3>Главные правила (из ваших оценок)</h3><ol>${G.rules.map(r=>`<li style="margin:5px 0">${esc(r)}</li>`).join('')}</ol></div>
+${G.tpl.map((t,i)=>`<div class="card"><h3>${i+1}. ${esc(t.name)}</h3><div class="mut">Когда: ${esc(t.when)}</div><div class="mut">Прикрепить: ${esc(t.files)}</div><pre id="tp${i}">${esc(t.en)}</pre><button class="cpb" data-i="${i}">Скопировать английский текст</button><div class="box b-test" style="margin-top:10px"><h4>По-русски (что там написано)</h4>${esc(t.ru)}</div><div class="mut">В фигурных скобках { } — заменить своим (по-английски).</div></div>`).join('')}
+<div class="card"><h3>Проверка результата — перед тем как ставить</h3><ol>${G.check.map(r=>`<li style="margin:5px 0">${esc(r)}</li>`).join('')}</ol></div>`}
+ if(tab==='rules')h=`<div class="card"><h3>Общие правила — выведены из ваших оценок</h3><table><tr><th>#</th><th>правило</th><th>откуда</th></tr>${D.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.t)}</td><td class="mut">${esc(r.ev)}</td></tr>`).join('')}</table></div>`;
+ if(tab==='models')h=`<div class="card"><h3>Чем генерируем и что знаем по тестам</h3><table><tr><th>инструмент</th><th>что выяснили</th><th>вывод</th><th>тесты</th></tr>${D.models.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.note)}</td><td>${esc(r.verdict)}</td><td class="mut">${esc(r.tests)}</td></tr>`).join('')}</table></div><div class="card"><h3>Контрольные тесты</h3><p class="mut">Один и тот же промпт на одной и той же вещи раз в неделю и при смене модели. Хуже прошлого — GPT поменялся → запись во вкладку «GPT меняется».</p><table>${D.bench.map(b=>`<tr><td>${esc(b.name)}</td><td class="mut">${esc(b.why)}</td></tr>`).join('')}</table></div>`;
+ if(tab==='drift')h=`<div class="card"><h3>GPT отвечает иначе — журнал</h3><table><tr><th>дата</th><th>что заметили</th><th>как влияет</th><th>что делаем</th></tr>${D.drift.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.what)}</td><td>${esc(r.effect)}</td><td>${esc(r.do)}</td></tr>`).join('')}</table></div>`;
+ if(tab==='how')h=`<div class="card"><h3>Как это работает</h3><p>1. Новая картинка → я открываю ветку этой вещи и детали.<br>2. Есть зелёный «работает · проверено» → делаю строго по нему.<br>3. Нет или «гипотеза» → 2–3 способа одновременно, сам сравниваю, вам показываю лучший.<br>4. Ваша оценка → ✓ способ становится рецептом, ✕ уходит в красные ветки и больше не пробуется.<br>5. Раз в неделю — контрольные тесты: видно, когда GPT начинает отвечать иначе.</p><p class="mut">Две копии с одинаковыми данными: GitHub (работает без Anthropic, бесплатно, после первого открытия — и без интернета) и claude.ai. Обновляю обе одновременно. Заметки хранятся в вашем браузере — кнопка «Заметки → Claude» и вставьте мне в чат.</p></div>`;
+ $('#pg').innerHTML=h;document.querySelectorAll('.cpb').forEach(b=>b.onclick=()=>{const t=D.guide.tpl[b.dataset.i].en;(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>b.textContent='Скопировано ✓',()=>prompt('Скопируйте:',t))})}
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;
+ const c=cnt(tries('root'));$('#st').innerHTML=`<span><b>${c.n}</b> попыток</span><span><b style="color:var(--ok)">${c.w}</b> да</span><span><b style="color:var(--no)">${c.f}</b> переделки</span><span>обновлено <b>${esc(d.updated)}</b></span>`;
+ ['root','shop','any'].forEach(x=>open.add(x));tabs();draw();fit()}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:20px">Не загрузилось: '+esc(e)+'</p>')});
+addEventListener('resize',()=>D&&fit());
+if('serviceWorker' in navigator&&location.hostname.endsWith('github.io'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
 </html>

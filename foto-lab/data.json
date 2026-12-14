@@ -2883,5 +2883,109 @@
    "imgcap": "Перед (одобрен) · спина станет · линзы крупно",
    "next": "Карточка 1349 — ждёт оценки Артема. Если «Да» — рецепт ветки «Линзы C.P.» становится «проверено»."
   }
- ]
+ ],
+ "guide": {
+  "order": [
+   [
+    "1. Новая вещь",
+    "NEW ITEM — ignore all previous images in this chat.",
+    "Первая строка в каждом новом запросе: GPT забывает прошлые картинки чата."
+   ],
+   [
+    "2. Роли картинок",
+    "IMAGE 1 = … · IMAGE 2 = … (use it ONLY for …)",
+    "Сказать, какая картинка для чего. Без этого GPT смешивает их."
+   ],
+   [
+    "3. Задача — одно предложение",
+    "Make one photorealistic catalog photo of …",
+    "Что нужно получить, коротко."
+   ],
+   [
+    "4. Что сохранить",
+    "KEEP EXACTLY: …",
+    "Перечислить детали, которые нельзя менять: форма, логотипы, надписи в кавычках, карманы, молнии."
+   ],
+   [
+    "5. Что изменить",
+    "CHANGE ONLY: …",
+    "Одна-две вещи. Чем меньше правок за раз, тем лучше."
+   ],
+   [
+    "6. Запреты",
+    "NEVER ADD: …",
+    "Что GPT любит придумывать: бирки, лишние швы, ремни, надписи."
+   ],
+   [
+    "7. Вид",
+    "LAYOUT: strictly front view, centered…",
+    "Ракурс, объём, капюшон опущен и т.п."
+   ],
+   [
+    "8. Свет и качество",
+    "LIGHT / QUALITY: …",
+    "Студийный мягкий свет; качество — из деталей, а не из резкости."
+   ],
+   [
+    "9. Результат",
+    "OUTPUT: pure white background, square 1:1, …",
+    "Фон, формат, поле, без текста и водяных знаков."
+   ]
+  ],
+  "rules": [
+   "Промпт — на английском: генератор понимает его точнее; надписи всегда в кавычках \"C.P.COMPANY\" — так меньше ошибок в буквах. Объяснять себе можно по-русски, а в GPT вставлять английский.",
+   "Картинка-образец важнее слов. Нет хорошего фото вещи/детали — сначала найти (сайт бренда, крупные магазины), потом генерировать.",
+   "Одна правка за сообщение, «полшага». Не из крайности в крайность.",
+   "Правок по своей же картинке — максимум 2, дальше портится ткань. Лучше новая генерация от лучшей версии.",
+   "Новый чат на новую вещь. 3–5 похожих вещей одного бренда можно в одном чате.",
+   "Серия цветов: одну делаем идеально, остальные — от неё (шаблон «Серия»).",
+   "Модель: ChatGPT, качество «High» в поле ввода. Какая модель чата выбрана — на картинку почти не влияет (проверено 01.12).",
+   "Перевёрнутый или повёрнутый образец GPT не понимает — образец должен быть в том же положении, что и результат."
+  ],
+  "check": [
+   "Та же вещь? Ничего не добавилось и не пропало (сравнить с фото рядом).",
+   "Надписи — по буквам; логотипы на тех же местах и того же размера.",
+   "Молнии, бегунки, кнопки — настоящего размера и формы.",
+   "Ткань без ряби и пятен; не мятая и не «пластик».",
+   "Свет ровный, белое белое, чёрное с деталями; цвет как у вещи.",
+   "Изменилось ТОЛЬКО то, что просил."
+  ],
+  "tpl": [
+   {
+    "name": "Улучшить качество своего фото",
+    "when": "Есть нормальное фото вещи (фотосессия, своё), но нужен студийный вид на белом фоне.",
+    "files": "IMAGE 1 — ваше фото вещи",
+    "en": "NEW ITEM — ignore all previous images in this chat.\nIMAGE 1 is the real product — the only source of truth.\nMake one photorealistic e-commerce catalog photo of exactly this product: {что за вещь, цвет}.\nKEEP EXACTLY — copy from IMAGE 1, never redraw from memory: shape and proportions, every seam, pocket, zipper and cord, every logo and label in the same place and size. Lettering must read exactly: \"{надписи}\".\nNEVER ADD anything that is not on IMAGE 1: no extra labels, tags, seams, straps or text.\nLAYOUT: strictly front view, centered, natural real volume — not inflated, not flat, not crumpled.\nLIGHT: professional studio, soft even light, one soft key light from the upper right. QUALITY comes from real fine detail and clean light, NOT from sharpening.\nCOLOUR: exactly {цвет}.\nOUTPUT: pure white background, square 1:1, the item fills about 92% of the frame, high resolution, no text.",
+    "ru": "Новая вещь. Картинка 1 — настоящий товар, единственный источник. Сделай одно фото для каталога именно этой вещи. Сохрани точно: форму, швы, карманы, молнии, логотипы на тех же местах; надписи — дословно. Ничего не добавляй. Строго спереди, естественный объём. Студийный мягкий свет; качество — из деталей, не из резкости. Цвет — точно такой. Белый фон, квадрат, вещь ~92% кадра."
+   },
+   {
+    "name": "Исправить одну деталь",
+    "when": "Фото почти хорошее, плохо одно место (линзы, патч, воротник, бегунок).",
+    "files": "IMAGE 1 — фото, которое правим · IMAGE 2 — крупно настоящая деталь (образец)",
+    "en": "IMAGE 1: {что это}. Change ONLY {деталь}. Keep everything else pixel-identical: item, colour, fabric, light, size and position, white background.\nIMAGE 2 shows the CORRECT {деталь}. Copy it from IMAGE 2 exactly: shape, size relative to the item, position, colour, texture, lettering \"{надпись}\".\nDo not change anything else. Photorealistic, same light as IMAGE 1. Square output.",
+    "ru": "Картинка 1: что это. Измени ТОЛЬКО деталь, всё остальное — пиксель в пиксель. Картинка 2 — правильная деталь: скопируй форму, размер относительно вещи, место, цвет, фактуру, надпись. Больше ничего не меняй."
+   },
+   {
+    "name": "Серия: та же вещь другого цвета",
+    "when": "Одна модель в нескольких цветах, одна уже одобрена.",
+    "files": "IMAGE 1 — одобренное фото · IMAGE 2 — фото вещи нужного цвета",
+    "en": "RECOLOUR ONLY — take IMAGE 1 (approved photo of the same model) and keep everything pixel-for-pixel: shape, size in frame, details, logos, light.\nChange ONLY the colour of the {ткань/корпус} to the exact colour of IMAGE 2 ({название цвета}).\n{Если у этого цвета другие детали — перечислить: \"the logo patch is grey, not white\".}\nSquare output, white background.",
+    "ru": "Только перекраска: возьми одобренное фото 1 и сохрани всё пиксель в пиксель. Поменяй только цвет на цвет с фото 2. Если у этого цвета что-то отличается — перечислить."
+   },
+   {
+    "name": "С нуля по референсу",
+    "when": "Своё фото мутное или мятое, деталей не видно.",
+    "files": "IMAGE 1 — фото этой модели из интернета (хорошее) · IMAGE 2 — ваше фото (цвет, мелочи)",
+    "en": "NEW ITEM — ignore all previous images in this chat.\nIMAGE 1 = a high-quality photo of the same model (use it for shape, construction and details). IMAGE 2 = our actual item (use it ONLY for colour and small differences: {что отличается}).\nRecreate THIS exact item as a new, sharp, high-resolution catalog photo.\nKEEP EXACTLY: … · NEVER ADD: … · LAYOUT / LIGHT / OUTPUT — как в шаблоне «Улучшить качество».",
+    "ru": "Картинка 1 — хорошее фото этой модели (форма, детали). Картинка 2 — наша вещь (только цвет и отличия). Пересоздай именно эту вещь как новое чёткое фото каталога. Дальше блоки как в первом шаблоне."
+   },
+   {
+    "name": "Любая картинка (не магазин)",
+    "when": "Баннер, интерьер, иллюстрация, фото для соцсетей и т.п.",
+    "files": "Образцы того, что нужно (стиль, предмет, композиция)",
+    "en": "{Что сделать одним предложением}.\nIMAGE 1 = {образец предмета/стиля} — use it for {что именно брать}.\nSUBJECT: {кто/что в кадре, сколько, где стоит}.\nSTYLE: {фотография / иллюстрация / 3D; настроение}.\nCOMPOSITION: {ракурс, крупность, что слева/справа, свободное место под текст}.\nLIGHT: {мягкий дневной / студийный / закат}.\nTEXT on image: \"{текст дословно}\" or: no text.\nAVOID: {что не нужно}.\nOUTPUT: {формат 1:1 / 4:5 / 16:9}, high resolution.",
+    "ru": "Что сделать. Образец и что из него брать. Что в кадре. Стиль. Композиция. Свет. Текст на картинке — дословно или без текста. Чего избегать. Формат."
+   }
+  ]
+ }
 }
