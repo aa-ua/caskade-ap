@@ -12,7 +12,7 @@ The full instruction for an AI assistant is in data.json -> built on the page un
 Core rule: do NOT generate until all required inputs are provided (see "REQUIRED INPUTS" in the instruction). -->
 <style>
 :root{--bg:#0b0d10;--n:#14171c;--nh:#1a1e24;--ln:#262b33;--ln2:#323944;--tx:#e6e9ee;--mut:#7d8693;--mut2:#565e6a;
---root:#8b8cf8;--cat:#5aa2f0;--grp:#3cc6b4;--det:#aab4c3;--ok:#3ecf8e;--no:#ef6b6b;--test:#f0b53c;--tries:#8a94a3;
+--root:#e8e3d6;--cat:#5aa2f0;--grp:#3cc6b4;--det:#c58cf2;--ok:#3ecf8e;--no:#ef6b6b;--test:#f0b53c;--tries:#8a94a3;
 --mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;--sans:Inter,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.45 var(--sans);overflow:hidden}
@@ -35,20 +35,20 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.
 .ed{fill:none;stroke-width:1.6}
 .ed.flow{stroke-dasharray:5 7;animation:fl 1.4s linear infinite}
 @keyframes fl{to{stroke-dashoffset:-24}}
-.nd{position:absolute;width:240px;background:var(--n);border:1px solid var(--ln2);border-radius:8px;cursor:pointer;user-select:none;box-shadow:0 2px 10px #0006;transition:border-color .12s}
-.nd:hover{border-color:#4a5361}
+.nd{position:absolute;width:240px;background:color-mix(in srgb,var(--c) 12%,var(--n));border:1px solid color-mix(in srgb,var(--c) 45%,var(--ln2));border-radius:8px;cursor:pointer;user-select:none;box-shadow:0 2px 10px #0006;transition:border-color .12s}
+.nd:hover{border-color:var(--c)}
 .nd.sel{border-color:var(--c);box-shadow:0 0 0 1px var(--c),0 6px 24px #000a}
 .nd .hd{display:flex;align-items:center;gap:7px;padding:6px 10px;border-bottom:1px solid var(--ln);font:600 10px var(--mono);letter-spacing:.6px;color:var(--c);text-transform:uppercase}
 .nd .hd .sq{width:6px;height:6px;border-radius:2px;background:var(--c)}
 .nd .hd .cnt{margin-left:auto;color:var(--mut);letter-spacing:0;text-transform:none;font-weight:500}
 .nd .bd{padding:7px 10px 8px}
-.nd .tt{font-weight:500;font-size:13px;line-height:1.3}
-.nd .sb{font:10.5px var(--mono);color:var(--mut);margin-top:4px}
+.nd .tt{font-weight:600;font-size:14px;line-height:1.3}.nd .ln{font-size:11.5px;line-height:1.35;color:#c9ced6;margin-top:4px}.nd .ln b{font-weight:600}
+.nd .sb{font-size:11.5px;line-height:1.35;color:#c9ced6;margin-top:4px}
 .nd .tl{display:flex;gap:2px;margin-top:6px;align-items:flex-end;height:14px}
 .nd .tl span{width:5px;border-radius:1px}
 .nd .tld{display:flex;justify-content:space-between;font:9.5px var(--mono);color:var(--mut2);margin-top:2px}
-.pt{position:absolute;top:50%;width:9px;height:9px;margin-top:-4.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln2)}
-.pt.l{left:-5px}.pt.r{right:-5px}
+.pt{position:absolute;left:50%;width:9px;height:9px;margin-left:-4.5px;border-radius:50%;background:var(--bg);border:1.5px solid var(--ln2)}
+.pt.l{top:-5px}.pt.r{bottom:-5px}
 .pt.r.has{border-color:var(--c);background:var(--n)}
 .nd.k-ok{background:#101a15;border-color:#24533d}.nd.k-no{background:#1a1112;border-color:#5a2929}.nd.k-test{background:#1a1609;border-color:#58441a}
 .nd.k-no .tt{color:#d8b4b4}
@@ -63,6 +63,13 @@ html,body{margin:0;height:100%;background:var(--bg);color:var(--tx);font:13px/1.
 #panel.on{transform:none}
 #panel .x{position:absolute;right:10px;top:8px;background:none;border:0;color:var(--mut);font-size:22px;cursor:pointer}
 #panel h2{margin:0 26px 2px 0;font-size:17px;font-weight:600}
+.b-sum{background:#12161c;border-color:#3a4350}.b-sum h4{color:var(--tx)}
+.rsn{display:grid;gap:4px;margin-top:6px}.rsn div{display:grid;grid-template-columns:1fr 90px 26px;gap:8px;align-items:center;font-size:12.5px}.rsn i{display:block;height:7px;border-radius:3px;background:var(--no)}.rsn b{text-align:right;font-weight:600}
+.vd{margin-top:10px;padding-top:8px;border-top:1px solid var(--ln);line-height:1.45}
+.st2{font-weight:600;margin-bottom:6px}
+details.dt{margin:12px 0;border:1px solid var(--ln2);border-radius:8px;padding:0 12px}details.dt summary{cursor:pointer;padding:10px 0;font-weight:600}details.dt[open]{padding-bottom:10px}
+.flt{display:flex;gap:6px;flex-wrap:wrap;margin:4px 0 8px}.flt button{background:var(--n);border:1px solid var(--ln2);color:var(--tx);border-radius:6px;padding:5px 9px;font-size:12px;cursor:pointer}.flt button.on{border-color:var(--tx);background:#232831}
+.kr{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--ln);border-radius:6px;margin:4px 0;cursor:pointer}.kr:hover{border-color:var(--ln2)}
 .crumb{font:10.5px var(--mono);color:var(--mut);margin-bottom:12px}
 .sec{font:600 10.5px var(--mono);color:var(--mut);letter-spacing:.6px;text-transform:uppercase;margin:18px 0 6px}
 .box{border-radius:8px;padding:10px 12px;margin:8px 0;border:1px solid}
@@ -109,9 +116,9 @@ img.ex{max-width:100%;border-radius:6px;margin-top:10px}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let D=null,tab='map',sel=null;const open=new Set();
-const NW=240,NH=86,GX=320,GY=16;
+const NW=240,NH=86,GX=36,GY=70;
 const KC={root:'--root',cat:'--cat',grp:'--grp',det:'--det',ok:'--ok',no:'--no',test:'--test',tries:'--tries'};
-const KL={root:'Задача',cat:'Раздел',grp:'Вещь',det:'Деталь',ok:'Работает',no:'Не работает',test:'Проверяем',tries:'Попытки'};
+const KL={root:'Задача',cat:'Направление',grp:'Вид товара',det:'Что проверяем',ok:'Так работает',no:'Так не работает',test:'Проверяем сейчас',tries:'Попытки'};
 const NOTE='lab_notes_v1';
 const notes=()=>{try{return JSON.parse(localStorage.getItem(NOTE)||'{}')}catch(e){return{}}};
 const setNote=(k,v)=>{try{const n=notes();n[k]=v;localStorage.setItem(NOTE,JSON.stringify(n))}catch(e){}};
@@ -133,41 +140,70 @@ function build(n){const k=kindOf(n);const v={id:n.id,k,t:n.title,src:n,ch:[]};
   if(n.open)v.ch.push({id:n.id+'~test',k:'test',t:n.open,src:n,ch:[]});
  }
  return v}
+
+const CATS=[['логотип, патч или надпись',/логотип|патч|лого|надпис|шрифт|букв|эмблем|нашивк/],['качество («как ИИ», рябь, пластик)',/качеств|ряб|пластик|мутн|нейросет|резк|нереал/],['размер и пропорции',/размер|пропорц|больш|мален|меньше|крупн|мелк|шире|уже|раздут|плоск/],['молния и бегунки',/молни|бегун|собачк|пуллер|язычок|фурнитур|карабин/],['мятая, кривая',/мят|залом|крив|помят|складк/],['ремень',/ремен|ремеш/],['линзы C.P.',/линз|очк/],['цвет',/цвет|оттен|темн|светл|желт/],['лишняя или пропущенная деталь',/лишн|бирк|нитк|добав|придум|нет /],['тень и фон',/тень|тени|фон/],['шнурки',/шнур|завязк/],['воротник и капюшон',/воротник|капюшон|стойк/],['карманы',/карман/],['ракурс',/ракурс|спереди|сбоку|наклон|перспектив/]];
+function reasons(t){const c={};t.filter(x=>x.r==='fail'||x.r==='part').forEach(x=>{const a=(x.a||'').toLowerCase();CATS.forEach(([k,re])=>{if(re.test(a))c[k]=(c[k]||0)+1})});return Object.entries(c).sort((a,b)=>b[1]-a[1])}
+const srt=t=>t.slice().sort((a,b)=>a.d<b.d?-1:a.d>b.d?1:0);
+const pc=(a,b)=>b?Math.round(100*a/b):0;
+function status(n){const t=srt(n.tries||[]).filter(x=>x.r!=='wait');const l5=t.slice(-5);let st=0;for(let i=t.length-1;i>=0&&t[i].r==='win';i--)st++;
+ const w5=l5.filter(x=>x.r==='win').length;
+ if(!t.length)return{ic:'⚪',tx:'ещё не пробовали — рецепт из ваших правил',c:'test'};
+ if(st>=3)return{ic:'✅',tx:`работает: ${st} последних подряд — «Да»`,c:'ok'};
+ if(!w5)return{ic:'❌',tx:`рецепта пока нет: последние ${l5.length} — неудачи`,c:'no'};
+ return{ic:'🟡',tx:`ещё отлаживаем: из последних ${l5.length} удачных ${w5}`,c:'test'}}
+function verdict(t){t=srt(t).filter(x=>x.r!=='wait');if(!t.length)return'Попыток ещё не было.';const c=cnt(t),rs=reasons(t),out=[];
+ if(rs.length){const [k,v]=rs[0];out.push(`Главная причина неудач — <b>${esc(k)}</b> (в ${v} из ${c.f} неудач). Пока не решим её, остальное мало что даст.`)}
+ if(t.length>=8){const h=Math.floor(t.length/2),a=t.slice(0,h),b=t.slice(h),pa=pc(a.filter(x=>x.r==='win').length,a.length),pb=pc(b.filter(x=>x.r==='win').length,b.length);
+  if(pb-pa>=10)out.push(`Становится лучше: было ${pa}% удачных, стало ${pb}%.`);else if(pa-pb>=10)out.push(`Стало хуже: было ${pa}% удачных, стало ${pb}%. Если способ не меняли — возможно, изменился сам GPT.`);else out.push(`Успех держится на одном уровне: около ${pb}% удачных.`)}
+ const md={};t.forEach(x=>{const m=x.mdl||'не записана';(md[m]=md[m]||{w:0,n:0}).n++;if(x.r==='win')md[m].w++});const ms=Object.entries(md).filter(([m,v])=>v.n>=3);
+ if(ms.length>1)out.push('По моделям: '+ms.map(([m,v])=>`${esc(m)} — ${pc(v.w,v.n)}% удачных из ${v.n}`).join('; ')+'.');
+ return out.join(' ')}
+function nodeLines(n,k){const t=k==='det'?(n.tries||[]):tries(n.id),c=cnt(t);let h='';
+ if(c.n)h+=`<div class="ln">Попыток <b>${c.n}</b> · удачных <b>${c.w}</b> (${pc(c.w,c.n)}%)</div>`;else h+=`<div class="ln">Попыток пока нет</div>`;
+ if(k==='det'){const s=status(n);h+=`<div class="ln">${s.ic} ${esc(s.tx)}</div>`;const w=lastOf(n.tries||[],'win');if(w)h+=`<div class="ln" style="color:var(--mut)">последнее «Да» ${dd(w.d)} · ${esc(w.mdl||'модель не записана')}</div>`}
+ else if(c.n){const rs=reasons(t);if(rs.length)h+=`<div class="ln" style="color:var(--mut)">чаще всего не так: ${esc(rs[0][0])}</div>`}
+ return h}
 let flat=[];
-function layout(v,d,y){v.x=d*GX;if(!v.ch.length){v.y=y.v;y.v+=NH+GY}else{v.ch.forEach(c=>layout(c,d+1,y));v.y=(v.ch[0].y+v.ch[v.ch.length-1].y)/2}flat.push(v)}
+function collect(v,d){v.d=d;flat.push(v);v.ch.forEach(c=>collect(c,d+1))}
+function layout(v,x,lv){if(!v.ch.length){v.x=x.v;x.v+=NW+GX}else{v.ch.forEach(c=>layout(c,x,lv));const a=v.ch[0].x,b=v.ch[v.ch.length-1].x;v.x=(a+b)/2;if(v.x<x.v-NW-GX&&false)v.x=x.v}v.y=lv[v.d]}
 const short=(s,n)=>{s=String(s);return s.length>n?s.slice(0,n-1)+'…':s};
 const BIG=['root','cat','grp','det'];
 function timeline(t){const days=byDay(t).slice(-14);if(!days.length)return'';const mx=Math.max(...days.map(d=>d.w+d.f+d.o),1);
  return`<div class="tl">${days.map(d=>{const h=Math.max(3,Math.round(14*(d.w+d.f+d.o)/mx));const c=d.f>d.w?'var(--no)':(d.w?'var(--ok)':'var(--mut2)');return`<span style="height:${h}px;background:${c}"></span>`}).join('')}</div><div class="tld"><span>${dd(days[0].d)}</span><span>${dd(days[days.length-1].d)}</span></div>`}
-function draw(){flat=[];layout(build(D.nodes.find(n=>n.id==='root')),0,{v:0});
- const W=$('#world');W.querySelectorAll('.nd').forEach(e=>e.remove());let paths='';const neutral=cssv('--ln2');
- flat.forEach(v=>v.ch.forEach(c=>{const x1=v.x+NW,y1=v.y+NH/2,x2=c.x,y2=c.y+NH/2,mx=(x1+x2)/2;
-  const col=['ok','no','test'].includes(c.k)?cssv(KC[c.k]):neutral;
-  paths+=`<path class="ed ${c.k==='ok'?'flow':''}" stroke="${col}" d="M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}"/>`}));
- const maxX=Math.max(...flat.map(v=>v.x))+NW+40,maxY=Math.max(...flat.map(v=>v.y))+NH+40;
- const S=$('#edges');S.setAttribute('width',maxX);S.setAttribute('height',maxY);S.innerHTML=paths;
+function draw(){flat=[];const R=build(D.nodes.find(n=>n.id==='root'));collect(R,0);flat.forEach(v=>{v.x=0;v.y=0});
+ const W=$('#world');W.querySelectorAll('.nd').forEach(e=>e.remove());
  const frag=document.createDocumentFragment();
  flat.forEach(v=>{const e=document.createElement('div');e.className='nd k-'+v.k+(sel===v.id?' sel':'');e.style.left=v.x+'px';e.style.top=v.y+'px';e.style.minHeight=NH+'px';e.style.setProperty('--c',`var(${KC[v.k]})`);e.dataset.id=v.id;
   let cntt='',sb='',tl='';const n=v.src;
-  if(BIG.includes(v.k)){const t=tries(n.id),c=cnt(t);if(c.n)cntt=`✓${c.w} ✕${c.f}`;
-   if(v.k==='det'){sb=n.conf?`рецепт: ${esc(n.conf)}`:'';tl=timeline(n.tries||[])}else if(c.n)tl=timeline(t)}
-  if(v.k==='ok'){const w=lastOf(n.tries||[],'win');sb=w?`последний ✓ ${dd(w.d)} · ${esc(w.mdl||'')}`:`по правилам · ${esc(n.conf||'')}`}
-  if(v.k==='no'){const m=(String(v.t).match(/\(([^)]*\d{3,4}[^)]*)\)/)||[])[1];sb=m?`карточки: ${esc(m)}`:''}
-  if(v.k==='test'){sb='ждёт вашей оценки'}
+  let lines='';
+  if(BIG.includes(v.k)){lines=v.k==='root'?'':nodeLines(n,v.k);if(v.k!=='root'&&!open.has(n.id)&&(kids(n.id).length||n.recipe))lines+=`<div class="ln" style="color:var(--c)">▾ нажмите — раскрыть</div>`}
+  if(v.k==='ok'){const ws=(n.tries||[]).filter(x=>x.r==='win');const w=lastOf(n.tries||[],'win');sb=ws.length?`сработал ${ws.length} раз · последний ${dd(w.d)} · ${esc(w.mdl||'модель не записана')}`:'взят из ваших правил, ещё не проверяли'}
+  if(v.k==='no'){const m=(String(v.t).match(/\(([^)]*\d{3,4}[^)]*)\)/)||[])[1];sb=m?`видно на карточках: ${esc(m)}`:''}
+  if(v.k==='test'){sb='ждёт вашей оценки на «Решениях»'}
   const hasCh=BIG.includes(v.k)&&(kids(n.id).length||n.recipe||(n.nogo||[]).length);
-  e.innerHTML=`<div class="pt l"></div>${hasCh?`<div class="pt r ${open.has(n.id)?'has':''}"></div>`:''}<div class="hd"><span class="sq"></span>${KL[v.k]}<span class="cnt">${cntt}</span></div><div class="bd"><div class="tt">${esc(short(v.t,BIG.includes(v.k)?54:92))}</div>${sb?`<div class="sb">${sb}</div>`:''}${tl}</div>`;
+  e.innerHTML=`<div class="pt l"></div>${hasCh?`<div class="pt r ${open.has(n.id)?'has':''}"></div>`:''}<div class="hd"><span class="sq"></span>${KL[v.k]}</div><div class="bd"><div class="tt">${esc(short(v.t,BIG.includes(v.k)?54:110))}</div>${lines}${sb?`<div class="sb">${sb}</div>`:''}</div>`;
   frag.appendChild(e)});
- W.appendChild(frag);W.style.width=maxX+'px';W.style.height=maxY+'px';miniView()}
+ W.appendChild(frag);
+ const els={};W.querySelectorAll('.nd').forEach(e=>{els[e.dataset.id]=e;const v=flat.find(q=>q.id===e.dataset.id);v.h=e.offsetHeight});
+ const lh=[];flat.forEach(v=>{lh[v.d]=Math.max(lh[v.d]||0,v.h)});const lv=[0];for(let i=1;i<lh.length;i++)lv[i]=lv[i-1]+lh[i-1]+GY;
+ layout(R,{v:0},lv);flat.forEach(v=>{const e=els[v.id];e.style.left=v.x+'px';e.style.top=v.y+'px'});
+ let paths='';const neutral=cssv('--ln2');
+ flat.forEach(v=>v.ch.forEach(c=>{const x1=v.x+NW/2,y1=v.y+v.h,x2=c.x+NW/2,y2=c.y,my=(y1+y2)/2;
+  const col=['ok','no','test'].includes(c.k)?cssv(KC[c.k]):neutral;
+  paths+=`<path class="ed ${c.k==='ok'?'flow':''}" stroke="${col}" d="M${x1},${y1} C${x1},${my} ${x2},${my} ${x2},${y2}"/>`}));
+ const maxX=Math.max(...flat.map(v=>v.x))+NW+40,maxY=Math.max(...flat.map(v=>v.y+v.h))+40;
+ const S=$('#edges');S.setAttribute('width',maxX);S.setAttribute('height',maxY);S.innerHTML=paths;
+ W.style.width=maxX+'px';W.style.height=maxY+'px';miniView()}
 let cam={x:40,y:80,s:1};
 function apply(){$('#world').style.transform=`translate(${cam.x}px,${cam.y}px) scale(${cam.s})`;miniView()}
-function bounds(){return{w:Math.max(...flat.map(v=>v.x))+NW,h:Math.max(...flat.map(v=>v.y))+NH}}
+function bounds(){return{w:Math.max(...flat.map(v=>v.x))+NW,h:Math.max(...flat.map(v=>v.y+(v.h||NH)))}}
 function fit(){const r=$('#vp').getBoundingClientRect(),b=bounds();
  cam.s=Math.min(1.1,Math.max(.12,Math.min((r.width-80)/b.w,(r.height-120)/b.h)));cam.x=Math.max(30,(r.width-b.w*cam.s)/2);cam.y=Math.max(50,(r.height-b.h*cam.s)/2);apply()}
 function zoomAt(f,cx,cy){const ns=Math.min(2.5,Math.max(.1,cam.s*f));cam.x=cx-(cx-cam.x)*ns/cam.s;cam.y=cy-(cy-cam.y)*ns/cam.s;cam.s=ns;apply()}
 let mk=null;
 function miniView(){if(!flat.length)return;const c=$('#mc'),x=c.getContext('2d'),b=bounds();const k=Math.min((c.width-20)/b.w,(c.height-20)/b.h);mk={k};
  const r=$('#vp').getBoundingClientRect();x.clearRect(0,0,c.width,c.height);
- flat.forEach(v=>{x.fillStyle=cssv(KC[v.k]);x.globalAlpha=.7;x.fillRect(10+v.x*k,10+v.y*k,Math.max(2,NW*k),Math.max(2,NH*k*.7))});x.globalAlpha=1;
+ flat.forEach(v=>{x.fillStyle=cssv(KC[v.k]);x.globalAlpha=.7;x.fillRect(10+v.x*k,10+v.y*k,Math.max(2,NW*k),Math.max(2,(v.h||NH)*k*.8))});x.globalAlpha=1;
  x.strokeStyle='#ffffffaa';x.lineWidth=2;x.strokeRect(10+(-cam.x/cam.s)*k,10+(-cam.y/cam.s)*k,(r.width/cam.s)*k,(r.height/cam.s)*k)}
 $('#mini').onclick=e=>{const r=e.currentTarget.getBoundingClientRect(),c=$('#mc');const px=(e.clientX-r.left)*c.width/r.width,py=(e.clientY-r.top)*c.height/r.height;
  const wx=(px-10)/mk.k,wy=(py-10)/mk.k,vr=$('#vp').getBoundingClientRect();cam.x=vr.width/2-wx*cam.s;cam.y=vr.height/2-wy*cam.s;apply()};
@@ -183,17 +219,28 @@ vp.addEventListener('pointerup',up);vp.addEventListener('pointercancel',up);
 vp.addEventListener('wheel',e=>{e.preventDefault();const r=vp.getBoundingClientRect();
  if(e.ctrlKey||e.deltaMode||Math.abs(e.deltaY)>=40&&!e.deltaX)zoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.01:.0015)),e.clientX-r.left,e.clientY-r.top);else{cam.x-=e.deltaX;cam.y-=e.deltaY;apply()}},{passive:false});
 function clickNode(id,toggleOnly){const base=id.split('~')[0];const n=D.nodes.find(x=>x.id===base);const k=kindOf(n);
- if(!id.includes('~')){if(k!=='det'||toggleOnly||!open.has(id)){open.has(id)?open.delete(id):open.add(id);draw()}if(k!=='det')return}
+ if(!id.includes('~')){if(k!=='det'||toggleOnly||!open.has(id)){open.has(id)?open.delete(id):open.add(id);draw()}if(k==='root')return}
  sel=id;document.querySelectorAll('.nd').forEach(e=>e.classList.toggle('sel',e.dataset.id===id));showPanel(n)}
 function crumb(n){const a=[];let c=n;while(c){a.unshift(c.title);c=D.nodes.find(x=>x.id===c.parent)}return a.join(' → ')}
-function showPanel(n){const t=n.tries||[];let h=`<div class="crumb">${esc(crumb(n))}</div><h2>${esc(n.title)}</h2>`;
- if(n.recipe&&n.recipe!=='—'){const w=lastOf(t,'win');h+=`<div class="box b-ok"><h4>✓ Работает — рецепт (${esc(n.conf)})</h4>${esc(n.recipe)}${n.prompt?`<pre>${esc(n.prompt)}</pre>`:''}<div class="meta">${w?`последнее «Да»: ${dd(w.d)} · карточка ${esc(w.card)} · ${esc(w.mdl||'модель не записана')}`:'выведено из правил и ваших слов'}</div></div>`}
- if(n.nogo&&n.nogo.length)h+=`<div class="box b-no"><h4>✕ Не работает — больше не пробую</h4><ul style="margin:0;padding-left:18px">${n.nogo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
- if(n.open)h+=`<div class="box b-test"><h4>⧗ Проверяем сейчас</h4>${esc(n.open)}</div>`;
- const days=byDay(t);if(days.length){h+=`<div class="sec">По дням — видно, если GPT стал хуже</div><div class="days">${days.slice().reverse().map(d=>{const tot=d.w+d.f+d.o;return`<span>${dd(d.d)}</span><div class="bar"><span style="width:${100*d.w/tot}%;background:var(--ok)"></span><span style="width:${100*d.f/tot}%;background:var(--no)"></span><span style="width:${100*d.o/tot}%;background:var(--mut2)"></span></div><span>✓${d.w} ✕${d.f} · ${esc([...d.mdl].join(', ')||'—')}</span>`}).join('')}</div>`}
- if(t.length)h+=`<div class="sec">Все попытки (${t.length}) — новые сверху</div>${t.slice().reverse().map(x=>`<div class="tr"><div>${RI[x.r]||''} <b>${esc(x.art)}</b> <span class="mut">· ${dd(x.d)} · №${esc(x.card)} · ${esc(x.mdl||'модель не записана')}</span></div><div class="mut">${esc(x.m)}</div>${x.a?`<div class="ta">«${esc(x.a)}»</div>`:''}</div>`).join('')}`;
+let pf='all',ps='new';
+function showPanel(n){const k=kindOf(n),t=k==='det'?(n.tries||[]):tries(n.id),c=cnt(t);let h=`<div class="crumb">${esc(crumb(n))}</div><h2>${esc(n.title)}</h2>`;
+ h+=`<div class="box b-sum"><h4>Итог</h4>${c.n?`Пробовали <b>${c.n}</b> раз: удачных <b>${c.w}</b>, неудачных <b>${c.f}</b> (${pc(c.w,c.n)}% удачных).`:'Попыток пока нет.'}`;
+ const rs=reasons(t);if(rs.length)h+=`<div style="margin-top:6px">Что чаще всего было не так:</div><div class="rsn">${rs.slice(0,6).map(([r,v])=>`<div><span>${esc(r)}</span><i style="width:${Math.max(4,pc(v,rs[0][1]))}%"></i><b>${v}</b></div>`).join('')}</div>`;
+ h+=`<div class="vd"><b>Вывод:</b> ${n.why?esc(n.why)+' ':''}${verdict(t)}</div></div>`;
+ if(k==='det'){const s=status(n);
+  if(n.recipe&&n.recipe!=='—'){h+=`<div class="box b-ok"><h4>✓ Как делать (рецепт)</h4><div class="st2">${s.ic} ${esc(s.tx)}</div>${esc(n.recipe)}${n.prompt?`<details class="dt"><summary>Текст для GPT (английский)</summary><pre>${esc(n.prompt)}</pre></details>`:''}</div>`}
+  if(n.nogo&&n.nogo.length)h+=`<div class="box b-no"><h4>✕ Так не делать — уже не сработало</h4><ul style="margin:0;padding-left:18px">${n.nogo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+  if(n.open)h+=`<div class="box b-test"><h4>⧗ Проверяем сейчас</h4>${esc(n.open)}</div>`}
+ else{const ks=kids(n.id).map(x=>{const tt=kindOf(x)==='det'?(x.tries||[]):tries(x.id),cc=cnt(tt);return{x,cc}}).filter(o=>o.cc.n).sort((a,b)=>b.cc.f-a.cc.f);
+  if(ks.length)h+=`<div class="sec">Где больше всего неудач</div>${ks.map(o=>`<div class="kr" data-go="${esc(o.x.id)}"><span>${esc(o.x.title)}</span><span class="mut">✓${o.cc.w} ✕${o.cc.f} · ${pc(o.cc.w,o.cc.n)}%</span></div>`).join('')}`}
+ const days=byDay(t);if(days.length)h+=`<details class="dt"><summary>По дням — видно, если GPT стал хуже (${days.length} дн.)</summary><div class="days">${days.slice().reverse().map(d=>{const tot=d.w+d.f+d.o;return`<span>${dd(d.d)}</span><div class="bar"><span style="width:${100*d.w/tot}%;background:var(--ok)"></span><span style="width:${100*d.f/tot}%;background:var(--no)"></span><span style="width:${100*d.o/tot}%;background:var(--mut2)"></span></div><span>✓${d.w} ✕${d.f} · ${esc([...d.mdl].join(', ')||'—')}</span>`}).join('')}</div></details>`;
+ if(t.length)h+=`<details class="dt" id="exd"><summary>Примеры — все попытки (${t.length})</summary><div class="flt">${[['all','Все'],['win','Удачные'],['fail','Неудачные'],['part','Частично']].map(([v,l])=>`<button data-pf="${v}" class="${pf===v?'on':''}">${l}</button>`).join('')}<span style="flex:1"></span>${[['new','Новые'],['old','Старые']].map(([v,l])=>`<button data-ps="${v}" class="${ps===v?'on':''}">${l}</button>`).join('')}</div><div id="exl"></div></details>`;
  h+=`<div class="sec">Ваша заметка к этой ветке</div><textarea id="nt" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
- $('#pc').innerHTML=h;$('#panel').classList.add('on');$('#panel').scrollTop=0;$('#nt').oninput=e=>setNote(n.id,e.target.value)}
+ $('#pc').innerHTML=h;$('#panel').classList.add('on');$('#panel').scrollTop=0;$('#nt').oninput=e=>setNote(n.id,e.target.value);
+ const exl=()=>{const el=$('#exl');if(!el)return;let a=srt(t);if(ps==='new')a.reverse();if(pf!=='all')a=a.filter(x=>x.r===pf);
+  el.innerHTML=a.length?a.map(x=>`<div class="tr"><div>${RI[x.r]||''} <b>${esc(x.art)}</b> <span class="mut">· ${dd(x.d)} · №${esc(x.card)} · ${esc(x.mdl||'модель не записана')}</span></div><div class="mut">${esc(x.m)}</div>${x.a?`<div class="ta">«${esc(x.a)}»</div>`:''}</div>`).join(''):'<div class="mut" style="padding:8px 0">Нет таких попыток.</div>';
+  document.querySelectorAll('#pc [data-pf]').forEach(b=>b.classList.toggle('on',b.dataset.pf===pf));document.querySelectorAll('#pc [data-ps]').forEach(b=>b.classList.toggle('on',b.dataset.ps===ps))};
+ exl();$('#pc').onclick=e=>{const b=e.target.closest('[data-pf],[data-ps],[data-go]');if(!b)return;if(b.dataset.go){const x=D.nodes.find(q=>q.id===b.dataset.go);let p=x;while(p){open.add(p.id);p=D.nodes.find(q=>q.id===p.parent)}draw();sel=x.id;showPanel(x);return}if(b.dataset.pf)pf=b.dataset.pf;if(b.dataset.ps)ps=b.dataset.ps;exl()}}
 $('#px').onclick=()=>{$('#panel').classList.remove('on');sel=null;document.querySelectorAll('.nd.sel').forEach(e=>e.classList.remove('sel'))};
 $('#zi').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(1.25,r.width/2,r.height/2)};
 $('#zo').onclick=()=>{const r=vp.getBoundingClientRect();zoomAt(.8,r.width/2,r.height/2)};
