@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Лаборатория генерации фото — Caskade</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#101418">
+<style>
+:root{--ink:#101418;--paper:#f4f2ec;--line:#c9c4b6;--win:#1d7a46;--winb:#e3f1e8;--fail:#b3261e;--failb:#f8e4e1;--wait:#9a6b00;--waitb:#fbf0d4;--mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.45 -apple-system,"Segoe UI",Roboto,sans-serif}
+header{background:var(--ink);color:#f4f2ec;padding:18px 20px 0}
+h1{margin:0;font:700 22px/1.2 var(--mono);letter-spacing:-.5px}
+h1 small{display:block;font:400 12px var(--mono);opacity:.65;margin-top:4px}
+.stats{display:flex;gap:18px;flex-wrap:wrap;margin:14px 0 12px;font:12px var(--mono)}
+.stats b{display:block;font-size:22px}
+nav{display:flex;gap:2px;overflow-x:auto}
+nav button{background:none;border:0;color:#aab;padding:10px 14px;font:600 13px var(--mono);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:#fff;border-color:#5fd38d}
+main{max-width:980px;margin:0 auto;padding:18px 16px 80px}
+.tools{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap}
+input[type=search]{flex:1;min-width:180px;padding:9px 12px;border:1.5px solid var(--ink);background:#fff;font:14px var(--mono)}
+.btn{border:1.5px solid var(--ink);background:#fff;padding:8px 12px;font:600 12px var(--mono);cursor:pointer}
+.btn:hover{background:var(--ink);color:#fff}
+/* дерево */
+.tree ul.tr{list-style:none;margin:0;padding-left:22px;border-left:2px solid var(--line)}
+.tree>ul.tr{padding-left:0;border:0}
+.tree ul.tr>li{position:relative;margin:6px 0}
+.tree ul.tr ul.tr>li:before{content:"";position:absolute;left:-22px;top:17px;width:18px;border-top:2px solid var(--line)}
+.nd{display:flex;align-items:center;gap:8px;padding:7px 10px;background:#fff;border:1.5px solid var(--ink);cursor:pointer;flex-wrap:wrap}
+.nd.grp{background:var(--ink);color:#fff}
+.nd .t{font-weight:600;flex:1}
+.pill{font:600 11px var(--mono);padding:2px 7px;border-radius:2px}
+.p-win{background:var(--winb);color:var(--win)}.p-fail{background:var(--failb);color:var(--fail)}.p-wait{background:var(--waitb);color:var(--wait)}
+.conf{font:11px var(--mono);opacity:.75}
+.dots{display:flex;gap:2px;flex-wrap:wrap;max-width:260px}
+.dot{width:8px;height:8px;border-radius:50%}
+.d-win{background:var(--win)}.d-fail{background:var(--fail)}.d-part{background:#e08a00}.d-wait{background:#bbb}
+.det{display:none;border:1.5px solid var(--ink);border-top:0;background:#fff;padding:12px 14px}
+.open>.det{display:block}
+.box{padding:10px 12px;margin:8px 0;border-left:5px solid}
+.box h4{margin:0 0 4px;font:700 12px var(--mono);text-transform:uppercase;letter-spacing:.5px}
+.b-win{background:var(--winb);border-color:var(--win)}
+.b-fail{background:var(--failb);border-color:var(--fail)}
+.b-wait{background:var(--waitb);border-color:var(--wait)}
+.b-fail li{text-decoration:line-through;text-decoration-color:rgba(179,38,30,.5)}
+pre{white-space:pre-wrap;background:#101418;color:#d7f5e2;padding:10px;font:12px/1.5 var(--mono);margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:13px}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+th{font:700 11px var(--mono);text-transform:uppercase}
+textarea{width:100%;min-height:60px;border:1.5px solid var(--ink);padding:8px;font:14px inherit}
+.card{background:#fff;border:1.5px solid var(--ink);padding:14px;margin:12px 0}
+.card h3{margin:0 0 6px}
+.v{display:flex;gap:10px;align-items:flex-start;margin:6px 0}
+.v .k{font:700 16px var(--mono);min-width:28px}
+img.ex{max-width:100%;border:1px solid var(--line);margin-top:8px}
+.muted{opacity:.7;font-size:13px}
+.flow{font:13px var(--mono);line-height:1.9}
+.flow b{background:var(--ink);color:#fff;padding:1px 6px}
+.flow .y{color:var(--win);font-weight:700}.flow .n{color:var(--fail);font-weight:700}
+</style>
+</head>
+<body>
+<header>
+<h1>ЛАБОРАТОРИЯ ГЕНЕРАЦИИ ФОТО<small>Caskade · что пробовали → что сработало → рецепт · обновлено <span id="upd"></span></small></h1>
+<div class="stats" id="stats"></div>
+<nav id="nav"></nav>
+</header>
+<main id="main"><p>Загрузка…</p></main>
+<script>
+const $=(s,e=document)=>e.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let D=null,tab='tree',q='';
+const TABS=[['tree','Дерево'],['exp','Эксперименты'],['rules','Правила'],['models','Модели'],['drift','GPT меняется'],['how','Как работает']];
+const NOTE_KEY='lab_notes_v1';
+const notes=()=>{try{return JSON.parse(localStorage.getItem(NOTE_KEY)||'{}')}catch(e){return{}}};
+const saveNote=(id,v)=>{try{const n=notes();n[id]=v;localStorage.setItem(NOTE_KEY,JSON.stringify(n))}catch(e){}};
+const RES={win:['✅','d-win'],fail:['❌','d-fail'],part:['◐','d-part'],wait:['…','d-wait']};
+function kids(id){return D.nodes.filter(n=>n.parent===id)}
+function allTries(id){let t=[...(D.nodes.find(n=>n.id===id).tries||[])];kids(id).forEach(k=>t=t.concat(allTries(k.id)));return t}
+function stat(t){const w=t.filter(x=>x.r==='win').length,f=t.filter(x=>x.r==='fail'||x.r==='part').length;return{w,f,n:t.length}}
+function renderStats(){const t=allTries('root'),s=stat(t);const pct=s.w+s.f?Math.round(100*s.w/(s.w+s.f)):0;
+$('#stats').innerHTML=`<div><b>${s.n}</b>попыток с оценкой</div><div><b style="color:#5fd38d">${s.w}</b>приняты («Да»)</div><div><b style="color:#ff8a80">${s.f}</b>переделки</div><div><b>${pct}%</b>принято</div><div><b>${D.nodes.filter(n=>n.recipe&&n.conf==='проверено').length}</b>проверенных рецептов</div>`}
+function renderNav(){$('#nav').innerHTML=TABS.map(([k,l])=>`<button data-t="${k}" class="${k===tab?'on':''}">${l}</button>`).join('');
+$('#nav').onclick=e=>{const b=e.target.closest('button');if(b){tab=b.dataset.t;render()}}}
+function nodeHTML(n){const ch=kids(n.id);const t=allTries(n.id),s=stat(t);const grp=ch.length>0;
+const match=!q||JSON.stringify(t).toLowerCase().includes(q)||n.title.toLowerCase().includes(q)||(n.recipe||'').toLowerCase().includes(q);
+if(!match&&!ch.some(c=>JSON.stringify(allTries(c.id)).toLowerCase().includes(q)||c.title.toLowerCase().includes(q)))return'';
+let h=`<li data-id="${n.id}" class="${q&&!grp?'open':''}"><div class="nd ${grp?'grp':''}"><span class="t">${esc(n.title)}</span>`;
+if(s.n)h+=`<span class="pill p-win">✅ ${s.w}</span><span class="pill p-fail">❌ ${s.f}</span>`;
+if(n.conf)h+=`<span class="conf">рецепт: ${esc(n.conf)}</span>`;
+if(!grp&&t.length)h+=`<span class="dots">${t.slice(-40).map(x=>`<span class="dot ${RES[x.r][1]}" title="${esc(x.d+' '+x.art)}"></span>`).join('')}</span>`;
+h+=`</div>`;
+if(!grp)h+=`<div class="det">${detHTML(n)}</div>`;
+if(grp)h+=`<ul class="tr">${ch.map(nodeHTML).join('')}</ul>`;
+return h+'</li>'}
+function detHTML(n){let h='';
+if(n.recipe)h+=`<div class="box b-win"><h4>Рецепт сейчас (${esc(n.conf)})</h4>${esc(n.recipe)}</div>`;
+if(n.prompt)h+=`<div class="muted">Ключевая фраза для GPT:</div><pre>${esc(n.prompt)}</pre>`;
+if(n.nogo&&n.nogo.length)h+=`<div class="box b-fail"><h4>Не работает — выкинуто</h4><ul>${n.nogo.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`;
+if(n.open)h+=`<div class="box b-wait"><h4>Сейчас проверяем</h4>${esc(n.open)}</div>`;
+const t=(n.tries||[]).filter(x=>!q||JSON.stringify(x).toLowerCase().includes(q));
+if(t.length)h+=`<h4 style="font:700 12px var(--mono);margin:12px 0 4px">ПОПЫТКИ (${t.length})</h4><table><tr><th></th><th>дата</th><th>№</th><th>товар</th><th>как делали</th><th>слова Артема</th></tr>${t.slice().reverse().map(x=>`<tr><td>${RES[x.r][0]}</td><td>${esc(x.d.slice(5))}</td><td>${esc(x.card)}</td><td>${esc(x.art)}</td><td>${esc(x.m)}</td><td>${esc(x.a)}</td></tr>`).join('')}</table>`;
+h+=`<h4 style="font:700 12px var(--mono);margin:12px 0 4px">ВАША ЗАМЕТКА К ЭТОЙ ВЕТКЕ</h4><textarea data-note="${n.id}" placeholder="Что не так / как должно быть — я прочитаю">${esc(notes()[n.id]||'')}</textarea>`;
+return h}
+function render(){renderNav();const m=$('#main');let h='';
+if(tab==='tree'){h=`<div class="tools"><input type="search" id="q" placeholder="поиск: артикул, деталь, слово…" value="${esc(q)}"><button class="btn" id="cp">Скопировать мои заметки для Claude</button></div>
+<div class="flow" style="margin-bottom:12px">Как читать: <b>задача</b> → <b>вещь</b> → <b>деталь</b> → попытки <span class="y">✅ да</span> / <span class="n">❌ нет</span> → <b>рецепт</b>. Нажмите на деталь — откроется.</div>
+<div class="tree"><ul class="tr">${nodeHTML(D.nodes.find(n=>n.id==='root'))}</ul></div>`}
+if(tab==='exp'){h=D.exp.map(e=>`<div class="card"><div class="muted">${esc(e.d)} · ветка: ${esc((D.nodes.find(n=>n.id===e.node)||{}).title)}</div><h3>${esc(e.title)}</h3>${e.variants.map(v=>`<div class="v"><span class="k">${esc(v.k)}</span><span>${RES[v.r][0]}</span><div><b>${esc(v.how)}</b><br><span class="muted">${esc(v.note)}</span></div></div>`).join('')}${e.img?`<img class="ex" src="${esc(e.img)}" alt=""><div class="muted">${esc(e.imgcap||'')}</div>`:''}<div class="box b-wait"><h4>Дальше</h4>${esc(e.next)}</div></div>`).join('')}
+if(tab==='rules'){h=`<div class="card"><h3>Общие правила (выведены из ваших оценок)</h3><table><tr><th>#</th><th>правило</th><th>откуда</th></tr>${D.rules.map((r,i)=>`<tr><td>${i+1}</td><td>${esc(r.t)}</td><td class="muted">${esc(r.ev)}</td></tr>`).join('')}</table></div>`}
+if(tab==='models'){h=`<div class="card"><h3>Чем генерируем и что знаем по тестам</h3><table><tr><th>инструмент</th><th>что выяснили</th><th>вывод</th><th>тесты</th></tr>${D.models.map(r=>`<tr><td><b>${esc(r.name)}</b></td><td>${esc(r.note)}</td><td>${esc(r.verdict)}</td><td class="muted">${esc(r.tests)}</td></tr>`).join('')}</table></div>
+<div class="card"><h3>Контрольные тесты</h3><p class="muted">Один и тот же промпт на одной и той же вещи раз в неделю (и при смене модели). Если результат хуже прошлого — GPT поменялся, записываю во вкладку «GPT меняется».</p><table><tr><th>тест</th><th>что проверяет</th></tr>${D.bench.map(b=>`<tr><td>${esc(b.name)}</td><td>${esc(b.why)}</td></tr>`).join('')}</table></div>`}
+if(tab==='drift'){h=`<div class="card"><h3>GPT отвечает иначе — журнал</h3><table><tr><th>дата</th><th>что заметили</th><th>как влияет</th><th>что делаем</th></tr>${D.drift.map(r=>`<tr><td>${esc(r.d)}</td><td>${esc(r.what)}</td><td>${esc(r.effect)}</td><td>${esc(r.do)}</td></tr>`).join('')}</table></div>`}
+if(tab==='how'){h=`<div class="card"><h3>Как это работает</h3><div class="flow">
+1. Новая картинка → я открываю ветку этой вещи и детали здесь.<br>
+2. Есть <span class="y">рецепт «проверено»</span> → делаю строго по нему.<br>
+3. Рецепта нет или «гипотеза» → <b>А/Б тест</b>: 2–3 разных способа одновременно, сам сравниваю с оригиналом, вам показываю только лучший.<br>
+4. Ваша оценка → строка в «попытках»: <span class="y">✅</span> — способ поднимается в рецепт, <span class="n">❌</span> — уходит в «не работает» и больше не пробуется.<br>
+5. Раз в неделю — контрольные тесты: видно, когда GPT начинает отвечать иначе.</div>
+<p class="muted">Страница не зависит от серверов Anthropic: лежит на GitHub (бесплатно), после первого открытия работает и без интернета. На телефоне: «Поделиться → На экран Домой». Ваши заметки хранятся в этом браузере; кнопка «Скопировать мои заметки для Claude» — и вставьте мне в чат.</p></div>`}
+m.innerHTML=h;
+const qi=$('#q');if(qi){qi.oninput=()=>{q=qi.value.trim().toLowerCase();const pos=qi.selectionStart;render();const n=$('#q');n.focus();n.setSelectionRange(pos,pos)}}
+const cp=$('#cp');if(cp)cp.onclick=()=>{const n=notes();const txt='ЗАМЕТКИ ЛАБОРАТОРИИ:\n'+Object.entries(n).filter(([k,v])=>v).map(([k,v])=>'— '+((D.nodes.find(x=>x.id===k)||{}).title||k)+': '+v).join('\n');navigator.clipboard.writeText(txt).then(()=>cp.textContent='Скопировано ✓',()=>prompt('Скопируйте:',txt))};
+m.querySelectorAll('.nd').forEach(d=>d.onclick=()=>{const li=d.parentElement;if(!d.classList.contains('grp'))li.classList.toggle('open')});
+m.querySelectorAll('textarea[data-note]').forEach(t=>t.oninput=()=>saveNote(t.dataset.note,t.value))}
+fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;$('#upd').textContent=d.updated;renderStats();render()}).catch(e=>{$('#main').textContent='Не загрузилось: '+e});
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
