@@ -237,7 +237,7 @@ ${G.tpl.map((t,i)=>`<div class="card"><h3>${i+1}. ${esc(t.name)}</h3><div class=
  $('#pg').innerHTML=h;
  document.querySelectorAll('.tplb').forEach(b=>b.onclick=()=>copy(D.guide.tpl[b.dataset.i].en,b));
  const c1=$('#cpb1');if(c1)c1.onclick=()=>copy(aiBrief(),c1);
- const dl=$('#dlb');if(dl)dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([aiBrief()],{type:'text/plain'}));a.download='Инструкция_генерация_фото_Caskade.txt';a.click()}}
+ const dl=$('#dlb');if(dl&&!location.hostname.endsWith('github.io'))dl.style.display='none';if(dl)dl.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([aiBrief()],{type:'text/plain'}));a.download='Инструкция_генерация_фото_Caskade.txt';a.click()}}
 fetch('data.json',{cache:'no-cache'}).then(r=>r.json()).then(d=>{D=d;
  const c=cnt(tries('root'));$('#st').innerHTML=`<span><b>${c.n}</b> попыток</span><span><b style="color:var(--ok)">${c.w}</b> да</span><span><b style="color:var(--no)">${c.f}</b> переделки</span><span>обновлено <b>${esc(d.updated)}</b></span>`;
  ['root','shop','any','jk'].forEach(x=>open.add(x));menu();draw();fit()}).catch(e=>{document.body.insertAdjacentHTML('beforeend','<p style="position:fixed;top:80px;left:20px">Не загрузилось: '+esc(e)+'</p>')});
