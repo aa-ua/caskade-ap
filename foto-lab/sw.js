@@ -1,4 +1,4 @@
-const C='lab-v12151520';
+const C='lab-v12151526';
 self.addEventListener('install',e=>{self.skipWaiting();e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','data.json','manifest.json'])))});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 // сеть первой (свежие данные), без сети — из кэша
