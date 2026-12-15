@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 17:12",
+ "updated": "2026-12-15 17:19",
  "nodes": [
   {
    "id": "root",
@@ -527,6 +527,16 @@
      "r": "win",
      "a": "Да",
      "mdl": "Gemini"
+    },
+    {
+     "d": "2026-12-15",
+     "card": "1400",
+     "art": "1434A",
+     "type": "",
+     "m": "Gemini правка: убрать стойку, капюшон пришит к горловине (перед+спина), патч Gemini + надписи badgefix.py",
+     "r": "wait",
+     "a": "",
+     "mdl": "Gemini"
     }
    ],
    "recipe": "Воротник и капюшон — ОДИН цельный элемент (SI Nylon Metal, 1432J, 1395E, C.P. 1417V): отдельной стойки нет ни спереди, ни сзади. В промте: «NO separate stand-up collar: the hood is sewn directly to the neckline and forms one continuous piece, front and back». Фраза «hood lowered behind the collar» заставляет Gemini рисовать стойку — НЕ писать.",
@@ -952,6 +962,16 @@
      "art": "1417V",
      "type": "",
      "m": "Gemini линза плохо → вставлена настоящая с фотосессии",
+     "r": "wait",
+     "a": "",
+     "mdl": "Программа"
+    },
+    {
+     "d": "2026-12-15",
+     "card": "1401",
+     "art": "1277A",
+     "type": "",
+     "m": "Gemini 2 попытки — без изменений; линзы программой lensmirror.py, цвета recol_grey",
      "r": "wait",
      "a": "",
      "mdl": "Программа"
