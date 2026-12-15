@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15 20:23",
+ "updated": "2026-12-15 20:59",
  "nodes": [
   {
    "id": "root",
@@ -567,6 +567,16 @@
      "r": "wait",
      "a": "",
      "mdl": "Gemini"
+    },
+    {
+     "d": "2026-12-15",
+     "card": "1408",
+     "art": "1417V",
+     "type": "",
+     "m": "Gemini Pro: стойка убрана спереди",
+     "r": "part",
+     "a": "перед идеальный; спина осталась с воротником",
+     "mdl": "Gemini"
     }
    ],
    "recipe": "Воротник и капюшон — ОДИН цельный элемент (SI Nylon Metal, 1432J, 1395E, C.P. 1417V): отдельной стойки нет ни спереди, ни сзади. В промте: «NO separate stand-up collar: the hood is sewn directly to the neckline and forms one continuous piece, front and back». Фраза «hood lowered behind the collar» заставляет Gemini рисовать стойку — НЕ писать.",
@@ -1044,6 +1054,16 @@
      "m": "Gemini Pro (Создание изображений), правка по фото фотосессии",
      "r": "wait",
      "a": "",
+     "mdl": "Gemini"
+    },
+    {
+     "d": "2026-12-15",
+     "card": "1405",
+     "art": "1277A",
+     "type": "",
+     "m": "Gemini Pro: текст на линзах по фото настоящих",
+     "r": "win",
+     "a": "Прекрасно выглядит. Давай следующие такие же",
      "mdl": "Gemini"
     }
    ],
