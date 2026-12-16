@@ -1116,7 +1116,7 @@ try{
  }
  function run(){ try { home(); footDesk(); footMob(); } catch(e){ if (W.console) console.warn('csb', e); } }
  if (D.readyState === 'loading') D.addEventListener('DOMContentLoaded', run); else run();
- new MutationObserver(function(){ run(); }).observe(D.documentElement, {childList: true, subtree: true});
+ var rq=0; new MutationObserver(function(){ if (rq) return; rq = (W.requestAnimationFrame||setTimeout)(function(){ rq = 0; run(); }); }).observe(D.documentElement, {childList: true, subtree: true}); /* 2183: не частіше 1 разу за кадр */
 })();
 }catch(e){window.console&&console.warn('cs-bottom 11',e)}
 
