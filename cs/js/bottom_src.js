@@ -708,8 +708,8 @@ try{
 
  var STRIP = '<b>' + T('Акція 1+1=3', 'Акция 1+1=3') + '</b> · ' + T('купуйте 2 речі — подарунок на вибір', 'покупайте 2 вещи — подарок на выбор') + '<span style="opacity:.85">: ' + T('чохол, шкарпетки, парфуми, окуляри або термопатчі', 'чехол, носки, парфюм, очки или термопатчи') + '</span>';
  var TILES = [
-  [T('Чоловіче', 'Мужское'), P + '/cholovichyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_men_1612b.webp'],
-  [T('Жіноче', 'Женское'), P + '/zhinochyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_women_1612b.webp']
+  [T('Чоловіче', 'Мужское'), P + '/cholovichyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_men_1612c.webp'],
+  [T('Жіноче', 'Женское'), P + '/zhinochyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_women_1612c.webp']
  ];
 
  var CATS = [
