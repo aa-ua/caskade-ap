@@ -13747,6 +13747,32 @@
     }
    ],
    "next": "Карточка 3355 (2255A) ждёт оценки; Gemini лимит до 17:42 → остальные в GPT с фразой «камера и цвет чехла как на image 1»"
+  },
+  {
+   "d": "2026-12-16",
+   "title": "Чехлы: мутное фото → чёткое (13 шт., 3355–3367)",
+   "node": "ac_gen",
+   "variants": [
+    {
+     "k": "Gemini (Nano Banana 3)",
+     "how": "фото сайта + «recreate THE SAME phone case sharp… same print, every word as on image 1»",
+     "r": "win",
+     "note": "2255A с 1 раза"
+    },
+    {
+     "k": "GPT, тот же промт",
+     "how": "тот же промт",
+     "r": "part",
+     "note": "2168D: камера стала глянцево-чёрной → правка в том же чате"
+    },
+    {
+     "k": "GPT + «Keep the camera bump and the case colour/material exactly as on image 1»",
+     "how": "добавил фразу",
+     "r": "win",
+     "note": "11 из 11 с 1 раза, тексты читаются, водяной знак Caskade убран по просьбе в промте (2016J)"
+    }
+   ],
+   "next": "Ждём оценок 3355–3367. Чехлы: GPT ≈ Gemini, GPT быстрее и без лимита"
   }
  ],
  "guide": {
