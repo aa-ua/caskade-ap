@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16 12:03",
+ "updated": "2026-12-16 12:39",
  "nodes": [
   {
    "id": "root",
@@ -1624,6 +1624,26 @@
      "m": "GPT vs Gemini, серая C.P.",
      "r": "part",
      "a": "цветокоррекция и лёгкие заломы GPT лучше; Gemini даёт сильные заломы — хуже для товарного вида",
+     "mdl": "Gemini"
+    },
+    {
+     "d": "2026-12-16",
+     "card": "1423",
+     "art": "1432J",
+     "type": "",
+     "m": "Gemini Pro: 'approved — keep everything EXACTLY, improve ONLY fabric' + отдельный шаг исправить мелкую строку бирки",
+     "r": "wait",
+     "a": "",
+     "mdl": "Gemini"
+    },
+    {
+     "d": "2026-12-16",
+     "card": "1424",
+     "art": "1395E",
+     "type": "",
+     "m": "Gemini Pro: только ткань, патч/бирка не тронуты",
+     "r": "wait",
+     "a": "",
      "mdl": "Gemini"
     }
    ],
@@ -13274,6 +13294,10 @@
   }
  ],
  "drift": [
+  {
+   "what": "Gemini при правке ткани может исказить мелкий текст на бирке (Raso Gommato -> Raco Germnany); исправляется отдельной просьбой в том же чате",
+   "at": "2026-12-16"
+  },
   {
    "d": "2026-12-15",
    "what": "Gemini Pro: запрос с «NO separate collar» + «remove» иногда отказывает («я языковая модель»); помогло начать с «Product photo edit for an online clothing store»",
