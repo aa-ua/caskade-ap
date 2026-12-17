@@ -1,0 +1,28 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Пульт Caskade</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font:16px/1.4 -apple-system,"Segoe UI",Roboto,sans-serif;background:#f4f1ea;color:#1b1a17}
+header{background:#1b1a17;color:#f4f1ea;padding:18px 16px}h1{margin:0;font-size:22px;letter-spacing:.5px}.up{opacity:.7;font-size:14px;margin-top:4px}
+main{padding:14px;max-width:900px;margin:auto}.notes{background:#fff;border-left:5px solid #e0a100;padding:10px 12px;margin-bottom:14px;border-radius:6px}
+.notes div{margin:4px 0}.chat{background:#fff;border-radius:10px;padding:14px;margin-bottom:12px;border:2px solid #1b1a17}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px}.name{font-weight:700;font-size:18px}
+.nums{display:flex;gap:6px}.n{min-width:62px;text-align:center;border-radius:8px;padding:4px 6px;font-size:13px}.n b{display:block;font-size:20px}
+.o{background:#fde2e0;color:#9b1c14}.w{background:#fff1c7;color:#7a5600}.d{background:#dff2e1;color:#1f6b2a}
+details{margin-top:8px}summary{cursor:pointer;font-weight:600}li{margin:4px 0}.miss{color:#9b1c14}
+</style></head><body>
+<header><h1>ПУЛЬТ CASKADE</h1><div class="up" id="up">Загружаю…</div></header>
+<main><div class="notes" id="notes" hidden></div><div id="list"></div>
+<p style="font-size:13px;opacity:.7">🔴 делать (без вас) · 🟡 ждёт вас (номер решения) · 🟢 сделано. Отвечать — на «Решениях» в Claude.</p></main>
+<script>
+function e(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+fetch('pult.json?'+Date.now()).then(function(r){return r.json()}).then(function(d){
+ document.getElementById('up').textContent='Обновлено '+d.updated+' (Главный обновляет в 13:45 и 21:45)';
+ if(d.notes&&d.notes.length){var n=document.getElementById('notes');n.hidden=false;n.innerHTML=d.notes.map(function(x){return '<div>'+e(x)+'</div>'}).join('')}
+ document.getElementById('list').innerHTML=d.chats.map(function(c){
+  if(c.missing) return '<div class="chat"><div class="name">'+e(c.name)+'</div><div class="miss">Нет списка задач</div></div>';
+  var h='<div class="chat"><div class="top"><div class="name">'+e(c.name)+'</div><div class="nums"><div class="n o"><b>'+c.open+'</b>делать</div><div class="n w"><b>'+c.wait+'</b>ждёт вас</div><div class="n d"><b>'+c.done+'</b>готово</div></div></div>';
+  if(c.wait_items.length) h+='<details open><summary>Ждёт вас</summary><ul>'+c.wait_items.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul></details>';
+  if(c.open_items.length) h+='<details><summary>В работе у чата</summary><ul>'+c.open_items.map(function(x){return '<li>'+e(x)+'</li>'}).join('')+'</ul></details>';
+  return h+'</div>'}).join('');
+}).catch(function(){document.getElementById('up').textContent='Не загрузилось — обновите страницу'});
+</script></body></html>
