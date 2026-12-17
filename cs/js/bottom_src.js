@@ -362,16 +362,25 @@ try{
   var hd = $('header.header') || $('.header'); var cp = $('.controls-panel.sticky-panel');
   if (!hd || !cp || headerHide.on) return; headerHide.on = 1;
   var last = W.scrollY;
+  /* 17.12: не чаще 1 раза за кадр и только когда состояние меняется — без лишних перерасчётов при прокрутке */
+  var hid = false, tick = 0;
   W.addEventListener('scroll', function(){
-   var y = W.scrollY;
-   if (y > 160 && y > last + 4) { hd.classList.add('cs2-hide'); cp.classList.add('cs2-top'); }
-   else if (y < last - 4 || y < 120) { hd.classList.remove('cs2-hide'); cp.classList.remove('cs2-top'); }
-   last = y;
+   if (tick) return; tick = 1;
+   requestAnimationFrame(function(){ tick = 0;
+    var y = W.scrollY;
+    if (y > 160 && y > last + 4) { if (!hid) { hid = true; hd.classList.add('cs2-hide'); cp.classList.add('cs2-top'); } }
+    else if (y < last - 4 || y < 120) { if (hid) { hid = false; hd.classList.remove('cs2-hide'); cp.classList.remove('cs2-top'); } }
+    last = y;
+   });
   }, {passive: true});
  }
  var SZ = ['XXS','XS','S','M','L','XL','XXL','3XL','4XL','5XL','6XL'];
  function parseProduct(html){
-  var d = new DOMParser().parseFromString(html, 'text/html');
+  /* 17.12: разбираем не всю страницу товара (200+ КБ), а только галерею и размеры — в 10+ раз меньше работы при прокрутке */
+  var part = '', gi = html.indexOf('<section class="gallery'), mi = html.indexOf('class="modification"');
+  if (gi > -1) { var ge = html.indexOf('</section>', gi); part += html.slice(gi, ge > -1 ? ge + 10 : gi + 30000); }
+  if (mi > -1) { var fs = html.lastIndexOf('<form', mi), fe = html.indexOf('</form>', mi); part += html.slice(fs > -1 && mi - fs < 3000 ? fs : mi - 40, fe > -1 ? fe + 7 : mi + 20000); }
+  var d = new DOMParser().parseFromString(part || html, 'text/html');
   var sizes = [];
   $$('.modification', d).forEach(function(m){
    var t = ((m.querySelector('.modification__title') || {}).textContent || '').trim();
@@ -381,6 +390,11 @@ try{
   $$('section.gallery img', d).forEach(function(i){ var s = i.getAttribute('src') || i.getAttribute('data-src') || ''; var wm = s.match(/\/(\d+)x\d+l\d+/); if (/\/content\/images\//.test(s) && wm && +wm[1] >= 300) { var b = s.replace(/\/\d+x\d+l\d+[a-z]{2}\d\//, '/427x640l85nn0/'); if (imgs.indexOf(b) < 0) imgs.push(b); } });
   return {s: sizes.slice(0, 30), i: imgs.slice(0, 4)};
  }
+ /* 17.12: карточки дополняем, когда прокрутка остановилась (150 мс), пачкой за один кадр — без рывков при листании */
+ var idleQ = [], scT = 0, scr = false;
+ W.addEventListener('scroll', function(){ scr = true; clearTimeout(scT); scT = setTimeout(function(){ scr = false; flushIdle(); }, 150); }, {passive: true});
+ function flushIdle(){ if (scr || !idleQ.length) return; requestAnimationFrame(function(){ var a = idleQ.splice(0, 8); a.forEach(function(f){ try { f(); } catch(e){} }); if (idleQ.length) setTimeout(flushIdle, 30); }); }
+ function idle(f){ idleQ.push(f); if (!scr) flushIdle(); }
  var q = [], busy = 0;
  function pump(){
   while (busy < 2 && q.length) {
@@ -404,8 +418,8 @@ try{
   var br = li.querySelector('.catalog-card__brand'), tl = li.querySelector('.catalog-card__title .link, .catalog-card__title a');
   if (br && tl) { var bt = br.textContent.trim(); var tt = tl.textContent.trim(); var re = new RegExp('\\s*' + bt.replace(/[.*+?()|[\]\\]/g, '\\$&') + '\\s*', 'i'); var nt = tt.replace(re, ' ').trim(); if (nt && nt !== tt) tl.textContent = nt; }
   var u = a.getAttribute('href');
-  function apply(d){
-   if (!d) return;
+  function apply(d){ if (!d) return; idle(function(){ apply0(d); }); }
+  function apply0(d){
    var sz = d.s.filter(function(s){ return s !== 'One size'; });
    if (sz.length > 1) { var c = li.querySelector('.catalog-card__content'); var ix = sz.map(function(s){ return SZ.indexOf(s); }); var cont = ix.every(function(v, k){ return v > -1 && (k === 0 || v === ix[k - 1] + 1); }); var txt = (function(a){ if (a.length < 3) return a.join(' · '); var k = function(s){ var i = SZ.indexOf(String(s).toUpperCase()); if (i > -1) return i; var n = parseFloat(String(s).replace(',', '.')); return isNaN(n) ? 999 : 100 + n; }; var b = a.slice().sort(function(x, y){ return k(x) - k(y); }); return b[0] + '–' + b[b.length - 1]; })(sz); if (c && !c.querySelector('.cs2-szl')) c.appendChild(el('div', 'cs2-szl', txt)); }
    if (d.i.length > 1) {
@@ -416,7 +430,7 @@ try{
     box.appendChild(g);
     var dots = el('div', 'cs2-dots', d.i.map(function(_, k){ return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join(''));
     a.style.position = 'relative'; a.appendChild(dots);
-    g.addEventListener('scroll', function(){ var k = Math.round(g.scrollLeft / g.clientWidth); $$('i', dots).forEach(function(x, j){ x.className = j === k ? 'on' : ''; }); }, {passive: true});
+    var gk = -1, gt = 0; g.addEventListener('scroll', function(){ if (gt) return; gt = 1; requestAnimationFrame(function(){ gt = 0; var k = Math.round(g.scrollLeft / (g.clientWidth || 1)); if (k === gk) return; gk = k; $$('i', dots).forEach(function(x, j){ x.className = j === k ? 'on' : ''; }); }); }, {passive: true});
    }
   }
   var c0 = cache('p2:' + u); if (c0) { apply(c0); return; }
