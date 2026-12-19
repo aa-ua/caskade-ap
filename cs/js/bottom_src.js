@@ -1703,7 +1703,7 @@ try{
 try{var RU=/^\/ru\//.test(location.pathname);
 var ORDER=["Stone Island","C.P. Company","Patagonia","Premiata","Louis Vuitton","Nike","Carhartt","Stussy","Coach","Nike ACG","Dior","Goyard","Burberry","Guess","Jordan","Manto","Palace","Arc'teryx","Adidas","Amiri","Armani Exchange","Balenciaga","Big Boy","Chrome Hearts","Corteiz","Dickies","Dime","Eastpak","Ellesse","Gucci","Hugo Boss","Kappa","Kipling","Lacoste","Loro Piana","Moncler","Napapijri","New Balance","Off-White","Polo Ralph Lauren","Prada","Supreme","The North Face","Trapstar","Vans"];
 var PERF=["Bvlgari","Chanel","Creed","Dolce & Gabbana","Giorgio Armani","Givenchy","Jean Paul Gaultier","Lattafa","Le Labo","Paco Rabanne","Tiziana Terenzi","Tom Ford","Valentino","Victoria's Secret","Yves Saint Laurent"];
-var COL=["Carhartt","C.P. Company","Supreme","Lacoste","Ellesse","Dickies"],BLK=["New Balance"],TXT=["Nike ACG","Big Boy","Chrome Hearts","Dime","Lattafa","Tiziana Terenzi","Le Labo"];
+var COL=["Carhartt","C.P. Company","Supreme","Lacoste","Ellesse","Dickies"],BLK=["New Balance"],TXT=["Nike ACG","Big Boy","Tiziana Terenzi","Le Labo"];/* 19.12 Решение 2253: Chrome Hearts, Dime, Lattafa — настоящие логотипы */
 var norm=function(s){return (s||'').toLowerCase().replace(/[`'’]/g,"'").replace(/\s+/g,' ').trim()};
 var first=[].slice.call(document.querySelectorAll('main li .catalogCard.__brand')).map(function(c){return c.closest('li')});
 if(!first.length){H.classList.remove('cs-brp');return}
