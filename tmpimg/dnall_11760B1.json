@@ -1,0 +1,54 @@
+{
+ "art": "11760B1",
+ "photos": 1,
+ "sizes": [
+  {
+   "sku": "11760B1",
+   "code": 10138,
+   "barcode": "2500000071546",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island"
+  },
+  {
+   "sku": "11760B1-S",
+   "code": 10139,
+   "barcode": "2500000071553",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island (S)"
+  },
+  {
+   "sku": "11760B1-M",
+   "code": 10140,
+   "barcode": "2500000071560",
+   "price": "2990.00",
+   "balance": 1,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island (M)"
+  },
+  {
+   "sku": "11760B1-L",
+   "code": 10141,
+   "barcode": "2500000071577",
+   "price": "2990.00",
+   "balance": 1,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island (L)"
+  },
+  {
+   "sku": "11760B1-XL",
+   "code": 10142,
+   "barcode": "2500000071584",
+   "price": "2990.00",
+   "balance": 2,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island (XL)"
+  },
+  {
+   "sku": "11760B1-XXL",
+   "code": 10143,
+   "barcode": "2500000071591",
+   "price": "2990.00",
+   "balance": 2,
+   "title": "Джинси сині Mom Fit 2.0 | Stone Island (XXL)"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "art": "11723A1",
+ "photos": 1,
+ "sizes": [
+  {
+   "sku": "11723A1",
+   "code": 10101,
+   "barcode": "2500000071201",
+   "price": "4490.00",
+   "balance": 0,
+   "title": "Куртка White Cotton Jacket | The North Face"
+  },
+  {
+   "sku": "11723A1-S",
+   "code": 10102,
+   "barcode": "2500000071218",
+   "price": "4490.00",
+   "balance": 0,
+   "title": "Куртка White Cotton Jacket | The North Face (S)"
+  },
+  {
+   "sku": "11723A1-M",
+   "code": 10103,
+   "barcode": "2500000071225",
+   "price": "4490.00",
+   "balance": 0,
+   "title": "Куртка White Cotton Jacket | The North Face (M)"
+  },
+  {
+   "sku": "11723A1-L",
+   "code": 10104,
+   "barcode": "2500000071232",
+   "price": "4490.00",
+   "balance": 0,
+   "title": "Куртка White Cotton Jacket | The North Face (L)"
+  },
+  {
+   "sku": "11723A1-XL",
+   "code": 10105,
+   "barcode": "2500000071249",
+   "price": "4490.00",
+   "balance": 1,
+   "title": "Куртка White Cotton Jacket | The North Face (XL)"
+  },
+  {
+   "sku": "11723A1-XXL",
+   "code": 10106,
+   "barcode": "2500000071256",
+   "price": "4490.00",
+   "balance": 0,
+   "title": "Куртка White Cotton Jacket | The North Face (XXL)"
+  }
+ ]
+}

@@ -1,0 +1,54 @@
+{
+ "art": "11738S1",
+ "photos": 1,
+ "sizes": [
+  {
+   "sku": "11738S1",
+   "code": 10116,
+   "barcode": "2500000071355",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Штани чорні прямі з карманом | Stone Island"
+  },
+  {
+   "sku": "11738S1-S",
+   "code": 10117,
+   "barcode": "2500000071362",
+   "price": "2990.00",
+   "balance": 2,
+   "title": "Штани чорні прямі з карманом | Stone Island (S)"
+  },
+  {
+   "sku": "11738S1-M",
+   "code": 10118,
+   "barcode": "2500000071379",
+   "price": "2990.00",
+   "balance": 2,
+   "title": "Штани чорні прямі з карманом | Stone Island (M)"
+  },
+  {
+   "sku": "11738S1-L",
+   "code": 10119,
+   "barcode": "2500000071386",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Штани чорні прямі з карманом | Stone Island (L)"
+  },
+  {
+   "sku": "11738S1-XL",
+   "code": 10120,
+   "barcode": "2500000071393",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Штани чорні прямі з карманом | Stone Island (XL)"
+  },
+  {
+   "sku": "11738S1-XXL",
+   "code": 10121,
+   "barcode": "2500000071409",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Штани чорні прямі з карманом | Stone Island (XXL)"
+  }
+ ]
+}

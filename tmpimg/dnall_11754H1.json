@@ -1,0 +1,54 @@
+{
+ "art": "11754H1",
+ "photos": 1,
+ "sizes": [
+  {
+   "sku": "11754H1",
+   "code": 10132,
+   "barcode": "2500000071485",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Джинси чорні Straight Fit | Stone Island"
+  },
+  {
+   "sku": "11754H1-S",
+   "code": 10133,
+   "barcode": "2500000071492",
+   "price": "2990.00",
+   "balance": 1,
+   "title": "Джинси чорні Straight Fit | Stone Island (S)"
+  },
+  {
+   "sku": "11754H1-M",
+   "code": 10134,
+   "barcode": "2500000071508",
+   "price": "2990.00",
+   "balance": 1,
+   "title": "Джинси чорні Straight Fit | Stone Island (M)"
+  },
+  {
+   "sku": "11754H1-L",
+   "code": 10135,
+   "barcode": "2500000071515",
+   "price": "2990.00",
+   "balance": 2,
+   "title": "Джинси чорні Straight Fit | Stone Island (L)"
+  },
+  {
+   "sku": "11754H1-XL",
+   "code": 10136,
+   "barcode": "2500000071522",
+   "price": "2990.00",
+   "balance": 0,
+   "title": "Джинси чорні Straight Fit | Stone Island (XL)"
+  },
+  {
+   "sku": "11754H1-XXL",
+   "code": 10137,
+   "barcode": "2500000071539",
+   "price": "2990.00",
+   "balance": 1,
+   "title": "Джинси чорні Straight Fit | Stone Island (XXL)"
+  }
+ ]
+}
