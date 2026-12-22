@@ -1,3 +1,24 @@
+/* 22.12 Решение 2308 (Артем «Да», задача чата «Статистика»): «Код: X» — откуда человек впервые пришёл, в конце текста Telegram */
+try{(function(){if(window.__csSrc)return;var K='cs_src',D=document,L=location;
+ function det(){var q=new URLSearchParams(L.search),u=(q.get('utm_source')||'').toLowerCase(),r='';try{r=D.referrer?new URL(D.referrer).hostname.toLowerCase():''}catch(e){}
+  if(r&&/caskade-store\.com\.ua$/.test(r))r='';
+  if(q.get('gclid')||q.get('gbraid')||q.get('wbraid'))return 'A';
+  if(q.get('ttclid')||/tiktok/.test(u)||/tiktok/.test(r))return 'T';
+  if(q.get('fbclid')||q.get('igshid')||/^(ig|instagram|facebook|fb)$/.test(u)||/instagram|facebook|fb\.com|fb\.me/.test(r))return 'I';
+  if(/chatgpt|openai|perplexity|gemini|copilot|claude/.test(u)||/chatgpt|openai|perplexity|gemini\.google|copilot/.test(r))return 'C';
+  if(u==='google_maps')return 'M';
+  if(u==='telegram')return 'E';
+  if(/(^|\.)google\./.test(r))return 'G';
+  if(/bing\.|duckduckgo|yahoo|ask\.com|ecosia|yandex/.test(r))return 'Y';
+  return r||u?'':'S';}
+ var c=null;try{c=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
+ if(c&&Date.now()-c.at>30*864e5)c=null;
+ var n=det();if(n&&(!c||(c.c==='S'&&n!=='S'))){c={c:n,at:Date.now()};try{localStorage.setItem(K,JSON.stringify(c))}catch(e){}}
+ window.__csSrc=function(){return (c&&c.c)||'S'};
+ window.__csTgAdd=function(t){t=t||'';return /Код: [A-Z]$/.test(t)?t:(t?t+'\n':'')+'Код: '+window.__csSrc()};
+ function fx(a){var h=a.getAttribute('href')||'';if(!/t\.me\/caskade01/.test(h))return;var m=h.match(/[?&]text=([^&]*)/),t=m?decodeURIComponent(m[1].replace(/\+/g,' ')):(/^ru/.test(D.documentElement.lang||'')?'Здравствуйте!':'Вітаю!');a.href='https://t.me/caskade01?text='+encodeURIComponent(window.__csTgAdd(t))}
+ window.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('a[href*="t.me/caskade01"]');if(a)fx(a)},false);
+})()}catch(e){}
 /* Caskade — весь код «Скрипти → у кінці body» одним файлом. Claude 16.12.2026 (Рішення 2183).
    Правити ТУТ (cs/js/bottom_src.js у aa-ua/caskade-ap), потім: node build → bottom.min.js → у Хорошопі оновити номер версії в адресі файлу. */
 
@@ -1274,7 +1295,7 @@ function txt(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
 function msg(){var t=txt(D.querySelector('.product-title,h1'));var ce=D.querySelector('.product-header__code')||[].filter.call(D.querySelectorAll('.product-meta__item'),function(e){return /Артикул/.test(e.textContent);})[0];var c=txt(ce).replace(/^.*?:\s*/,'');
  var sz='';[].forEach.call(D.querySelectorAll('.modification'),function(m){if(/розмір|размер|об.?єм|объ[её]м/i.test(txt(m.querySelector('.modification__title,.modification__header'))||'')){sz=txt(m.querySelector('.modification__button--active,.modification__button.is-active,.is-active'));}});
  var s=T('Вітаю! Цікавить товар: ','Здравствуйте! Интересует товар: ')+t+(c?', '+T('арт. ','арт. ')+c:'')+(sz&&sz.length<8?', '+T('розмір ','размер ')+sz:'')+'\n'+location.href.split('?')[0].split('#')[0];
- return 'https://t.me/caskade01?text='+encodeURIComponent(s);}
+ return 'https://t.me/caskade01?text='+encodeURIComponent(window.__csTgAdd?window.__csTgAdd(s):s);}
 function fix(a){if(a.__cst)return;a.__cst=1;a.addEventListener('click',function(){a.href=msg();},true);}
 function run(){if(!D.querySelector('.product-title,.product-card__purchase,.product-order'))return;
  [].forEach.call(D.querySelectorAll('a.cs2-tg'),fix);
@@ -1521,7 +1542,7 @@ var IC='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4
 function msg(){var p=location.pathname;var h=D.querySelector('h1');var t=h?h.textContent.replace(/\s+/g,' ').trim():'';
  if(/\/\d+\/?$/.test(p)&&t)return (ru?'Здравствуйте! Вопрос по товару: ':'Вітаю! Питання щодо товару: ')+t+'\n'+location.origin+p;
  return ru?'Здравствуйте! Хочу уточнить:':'Вітаю! Хочу уточнити:';}
-function href(){return 'https://t.me/caskade01?text='+encodeURIComponent(msg());}
+function href(){var m=msg();return 'https://t.me/caskade01?text='+encodeURIComponent(window.__csTgAdd?window.__csTgAdd(m):m);}
 function fix(){[].forEach.call(D.querySelectorAll('a[href="#callback-form"],a[data-menu="callback"],button[data-modal="#call-me"]'),function(b){var pv=b.previousElementSibling;if(pv&&pv.classList.contains('cs-tgcta')){b.style.setProperty('display','none','important');return;}
  var a=D.createElement('a');a.className=String(b.className||'').replace(/\b__as-link\b/,'')+' cs-tgcta';a.href=href();a.target='_blank';a.rel='noopener';
  a.innerHTML=IC+'<span>'+(ru?'Написать в Telegram':'Написати в Telegram')+'</span>';
