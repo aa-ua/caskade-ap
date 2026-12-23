@@ -1,0 +1,34 @@
+Generate ONE image using the image generation tool. Make exactly one image generation tool call for this message.
+
+Use the exact text between <IMAGE_PROMPT> and </IMAGE_PROMPT> as the complete value of the tool's prompt field, verbatim, character for character.
+
+Do not rewrite, translate, summarize, expand, optimize, correct, reorder or reformat it.
+
+Do not add any text from project instructions, memory, previous messages or your own interpretation. Do not add descriptions of the attached images.
+
+Do not include these instructions or the delimiter tags in the prompt field.
+
+Use all images attached to this message as the image references, in their attachment order.
+
+After the image is returned, do not check, measure, correct, re-frame, re-generate or edit it, and make no further tool calls, even if the result does not match the prompt. I will check the result myself.
+
+If you cannot pass the prompt unchanged, do not generate the image. Explain the reason instead.
+
+After generation, display the exact prompt argument used in your image generation tool call inside a plain text code block, and on the next line list the other arguments of that call. Use the same actual string that was submitted to the tool. If it is unavailable, state "SUBMITTED PROMPT UNAVAILABLE".
+
+<IMAGE_PROMPT>
+Create one photorealistic square e-commerce packshot showing only the flat Guess crossbody bag, black, from Image 1.
+Straight front view, symmetrical, no person, no props. The bag is neither inflated nor flat, no creases.
+Image 1 is the only source of the cut, proportions and construction. Ignore its light glare, bluish cast, shadows, the wooden table and the torn pieces of clear protective film around the logo.
+Preserve exactly: flat upright rectangular body with rounded corners; one zip running over the top edge and down both sides to the upper quarter of the body, with silver teeth and tape in the bag colour; a small silver zip slider with a short pull at the right end of the zip; one narrow horizontal band of the same material with a stitched line along its upper and lower edge, across the full width at 24% of the bag height from the top; the triangle logo below the band. Add no other details.
+Absent on the item, do not draw: a second zip, a zip on the front, leather tabs, side pockets, any other logo or lettering.
+Colour: neutral black without blue, green or brown tint, the same on every part of the item. Do not take the grey-blue tone from Image 1. The stitching is black. Metal parts are silver.
+Fabric: saffiano-textured faux leather with a fine diagonal cross-hatch, semi-matte. Its texture is visible across the whole item at 100% zoom; no ripples, no blur, no invented pattern.
+The bag stands upright, front panel facing the camera, camera at the middle of its height; the top is not tilted back. The zip is closed. No shoulder strap is shown.
+Image 3 is a close-up of the real triangle logo of this bag: a downward-pointing triangle with a silver metal frame and black centre, white "GUESS", small white "USA" directly under it, a white question mark and a small white triangle as its dot. Reproduce it exactly, clean, without film. Its width is 15% of the bag width; it is centred horizontally, its upper edge is at 33% of the bag height from the top.
+Image 4 is a close-up of the real material of this bag. Use it only for the cross-hatch texture. Ignore its colour.
+Image 2 is an approved packshot of another item. Use it only for framing and lighting. Ignore its bag, shape, colour, construction, branding and its shadow.
+Centre the complete item on pure white (#FFFFFF). Its longer dimension fills 90% of the square.
+Diffuse neutral light from top to bottom: the lower third of the item is at least 75% as bright as the upper area. The item edge stays distinct from the white background everywhere.
+No cast shadow. The background directly below the lowest edges stays pure white; at most a contact line no darker than RGB 235 within 0.5% of the item height. No shadow at the sides or above.
+</IMAGE_PROMPT>
