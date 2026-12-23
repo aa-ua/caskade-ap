@@ -1,0 +1,36 @@
+Generate ONE image using the image generation tool. Make exactly one image generation tool call for this message.
+
+Use the exact text between <IMAGE_PROMPT> and </IMAGE_PROMPT> as the complete value of the tool's prompt field, verbatim, character for character.
+
+Do not rewrite, translate, summarize, expand, optimize, correct, reorder or reformat it.
+
+Do not add any text from project instructions, memory, previous messages or your own interpretation. Do not add descriptions of the attached images.
+
+Do not include these instructions or the delimiter tags in the prompt field.
+
+Use all images attached to this message as the image references, in their attachment order.
+
+After the image is returned, do not check, measure, correct, re-frame, re-generate or edit it, and make no further tool calls, even if the result does not match the prompt. I will check the result myself.
+
+If you cannot pass the prompt unchanged, do not generate the image. Explain the reason instead.
+
+After generation, display the exact prompt argument used in your image generation tool call inside a plain text code block, and on the next line list the other arguments of that call. Use the same actual string that was submitted to the tool. If it is unavailable, state "SUBMITTED PROMPT UNAVAILABLE".
+
+<IMAGE_PROMPT>
+Create one photorealistic square e-commerce packshot showing only the C.P. Company hooded puffer jacket, light grey, from Image 1.
+Straight front view, symmetrical, no person, no hanger, no props. Natural ghost-mannequin volume: the item is neither inflated nor flat. No more than 6 large folds on the whole item, no small creases.
+Image 1 is the only source of the cut, proportions, construction and colour. Ignore its light, shadows, creases and surroundings.
+Preserve exactly: hood sewn to the neckline; one centre zip with black teeth and thin white edges from the hem to the chin; wide horizontal quilting with three seams across the body and two seams on each sleeve; two slanted zip pockets with black zips and white edges; darker grey translucent seam tapes along the centre zip, around both pockets and at the shoulders; one flat pocket with a side zip on the sleeve. Sleeve ends are plain, in the same light-grey fabric. Add no other details.
+Absent on the item, do not draw: loose black ribbons at the neck, a zip pull with an inscription, black cuffs, cord toggles, any other logo or lettering.
+Colour: light neutral grey, the same on every part of the item; the seam tapes are medium grey.
+Fabric: thin ripstop nylon with a fine square grid. Its texture is visible across the whole item at 100% zoom; no ripples, no blur, no invented pattern.
+Sleeves hang relaxed at both sides, sleeve ends level with each other. The zip is closed.
+The hood is lowered and lies on the shoulders and upper back. It is sewn directly to the neckline: no separate stand-up collar.
+Image 3 is a close-up of the real sleeve lens of this jacket. It defines how the lens looks: round, glossy black, black rim, a white U-shaped emblem in the centre, small white "C.P." at the top and small white "COMPANY" at the bottom along the arc. The inscription stands level. The glass shows only an even light gradient: no reflections of objects, no protective film.
+The lens is on the flat sleeve pocket, on the wearer's left sleeve = RIGHT side of the image. Its diameter is 35% of the sleeve width at that height.
+Image 4 is a close-up of the hood, the centre zip and the real fabric of this jacket. Use it only for the fabric grid, the seam tapes and the zip. Ignore the black ribbons in it.
+Image 2 is an approved packshot of another item. Use it only for framing and lighting. Ignore its garment, colour, construction, branding and its shadow.
+Centre the complete item on pure white (#FFFFFF). Its longer dimension fills 90% of the square.
+Diffuse neutral light from top to bottom: the lower third of the item is at least 75% as bright as the chest area. The item edge stays distinct from the white background everywhere.
+No cast shadow. The background directly below the lowest edges stays pure white; at most a contact line no darker than RGB 235 within 0.5% of the item height. No shadow at the sides or above.
+</IMAGE_PROMPT>

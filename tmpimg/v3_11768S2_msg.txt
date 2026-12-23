@@ -1,0 +1,36 @@
+Generate ONE image using the image generation tool. Make exactly one image generation tool call for this message.
+
+Use the exact text between <IMAGE_PROMPT> and </IMAGE_PROMPT> as the complete value of the tool's prompt field, verbatim, character for character.
+
+Do not rewrite, translate, summarize, expand, optimize, correct, reorder or reformat it.
+
+Do not add any text from project instructions, memory, previous messages or your own interpretation. Do not add descriptions of the attached images.
+
+Do not include these instructions or the delimiter tags in the prompt field.
+
+Use all images attached to this message as the image references, in their attachment order.
+
+After the image is returned, do not check, measure, correct, re-frame, re-generate or edit it, and make no further tool calls, even if the result does not match the prompt. I will check the result myself.
+
+If you cannot pass the prompt unchanged, do not generate the image. Explain the reason instead.
+
+After generation, display the exact prompt argument used in your image generation tool call inside a plain text code block, and on the next line list the other arguments of that call. Use the same actual string that was submitted to the tool. If it is unavailable, state "SUBMITTED PROMPT UNAVAILABLE".
+
+<IMAGE_PROMPT>
+Create one photorealistic square e-commerce packshot showing only the small Guess crossbody bag, dark navy, from Image 1.
+Straight front view, symmetrical, no person, no props. The bag is neither inflated nor flat, no creases.
+Image 1 is the only source of the cut, proportions, construction and colour. Ignore its light glare, shadows and the wooden table.
+Preserve exactly: upright rounded rectangular body with piping along the edges; top zip with fine silver teeth; one front pocket with rounded upper corners and a zip along its left, top and right edges; a silver zip puller hanging straight down at the left end of the pocket zip; one silver ring at the side for the strap; the metal triangle logo in the upper middle of the front pocket. Add no other details.
+Absent on the item, do not draw: letters or logos other than the triangle and the printed motif, a front strap, leather tabs, a second front zip.
+Colour: dark navy, the same on every part of the item; the printed motif is almost black. Metal parts are silver.
+Fabric: coated canvas with a fine woven grain. Its texture is visible across the whole item at 100% zoom; no ripples, no blur, no invented pattern.
+The bag stands upright, front panel facing the camera, camera at the middle of its height; the top is not tilted back. Zips closed.
+Strap: black textile strap, fixed to the side rings. It goes down from the rings and behind the bag. Only the first 10% of its length is visible at each side.
+Image 3 is a close-up of the real triangle logo of this bag: silver frame, black centre, white "GUESS", small white "USA" under it, a white question mark and a small white triangle under it. Reproduce it exactly. Its width is 20% of the bag width.
+Image 4 is a close-up of the same printed canvas on another bag of this brand. Use it only for the drawing of the motif: each motif is made of four interlocking capital letters G turned around one centre, not a flower. Ignore the colour of Image 4.
+The motif is printed over the body and the front pocket: each motif is 14% of the bag width, in straight diagonal rows, every next row shifted by half a step, as in Image 1. All motifs are identical and equally sharp.
+Image 2 is an approved packshot of another item. Use it only for framing and lighting. Ignore its bag, colour, construction, branding and its shadow.
+Centre the complete item on pure white (#FFFFFF). Its longer dimension fills 90% of the square.
+Diffuse neutral light from top to bottom: the lower third of the item is at least 75% as bright as the upper area. The item edge stays distinct from the white background everywhere.
+No cast shadow. The background directly below the lowest edges stays pure white; at most a contact line no darker than RGB 235 within 0.5% of the item height. No shadow at the sides or above.
+</IMAGE_PROMPT>
