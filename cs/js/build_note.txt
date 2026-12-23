@@ -1,0 +1,15 @@
+const fs=require('fs');const {minify}=require('terser');
+(async()=>{
+const f=fs.readFileSync('field_live.html','utf8');
+const sc=[...f.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]);
+const a="var back=h.querySelector('a.cs2-back, a.csd-back'),RU=/^\\/ru\\//.test(P);";
+const i37=sc.findIndex(s=>s.includes(a));if(i37<0)throw 'B37 patch point not found';
+sc[i37]=sc[i37].replace(a,a+"if(!back&&!matchMedia('(max-width:767px)').matches){var cr=D.querySelectorAll('.catalog__top .breadcrumbs a[href], section.catalog .breadcrumbs a[href]'),lb=cr.length>1?cr[cr.length-1]:null;if(lb)back={getAttribute:function(n){return n==='href'?lb.getAttribute('href'):n==='title'?lb.textContent.trim():null}}}");
+let src='/* Caskade — весь код «Скрипти → у кінці body» одним файлом. Claude 16.12.2026 (Рішення 2183).\n   Правити ТУТ (cs/js/bottom_src.js у aa-ua/caskade-ap), потім: node build → bottom.min.js → у Хорошопі оновити номер версії в адресі файлу. */\n';
+for(let i=0;i<sc.length;i++){const name=(sc[i].match(/\/\*\s*([^*]{1,70})/)||sc[i].match(/window\.(__cs\w+)/)||[,''])[1].trim().replace(/\s+/g,' ');
+ src+=`\n/* ===== ${String(i+1).padStart(2,'0')}. ${name} ===== */\ntry{\n${sc[i].trim()}\n}catch(e){window.console&&console.warn('cs-bottom ${i+1}',e)}\n`;}
+fs.writeFileSync('bottom_src.js',src);
+const r=await minify(src,{compress:{passes:1},mangle:true,format:{comments:false}});
+fs.writeFileSync('bottom.min.js','/* Caskade bottom 16.12.2026 · джерело bottom_src.js */\n'+r.code);
+console.log(sc.length,src.length,r.code.length);
+})();
