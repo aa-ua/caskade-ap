@@ -1319,9 +1319,7 @@ try{
 (function(){if(window.__csMore18)return;window.__csMore18=1;var D=document;
 if(!D.documentElement.classList.contains('csd'))return;
 var ru=/^ru/.test(D.documentElement.lang||'');function T(u,r){return ru?r:u;}
-function get(u,again){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
- var m=t.match(/defaultHash\s*=\s*"([0-9a-f]{20,})"/);
- if(m&&!again&&t.length<5000){D.cookie='challenge_passed_cat='+m[1]+'; max-age=300; path=/; samesite=Lax';return get(u,1);}
+function get(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
  return new DOMParser().parseFromString(t,'text/html');});}
 function add(){var pc=D.querySelector('.pagination-container');var grid=D.querySelector('.catalog-grid');if(!pc||!grid||pc.querySelector('.cs-more'))return;
  var nx=pc.querySelector('a.pager__item--forth[href]');if(!nx)return;
@@ -1497,9 +1495,7 @@ try{
 var ru=/^ru/.test(R.lang||'');function T(u,r){return ru?r:u;}
 function tx(e){return e?(e.textContent||'').replace(/\s+/g,' ').trim():'';}
 function st(s){return /Немає|Нет в наличии|Очікується|Ожидается/i.test(s)?'':(/замовлен|заказ/i.test(s)?'ord':(/наявн|наличи/i.test(s)?'in':''));}
-function get(u,again){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
- var m=t.match(/defaultHash\s*=\s*"([0-9a-f]{20,})"/);
- if(m&&!again&&t.length<5000){D.cookie='challenge_passed_cat='+m[1]+'; max-age=300; path=/; samesite=Lax';return get(u,1);}
+function get(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(t){
  return new DOMParser().parseFromString(t,'text/html');});}
 function own(j){return ((j&&j.response&&j.response.html)||[]).filter(function(x){return !/^associated/.test(x.name);}).map(function(x){return x.content;}).join(' ');}
 var LQ=0,LW=[];function lim(fn){return new Promise(function(res){function go(){LQ++;fn().then(function(v){LQ--;res(v);var n=LW.shift();if(n)n();},function(){LQ--;res(null);var n=LW.shift();if(n)n();});}if(LQ<3)go();else LW.push(go);});}
@@ -1740,8 +1736,8 @@ var cnt=function(){return document.querySelectorAll('main li .catalogCard.__bran
 var step=function(){var n=cnt();var btn=document.querySelector('main .pager__load-more .btn, main .pager__load-more a, main .pager__load-more button');
 if(n!==last){last=n;still=0}else still++;
 if(btn&&btn.offsetParent!==null&&still<9&&Date.now()-t0<8000){if(still%4===0)btn.click();setTimeout(step,250)}else build()};
-/* 17.12 сисадмин: остальные страницы брендов грузим сразу и параллельно (с проходом защиты сайта, как в «Показати ще»), без ожидания полной загрузки и кликов; не вышло — старый способ */
-var get=function(u,again){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(t){var m=t.match(/defaultHash\s*=\s*"([0-9a-f]{20,})"/);if(m&&!again&&t.length<5000){document.cookie='challenge_passed_cat='+m[1]+'; max-age=300; path=/; samesite=Lax';return get(u,1)}return t})};
+/* 17.12 сисадмин: остальные страницы брендов грузим сразу и параллельно без ожидания полной загрузки и кликов; не вышло — старый способ */
+var get=function(u){return fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()})};
 var hrefs=[];[].forEach.call(document.querySelectorAll('main .pager a[href*="/brands/filter/page="]'),function(a){var h=a.getAttribute('href');if(h&&hrefs.indexOf(h)<0&&h.split('?')[0]!==location.pathname)hrefs.push(h)});
 var seen={};first.forEach(function(li){var a=li.querySelector('a.catalogCard-a');if(a)seen[a.getAttribute('href')]=1});
 var old=function(){var go=function(){setTimeout(step,300)};if(document.readyState==='complete')go();else window.addEventListener('load',go)};
