@@ -938,7 +938,7 @@ try{
   }
   if (h && !h.querySelector('.csd-back')) {
    var cr = D.querySelectorAll('.catalog__top .breadcrumbs a[href]'); var lb = cr.length > 1 ? cr[cr.length - 1] : null;
-   if (lb) { var bk = D.createElement('a'); bk.className = 'csd-back'; bk.href = lb.getAttribute('href'); bk.title = lb.textContent.trim(); bk.setAttribute('aria-label', 'Назад: ' + bk.title); bk.textContent = '←'; h.insertBefore(bk, h.firstChild); }
+   if (lb) { var bk = D.createElement('a'); bk.className = 'csd-back'; bk.href = lb.getAttribute('href'); bk.title = lb.textContent.trim(); bk.setAttribute('aria-label', 'Назад: ' + bk.title); h.insertBefore(bk, h.firstChild); }
   }
   if (h) h.setAttribute('data-csd', '1');
   [].slice.call(D.querySelectorAll('.catalog-sorting__selected, .catalog-sorting__item')).forEach(function(b){
