@@ -110,10 +110,23 @@ try{
     bar.querySelector('button').textContent = L.buy;
     bar.querySelector('button').addEventListener('click', function(){ buy.click(); });
     document.body.appendChild(bar);
-    /* 27.12 (Артем): iPhone — під смужкою «Купити» не видно сторінку, біле до самого низу екрана */
-    var bst = document.createElement('style');
-    bst.textContent = '.cs-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#fff;pointer-events:none}.cs-bar--hide::after{display:none}';
-    document.head.appendChild(bst);
+    /* 27.12 (Артем, 2473): iPhone, iOS 26 обрізає fixed/sticky нижче нижньої панелі браузера, тому ::after там не видно.
+       Біле поле під смужкою «Купити» — звичайний елемент сторінки, його рухає прокрутка. */
+    var un = document.createElement('div'), unq = 0;
+    un.className = 'cs-under';
+    un.style.cssText = 'position:absolute;left:0;top:0;width:100%;background:#fff;pointer-events:none;display:none;z-index:' + ((parseInt(getComputedStyle(bar).zIndex, 10) || 50) - 1);
+    document.body.appendChild(un);
+    var unp = function(){
+      unq = 0;
+      var y = Math.round(bar.getBoundingClientRect().bottom - 24 + window.pageYOffset), h = Math.min(260, document.body.offsetHeight - y);
+      if (bar.classList.contains('cs-bar--hide') || getComputedStyle(bar).display === 'none' || h <= 0) { un.style.display = 'none'; return; }
+      un.style.height = h + 'px'; un.style.transform = 'translate3d(0,' + y + 'px,0)'; un.style.display = 'block';
+    };
+    var unr = function(){ if (!unq) unq = requestAnimationFrame(unp); };
+    window.addEventListener('scroll', unr, {passive:true}); window.addEventListener('resize', unr); window.addEventListener('load', unr);
+    if (window.visualViewport) { visualViewport.addEventListener('resize', unr); visualViewport.addEventListener('scroll', unr); }
+    if (window.MutationObserver) new MutationObserver(unr).observe(bar, {attributes:true, attributeFilter:['class']});
+    unr();
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function(es){
