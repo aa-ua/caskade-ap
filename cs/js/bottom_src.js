@@ -448,12 +448,15 @@ try{
    })(q.shift());
   }
  }
- /* 27.12.2026 (Артем 21:19, рішення 2492): телефон — під фото розміри, які є в наявності (карта наявності, n = «S M XL»); під замовлення — сітка сірим */
+ /* 27.12.2026 (Артем 22:10, рішення 2492): телефон — під фото чорним розміри, які Є в наявності (карта наявності, n = «S M XL»), праворуч меншим сірим уся сітка. Поки карта без розмірів — рядок порожній: не обіцяємо зайвого */
+ var SZ = ['XXS','XS','S','M','L','XL','XXL','2XL','3XL','4XL','5XL','6XL'];
+ function szo(a, b){ var x = SZ.indexOf(a), y = SZ.indexOf(b); return x > -1 && y > -1 ? x - y : (parseFloat(a) || 0) - (parseFloat(b) || 0); }
  function sizesRow(li, a, d){
   var c = li.querySelector('.catalog-card__content'); if (!c || c.querySelector('.cs2-szl')) return;
-  var k = a.__csO || (a.getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/, '').split(/[?#]/)[0].replace(/^\/ru\//, '/'), n = (W.__csN || {})[k], pr = li.querySelector('.catalog-card__presence'), ord = pr && /замовлен|заказ/i.test(pr.textContent), sz = d.s.filter(function(s){ return s !== 'One size'; }), t = '';
-  if (typeof n === 'string') t = n; else if (sz.length > 1) t = sz.length < 3 ? sz.join(' ') : sz[0] + '–' + sz[sz.length - 1]; else if (d.s.length) t = d.s[0];
-  if (!t) return; var e = el('div', 'cs2-szl' + (ord ? ' is-ord' : '')); e.textContent = t; if (t.split(' ').length > 6) e.style.cssText = 'word-spacing:.12em;font-size:12px'; c.insertBefore(e, c.firstChild);
+  var k = a.__csO || (a.getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/, '').split(/[?#]/)[0].replace(/^\/ru\//, '/'), n = (W.__csN || {})[k], pr = li.querySelector('.catalog-card__presence'), ord = pr && /замовлен|заказ/i.test(pr.textContent), sz = d.s.filter(function(s){ return s !== 'One size'; }).sort(szo);
+  var all = sz.length > 2 ? sz[0] + '–' + sz[sz.length - 1] : sz.join(' '), have = !ord && typeof n === 'string' ? n.split(' ').filter(function(x){ return x && x !== 'One'; }).sort(szo) : [];
+  var e = el('div', 'cs2-szl' + (ord ? ' is-ord' : '')), b, g; if (have.length) { b = el('b'); b.textContent = have.join(' '); if (have.length > 4) e.className += ' is-long'; e.appendChild(b); if (have.length < sz.length) { g = el('i'); g.textContent = all; e.appendChild(g); } } else if (ord && all) { g = el('i'); g.textContent = all; e.appendChild(g); }
+  c.insertBefore(e, c.firstChild);
  }
  function enhanceCard(li){
   if (li.__cs2) return; li.__cs2 = 1; li.setAttribute('data-cs2', '1');
@@ -559,12 +562,13 @@ try{
   }
   sheet.querySelector('.cs2-sheet__in').innerHTML = html; sheet.classList.add('on');
  }
+ function esc(x){ return String(x == null ? '' : x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
  function reviews(){
   var empty = $('.product__block--comments .empty-list'); if (!empty || empty.__cs2) return; empty.__cs2 = 1;
   function draw(d){
    if (!d || !d.items || !d.items.length) return;
-   var h = '<div class="cs2-rev"><div class="cs2-rev__top"><span class="cs2-rev__num">' + d.r + '</span><div><div class="cs2-rev__stars">★★★★★</div><div style="font-size:12px;color:#8c8c8c">' + d.c + ' ' + T('відгуків про магазин', 'отзывов о магазине') + '</div></div></div>' +
-    d.items.map(function(x){ return '<div class="cs2-rev__item"><b>' + x.n + '</b> <span class="cs2-rev__stars" style="font-size:11px">★★★★★</span><small>' + x.d + '</small>' + x.t + '</div>'; }).join('') +
+   var h = '<div class="cs2-rev"><div class="cs2-rev__top"><span class="cs2-rev__num">' + esc(d.r) + '</span><div><div class="cs2-rev__stars">★★★★★</div><div style="font-size:12px;color:#8c8c8c">' + esc(d.c) + ' ' + T('відгуків про магазин', 'отзывов о магазине') + '</div></div></div>' +
+    d.items.map(function(x){ return '<div class="cs2-rev__item"><b>' + esc(x.n) + '</b> <span class="cs2-rev__stars" style="font-size:11px">★★★★★</span><small>' + esc(x.d) + '</small>' + esc(x.t) + '</div>'; }).join('') +
     '<a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Усі відгуки про магазин', 'Все отзывы о магазине') + ' ›</a></div>';
    empty.style.display = 'none'; empty.insertAdjacentHTML('afterend', h);
   }
@@ -738,7 +742,7 @@ try{
  function el(t, c, h){ var e = D.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; }
  D.documentElement.classList.add('csh', mob ? 'csh-m' : 'csh-d');
  var css = '' +
- '.csh-strip{background:#9c7f66;color:#fff;text-align:center;font:500 12px/30px Rubik,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
+ '.csh-strip{background:#9c7f66;color:#fff;text-align:center;font:500 12px/30px Jost,"Helvetica Neue",Arial,sans-serif;letter-spacing:.02em;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}' +
  '.csh-strip b{font-weight:700}' +
  '.csh-m .csh-strip span{display:none}' +
  '.csh-m .csh-strip{font-size:10.5px;line-height:26px;position:fixed;top:0;left:0;right:0;z-index:1001}' +
@@ -751,7 +755,7 @@ try{
  '.csh-tile{position:relative;display:block;overflow:hidden;border-radius:10px;background:#ece9e4 center 18%/cover no-repeat;text-decoration:none}' +
  '.csh-m .csh-tile{aspect-ratio:3/4}' +
  '.csh-d .csh-tile{height:300px;border-radius:4px}' +
- '.csh-tile b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px Rubik,"Helvetica Neue",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.45);background:rgba(0,0,0,.14)}' +
+ '.csh-tile b{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;font:700 15px Jost,"Helvetica Neue",Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;text-shadow:0 1px 12px rgba(0,0,0,.45);background:rgba(0,0,0,.14)}' +
  '.csh-d .csh-tile b{font-size:28px;letter-spacing:4px}' +
  '.csh-tile:hover b{background:rgba(0,0,0,.24)}' +
  '.csh-tk{overflow:hidden;border-top:1px solid #eee;border-bottom:1px solid #eee;background:#fff;margin-top:10px;position:relative}' +
@@ -773,7 +777,7 @@ try{
  /* 27.12 21:11 Артем: без рамок */ 'html body .csh-cats .csh-cat.csh-cat{border:0!important;box-shadow:none!important}' +
  '.csh-cat i{flex:none;width:72px;height:72px;background-repeat:no-repeat;background-size:800% 100%;margin:auto 0 2px}' +
  '.csh-d .csh-cat i{width:128px;height:128px}' +
- '.csh-cat span{font:700 9.5px Rubik,"Helvetica Neue",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#2b2724;margin-top:4px}' +
+ '.csh-cat span{font:700 9.5px Jost,"Helvetica Neue",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#2b2724;margin-top:4px}' +
  '.csh-d .csh-cat span{font-size:12px;margin-top:8px}' +
  '.csh-hide{display:none!important}' +
  '.csh-m .csh-new{margin-top:6px}' +
@@ -1226,62 +1230,57 @@ var ru=/^\/ru(\/|$)/.test(location.pathname),P=ru?'/ru':'',t=function(u,r){retur
 var g=D.createElement('div');g.className='gf';g.innerHTML='<canvas aria-hidden="true"></canvas><div class="gf__in">'+I.logo+'<p class="gf__sub">Store · '+t('ДНІПРО','ДНЕПР')+'</p><div class="gf__ic"><a class="tg" href="https://t.me/caskade01" target="_blank" rel="noopener" aria-label="Telegram">'+I.tg+'</a><a href="https://www.instagram.com/caskade.store_dp" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="https://www.tiktok.com/@caskade_store" target="_blank" rel="noopener" aria-label="TikTok">'+I.tt+'</a><a href="tel:+380662411521" aria-label="+38 066 241 15 21">'+I.ph+'</a></div><nav class="gf__lk"><a href="'+P+'/oplata-i-dostavka/'+'">'+t('Доставка і оплата','Доставка и оплата')+'</a><a href="'+P+'/obmin-ta-povernennya/'+'">'+t('Обмін і повернення','Обмен и возврат')+'</a><a href="'+P+'/vidhuky-pro-mahazyn/'+'">'+t('Відгуки','Отзывы')+'</a><a href="'+P+'/kontaktna-informatsiya/'+'">'+t('Контакти','Контакты')+'</a></nav><p class="gf__adr">'+t('ТЦ Вавілон · щодня 9:00–21:00','ТЦ Вавилон · ежедневно 9:00–21:00')+'<a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.48376,35.06331" target="_blank" rel="noopener">'+t('Маршрут','Маршрут')+' ↗</a></p></div><div class="gf__cp">© 2026 CASKADE STORE · +38 066 241 15 21</div>';
 F.appendChild(g);var root=g;
 
-/* 27.12.2026 (Артем 21:20, рішення 2495): планета з'являється як раніше (наближення при прокрутці), але живе: повільно обертається, край світиться, по сітці біжать вогники. Логотип і написи спливають по черзі */
 (function(){
-  var foot = root, cv = root.querySelector('canvas'), c = cv.getContext('2d'), W = 0, H = 0, q = 1, raf = 0, cur = null, on = false, t0 = 0, last = 0, vis = 0;
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, rad = Math.PI / 180;
-  var st = D.createElement('style');
-  st.textContent = '@media (prefers-reduced-motion:no-preference){.gf-w .gf__logo,.gf-w .gf__sub,.gf-w .gf__ic a,.gf-w .gf__lk a,.gf-w .gf__adr,.gf-w .gf__cp{opacity:0;transform:translateY(34px)}.gf-w .gf__ic a{transform:translateY(34px) scale(.6)}'
-   + '.gf-on .gf__logo,.gf-on .gf__sub,.gf-on .gf__ic a,.gf-on .gf__lk a,.gf-on .gf__adr,.gf-on .gf__cp{transition:opacity .7s ease,transform .95s cubic-bezier(.16,1,.3,1)}.gf-on .gf__ic a{transition:opacity .5s ease,transform .8s cubic-bezier(.3,1.45,.5,1)}'
-   + '.gf-on .gf__sub{transition-delay:.14s}.gf-on .gf__ic a:nth-child(1){transition-delay:.26s}.gf-on .gf__ic a:nth-child(2){transition-delay:.34s}.gf-on .gf__ic a:nth-child(3){transition-delay:.42s}.gf-on .gf__ic a:nth-child(4){transition-delay:.5s}'
-   + '.gf-on .gf__lk a:nth-child(1){transition-delay:.6s}.gf-on .gf__lk a:nth-child(2){transition-delay:.67s}.gf-on .gf__lk a:nth-child(3){transition-delay:.74s}.gf-on .gf__lk a:nth-child(4){transition-delay:.81s}.gf-on .gf__adr{transition-delay:.92s}.gf-on .gf__cp{transition-delay:1.05s}}';
-  D.head.appendChild(st);
-  function rnd(i){ var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
+  var foot = root, cv = root.querySelector('canvas'), c = cv.getContext('2d');
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var dpr = 1, W = 0, H = 0, raf = 0, cur = null;
+  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, 1.5); if (foot.clientWidth === W && foot.clientHeight === H && nd === dpr) return; /* 2171: без ривка внизу на телефоні */ dpr = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (cur) draw(); }
   function lerp(a, b, k){ return a + (b - a) * k; }
-  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, foot.clientWidth > 1800 ? 1 : foot.clientWidth > 1100 ? 1.25 : 2); if (foot.clientWidth === W && foot.clientHeight === H && nd === q) return; q = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * q); cv.height = Math.round(H * q); if (cur) draw(last); }
+  function progress(){ var r = foot.getBoundingClientRect(); return Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, Math.min(r.height, window.innerHeight)))); }
   function target(){
-    var r = foot.getBoundingClientRect(), mob = W < 700, p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, Math.min(r.height, window.innerHeight))));
-    var sb = foot.querySelector('.gf__ic'), hy = sb ? sb.offsetTop - 12 : 0.25 * H; p = 1 - Math.pow(1 - p, 2.2);
-    var top = lerp(-0.35 * H, hy, p), fit = W * (mob ? 0.98 : 0.74), near = Math.max(W, 420) * (mob ? 5.5 : 3.2);
-    return {R: Math.exp(lerp(Math.log(near), Math.log(fit), p)), top: top, p: p};
+    var p = progress(), mob = W < 700; var sb=foot.querySelector('.gf__sub'),hy=sb?(sb.getBoundingClientRect().bottom-foot.getBoundingClientRect().top+14):0.25*H;
+    p = 1 - Math.pow(1 - p, 2.2);
+    var top = lerp(-0.35 * H, hy, p);
+    var d = Math.max(60, H - top);
+    var fit = ((W / 2 + 40) * (W / 2 + 40) + d * d) / (2 * d);
+    var near = Math.max(W, 420) * (mob ? 5.5 : 3.2);
+    var R = Math.max(fit, Math.exp(lerp(Math.log(near), Math.log(fit), p)));
+    return { R: R, top: top };
   }
-  var CT = Math.cos(.42), ST = Math.sin(.42), bg = null, bgK = '', bgL = '';
-  function back(c, R, cx, cy){
-    var g = c.createRadialGradient(cx, cy, R * .985, cx, cy, R * 1.16); g.addColorStop(0, 'rgba(222,190,158,.28)'); g.addColorStop(.25, 'rgba(190,150,115,.1)'); g.addColorStop(1, 'rgba(150,110,80,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
-    g = c.createLinearGradient(0, cy - R, 0, cy - R * .1); g.addColorStop(0, '#0e0d0d'); g.addColorStop(1, '#07080a'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
-  }
-  function draw(t){
-    var R = cur.R, cx = W / 2, cy = cur.top + R, mob = W < 700, S = mob ? 32 : 40, B = [], k, m, i, g;
-    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H);
-    var key = Math.round(R * 4) + '|' + Math.round(cur.top * 4) + '|' + W + '|' + H + '|' + q;
-    if (key === bgK && bg) { c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(bg, 0, 0); c.setTransform(q, 0, 0, q, 0, 0); }
-    else { back(c, R, cx, cy); if (key === bgL) { bg = bg || D.createElement('canvas'); bg.width = cv.width; bg.height = cv.height; var bc = bg.getContext('2d'); bc.setTransform(q, 0, 0, q, 0, 0); back(bc, R, cx, cy); bgK = key; } bgL = key; }
-    function P(la, lo){ var y = Math.sin(la), cl = Math.cos(la), z = cl * Math.cos(lo); return [cx + R * cl * Math.sin(lo), cy - R * (y * CT - z * ST), y * ST + z * CT]; }
-    for (k = 0; k < 8; k++) B.push(new Path2D());
-    function line(f, n){ var a = f(0), b, z; for (var k = 1; k <= n; k++, a = b) { b = f(k / n); z = (a[2] + b[2]) / 2; if (z <= .004 || (a[1] > H + 9 && b[1] > H + 9) || (a[1] < -9 && b[1] < -9) || (a[0] < -9 && b[0] < -9) || (a[0] > W + 9 && b[0] > W + 9)) continue; var o = B[Math.min(7, Math.floor(Math.pow(z, .6) * Math.min(1, z / .12) * 8))], h = f((k - .5) / n); o.moveTo(a[0], a[1]); o.quadraticCurveTo(2 * h[0] - (a[0] + b[0]) / 2, 2 * h[1] - (a[1] + b[1]) / 2, b[0], b[1]); } }
-    var rot = t * .16;
-    for (m = 0; m < 24; m++) (function(lo, w){ line(function(u){ return P((-80 + w * u) * rad, lo); }, S >> 1); })(m * 15 * rad + rot, m % 3 ? 155 : 168);
-    for (m = -5; m <= 5; m++) (function(la){ line(function(u){ return P(la, -Math.PI + 2 * Math.PI * u); }, S); })(m * 15 * rad);
-    c.lineWidth = mob ? .9 : 1; for (k = 0; k < 8; k++) { c.strokeStyle = 'rgba(236,226,214,' + (.08 + .5 * (k + .5) / 8).toFixed(3) + ')'; c.stroke(B[k]); }
-    if (!reduce) for (m = 0; m < (mob ? 9 : 14); m++) {
-      var ph = (t * (.16 + .12 * rnd(m + 20)) + rnd(m + 40)) % 1, v = m % 2, base = v ? Math.floor(rnd(m + 60) * 24) * 15 * rad + rot : (Math.floor(rnd(m + 80) * 6) - 1) * 15 * rad;
-      for (k = 0; k < 16; k++) { var u = ph - k * .0045; if (u < 0) continue; var p = v ? P((80 - 160 * u) * rad, base) : P(base, -Math.PI / 2 + Math.PI * u); if (p[2] < .05 || p[1] > H) continue; c.fillStyle = 'rgba(255,226,192,' + ((k ? .6 : 1) * Math.pow(1 - k / 16, 2) * Math.min(1, p[2] * 2.2)).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], k ? 1.1 : 1.9, 0, 7); c.fill(); }
+  var D = Math.PI / 180;
+  function draw(){
+    var R = cur.R * dpr, cx = cv.width / 2, cy = (cur.top + cur.R) * dpr, Hc = cv.height;
+    c.clearRect(0, 0, cv.width, Hc);
+    c.lineWidth = 1 * dpr; c.strokeStyle = 'rgba(255,255,255,0.5)';
+    c.beginPath();
+    for (var k = -10; k <= 10; k++) {
+      var la = k * 8.5 * D, y = cy - R * Math.sin(la), hw = R * Math.cos(la);
+      if (y < -2 || y > Hc + 2) continue;
+      var x0 = Math.max(-2, cx - hw), x1 = Math.min(cv.width + 2, cx + hw);
+      if (x1 > x0) { c.moveTo(x0, y); c.lineTo(x1, y); }
     }
-    var gl = ((t * .17 + .62) % 1) * 1.5 - .25, E = c.createLinearGradient(0, 0, W, 0), G = c.createLinearGradient(0, 0, W, 0), b;
-    for (k = 0; k <= 24; k++) { b = Math.exp(-Math.pow((k / 24 - gl) / .15, 2)); E.addColorStop(k / 24, 'rgba(255,244,230,' + (.4 + .6 * b).toFixed(3) + ')'); G.addColorStop(k / 24, 'rgba(255,222,188,' + (.05 + .2 * b).toFixed(3) + ')'); }
-    c.beginPath(); c.arc(cx, cy, R, -Math.PI, 0); c.strokeStyle = G; c.lineWidth = 12; c.stroke(); c.lineWidth = 5; c.stroke(); c.strokeStyle = E; c.lineWidth = 1.4; c.stroke();
+    for (var m = 0; m <= 12; m++) {
+      var rx = R * Math.sin(m * 7.5 * D);
+      if (m === 0) { c.moveTo(cx, Math.max(-2, cy - R)); c.lineTo(cx, Math.min(Hc + 2, cy + R)); continue; }
+      c.moveTo(cx + rx, cy); c.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2);
+    }
+    c.stroke();
+
   }
-  function frame(n){
-    raf = 0; var rr = foot.getBoundingClientRect(); if (rr.top > window.innerHeight + 80 || rr.bottom < -80 || D.hidden) { cur = null; last = 0; return; }
-    if (!t0) t0 = n; var tg = target(), dt = last ? Math.min(.1, (n - t0) / 1000 - last) : 0, k = reduce ? 1 : 1 - Math.pow(.88, dt * 60); last = (n - t0) / 1000;
-    if (!cur) cur = tg; else cur = {R: Math.exp(lerp(Math.log(cur.R), Math.log(tg.R), k)), top: lerp(cur.top, tg.top, k)};
-    draw(last);
-    if (!reduce || Math.abs(cur.R - tg.R) / tg.R > .0005 || Math.abs(cur.top - tg.top) > .3) raf = requestAnimationFrame(frame);
+  function frame(){
+    raf = 0;
+    var rr = foot.getBoundingClientRect(); if (rr.top > window.innerHeight + 80 || rr.bottom < -80) { cur = null; return; }
+    var tg = target(), k = reduce ? 1 : 0.12;
+    if (!cur) cur = tg;
+    else { cur = { R: Math.exp(lerp(Math.log(cur.R), Math.log(tg.R), k)), top: lerp(cur.top, tg.top, k) }; }
+    draw();
+    if (Math.abs(cur.R - tg.R) / tg.R > 0.0005 || Math.abs(cur.top - tg.top) > 0.3) raf = requestAnimationFrame(frame);
   }
   function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
-  resize(); window.addEventListener('resize', function(){ resize(); kick(); }); window.addEventListener('scroll', kick, {passive: true}); D.addEventListener('visibilitychange', kick); kick();
-  /* написи спливають, коли логотип підвалу видно; якщо спостерігача немає — видно одразу */
-  if ('IntersectionObserver' in window && !reduce) { foot.classList.add('gf-w'); var io = new IntersectionObserver(function(e){ if (!e[0].isIntersecting) return; io.disconnect(); foot.classList.add('gf-on'); requestAnimationFrame(function(){ foot.classList.remove('gf-w'); }); setTimeout(function(){ foot.classList.remove('gf-on'); }, 2600); }, {threshold: 0, rootMargin: '0px 0px -60px 0px'}); io.observe(foot.querySelector('.gf__in') || foot); }
+  resize();
+  window.addEventListener('resize', function(){ resize(); kick(); });
+  window.addEventListener('scroll', kick, { passive: true });
+  kick();
 })();
 
 return true;}
@@ -1327,8 +1326,9 @@ var h=D.querySelector('.product-title');if(!h||h.__cs)return;h.__cs=1;
 }
 function rating(o){var l=D.querySelector('.product-rating__comments-link');if(!l||!o)return;l.setAttribute('data-cs',o.r+' · '+o.c+' '+T('відгуків','отзывов'));l.setAttribute('href','#cs-prev');l.onclick=function(e){e.preventDefault();var t=D.getElementById('cs-prev');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});};}
 function fav(){var row=D.querySelector('.product-order__row');var fb=D.querySelector('.favorites-button');if(!row||!fb||row.querySelector('.cs-fav'))return;var b=D.createElement('button');b.type='button';b.className='cs-fav';b.setAttribute('aria-label',T('В бажання','В избранное'));b.innerHTML=HEART;b.onclick=function(){fb.click();};row.appendChild(b);}
+function esc(x){return String(x==null?'':x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;')}
 function reviews(o){var sec=D.querySelector('.product-reviews');if(!sec||sec.querySelector('.cs-prev')||!o||!o.items)return;
- var h='<div class="cs-prev" id="cs-prev"><div class="cs-prev__top"><h3>'+T('Відгуки','Отзывы')+'</h3><div class="cs-prev__score"><b>'+o.r+'</b><span>★★★★★</span>'+o.c+' '+T('відгуків про магазин','отзывов о магазине')+'</div><button type="button" class="cs-prev__btn">'+T('Написати відгук','Написать отзыв')+'</button></div><div class="cs-prev__list">'+o.items.map(function(x){return '<div class="cs-prev__it"><b>'+x.n+'</b><small><span>★★★★★</span>'+x.d+'</small>'+x.t+'</div>';}).join('')+'</div><a class="cs-prev__all" href="'+P+'/vidhuky-pro-mahazyn/'+'">'+T('Усі відгуки про магазин','Все отзывы о магазине')+' ›</a></div>';
+ var h='<div class="cs-prev" id="cs-prev"><div class="cs-prev__top"><h3>'+T('Відгуки','Отзывы')+'</h3><div class="cs-prev__score"><b>'+esc(o.r)+'</b><span>★★★★★</span>'+esc(o.c)+' '+T('відгуків про магазин','отзывов о магазине')+'</div><button type="button" class="cs-prev__btn">'+T('Написати відгук','Написать отзыв')+'</button></div><div class="cs-prev__list">'+o.items.map(function(x){return '<div class="cs-prev__it"><b>'+esc(x.n)+'</b><small><span>★★★★★</span>'+esc(x.d)+'</small>'+esc(x.t)+'</div>';}).join('')+'</div><a class="cs-prev__all" href="'+P+'/vidhuky-pro-mahazyn/'+'">'+T('Усі відгуки про магазин','Все отзывы о магазине')+' ›</a></div>';
  sec.insertAdjacentHTML('afterbegin',h);sec.querySelector('.cs-prev__btn').onclick=function(){sec.classList.add('cs-open');D.documentElement.classList.add('cs-revopen');var f=sec.querySelector('textarea');if(f)f.focus();};}
 function load(cb){var c=cache('rev4'+(ru?'ru':'ua'));if(c){cb(c);return;}
  fetch(P+'/vidhuky-pro-mahazyn/',{credentials:'same-origin'}).then(function(r){return r.text();}).then(function(html){var d=new DOMParser().parseFromString(html,'text/html');
@@ -1783,7 +1783,7 @@ var first=[].slice.call(document.querySelectorAll('main li .catalogCard.__brand'
 if(!first.length){H.classList.remove('cs-brp');return}
 var grid=first[0].parentElement;
 /* 27.12 Решение 2454: список всех брендов вшит в код — страницы 2–3 не запрашиваем, «Показати ще» не нажимаем. Новый или скрытый бренд — править здесь. */
-var ALL=["Stone Island|/stone-island/|46/180x74l75nn0/stone-island-75341400959746|180|74","C.P. Company|/c.p.-company/|43/180x110l75nn0/apple-86500176471722|180|110","Patagonia|/patagonia/|40/180x46l75nn0/patagonia-90879700699209|180|46","Premiata|/premiata/|5/180x118l75nn0/premiata-15370755313378|180|118","Louis Vuitton|/louis-voitton/|18/126x120l75nn0/louis-voitton-32209875587536|126|120","Nike|/nike/|50/180x73l75nn0/nike-22638349232529|180|73","Carhartt|/carhartt/|42/180x94l75nn0/clothes-44313956130661|180|94","Stussy|/stussy/|47/171x120l75nn0/stussy-64012850507372|171|120","Coach|/coach/|21/180x63l75nn0/coach-54918183989046|180|63","Nike ACG|/nike-acg/|||","Dior|/dior/|23/180x60l75nn0/dior-70692240905450|180|60","Goyard|/goyard/|24/144x120l75nn0/goyard-15622141578896|144|120","Burberry|/burberry/|7/180x45l75nn0/burberry-82578932993192|180|45","Guess|/guess/|16/180x43l75nn0/guess-87294895621989|180|43","Jordan|/jordan/|10/128x120l75nn0/jordan-17189406134828|128|120","Manto|/manto/|12/179x120l75nn0/manto-15870418598938|179|120","Palace|/palace/|20/144x120l75nn0/palace-92854245385330|144|120","Arc'teryx|/arcteryx/|41/180x115l75nn0/arcteryx-48177029940852|180|115","Adidas|/adidas/|8/168x120l75nn0/adidas-74828287194150|168|120","Amiri|/amiri/|37/180x63l75nn0/24827726354377|180|63","Armani Exchange|/armani-exchange/|15/180x90l75nn0/armani-exchange-71439299643939|180|90","Balenciaga|/balenciaga/|41/180x31l75nn0/balenciaga-70322362770926|180|31","Big Boy|/big-boy/|||","Chrome Hearts|/chrome-hearts/|35/180x62l75nn0/chrome-hearts-64259701316599|180|62","Corteiz|/corteiz/|13/140x120l75nn0/corteiz-23381269132829|140|120","Dickies|/dickies/|38/180x101l75nn0/lights-82977918683670|180|101","Dime|/dime/|28/180x110l75nn0/dime-11440089731099|180|110","Eastpak|/eastpak/|11/180x73l75nn0/eastpak-72723934419103|180|73","Ellesse|/ellesse/|1/180x66l75nn0/ellesse-13902784596652|180|66","Gucci|/gucci/|49/117x120l75nn0/gucci-80783961522857|117|120","Hugo Boss|/hugo-boss/|11/180x34l75nn0/hugo-boss-36327980747001|180|34","Kappa|/kappa/|48/151x120l75nn0/kappa-35414379300824|151|120","Kipling|/kipling/|45/180x90l75nn0/kipling-74915569275822|180|90","Lacoste|/lacoste/130/|31/180x43l75nn0/lacoste130-22278275963541|180|43","Loro Piana|/loro-piana/|16/180x61l75nn0/loro-piana-47813439746680|180|61","Moncler|/moncler/|6/180x51l75nn0/moncler-91417615858148|180|51","Napapijri|/napapijri/|12/180x44l75nn0/78506893653568|180|44","New Balance|/new-balance/|2/180x105l75nn0/new-balance-86550760747173|180|105","Off-White|/off-white/|18/180x44l75nn0/off-white-24306953208000|180|44","Polo Ralph Lauren|/polo-ralph-lauren/|9/180x26l75nn0/polo-ralph-lauren-90747508164867|180|26","Prada|/prada/|@|180|39","Supreme|/supreme/|14/180x71l75nn0/supreme-15074348542897|180|71","The North Face|/the-north-face/|49/180x90l75nn0/the-north-face-36864020865307|180|90","Trapstar|/trapstar/|4/180x58l75nn0/trapstar-16942098467237|180|58","Vans|/vans/|10/180x81l75nn0/vans-71130408000362|180|81","Bvlgari|/bvlgari/|20/180x32l75nn0/22818388916349|180|32","Chanel|/chanel/|36/180x41l75nn0/chanel-35559004835179|180|41","Creed|/creed/|15/180x80l75nn0/creed-34970672240929|180|80","Dolce & Gabbana|/dolce-gabbana/|25/180x32l75nn0/dolce-gabbana-92223792822800|180|32","Giorgio Armani|/giogio-armani/|42/180x54l75nn0/giogio-armani-25248838213160|180|54","Givenchy|/givenchy/|35/155x120l75nn0/givenchy-33225988722270|155|120","Jean Paul Gaultier|/jean-paul-gaultier/|32/180x82l75nn0/jean-paul-gaultier-46425326916314|180|82","Lattafa|/lattafa/|22/93x120l75nn0/lattafa-26929233357495|93|120","Le Labo|/le-labo/|1/80x120l75nn0/le-labo-41561919707323|80|120","Paco Rabanne|/paco-rabanne/|28/180x43l75nn0/paco-rabanne-50731452651267|180|43","Tiziana Terenzi|/tiziana-terenzi/|1/122x120l75nn0/tiziana-terenzi-54880355435978|122|120","Tom Ford|/tom-ford/|27/180x38l75nn0/tom-ford-68774514489094|180|38","Valentino|/valentino/|23/180x41l75nn0/35367458648379|180|41","Victoria's Secret|/victorias-secret/|40/180x58l75nn0/victorias-secret-40046311444730|180|58","Yves Saint Laurent|/yves-saint-laurent/|39/180x52l75nn0/yves-saint-laurent-74959624338530|180|52"];
+var ALL=["Stone Island|/stone-island/|46/180x74l75nn0/stone-island-75341400959746|180|74","C.P. Company|/c.p.-company/|43/180x110l75nn0/apple-86500176471722|180|110","Patagonia|/patagonia/|40/180x46l75nn0/patagonia-90879700699209|180|46","Premiata|/premiata/|5/180x118l75nn0/premiata-15370755313378|180|118","Louis Vuitton|/louis-voitton/|18/126x120l75nn0/louis-voitton-32209875587536|126|120","Nike|/nike/|50/180x73l75nn0/nike-22638349232529|180|73","Carhartt|/carhartt/|42/180x94l75nn0/clothes-44313956130661|180|94","Stussy|/stussy/|47/171x120l75nn0/stussy-64012850507372|171|120","Coach|/coach/|21/180x63l75nn0/coach-54918183989046|180|63","Nike ACG|/nike-acg/|||","Dior|/dior/|23/180x60l75nn0/dior-70692240905450|180|60","Goyard|/goyard/|24/144x120l75nn0/goyard-15622141578896|144|120","Burberry|/burberry/|7/180x45l75nn0/burberry-82578932993192|180|45","Guess|/guess/|16/180x43l75nn0/guess-87294895621989|180|43","Jordan|/jordan/|10/128x120l75nn0/jordan-17189406134828|128|120","Manto|/manto/|12/179x120l75nn0/manto-15870418598938|179|120","Palace|/palace/|20/144x120l75nn0/palace-92854245385330|144|120","Arc'teryx|/arcteryx/|41/180x115l75nn0/arcteryx-48177029940852|180|115","Adidas|/adidas/|8/168x120l75nn0/adidas-74828287194150|168|120","Amiri|/amiri/|37/180x63l75nn0/24827726354377|180|63","Armani Exchange|/armani-exchange/|15/180x90l75nn0/armani-exchange-71439299643939|180|90","Balenciaga|/balenciaga/|41/180x31l75nn0/balenciaga-70322362770926|180|31","Big Boy|/big-boy/|||","Chrome Hearts|/chrome-hearts/|35/180x62l75nn0/chrome-hearts-64259701316599|180|62","Corteiz|/corteiz/|13/140x120l75nn0/corteiz-23381269132829|140|120","Dickies|/dickies/|38/180x101l75nn0/lights-82977918683670|180|101","Dime|/dime/|28/180x110l75nn0/dime-11440089731099|180|110","Eastpak|/eastpak/|11/180x73l75nn0/eastpak-72723934419103|180|73","Gucci|/gucci/|49/117x120l75nn0/gucci-80783961522857|117|120","Hugo Boss|/hugo-boss/|11/180x34l75nn0/hugo-boss-36327980747001|180|34","Kappa|/kappa/|48/151x120l75nn0/kappa-35414379300824|151|120","Kipling|/kipling/|45/180x90l75nn0/kipling-74915569275822|180|90","Lacoste|/lacoste/130/|31/180x43l75nn0/lacoste130-22278275963541|180|43","Loro Piana|/loro-piana/|16/180x61l75nn0/loro-piana-47813439746680|180|61","Moncler|/moncler/|6/180x51l75nn0/moncler-91417615858148|180|51","Napapijri|/napapijri/|12/180x44l75nn0/78506893653568|180|44","New Balance|/new-balance/|2/180x105l75nn0/new-balance-86550760747173|180|105","Off-White|/off-white/|18/180x44l75nn0/off-white-24306953208000|180|44","Polo Ralph Lauren|/polo-ralph-lauren/|9/180x26l75nn0/polo-ralph-lauren-90747508164867|180|26","Prada|/prada/|@|180|39","Supreme|/supreme/|14/180x71l75nn0/supreme-15074348542897|180|71","The North Face|/the-north-face/|49/180x90l75nn0/the-north-face-36864020865307|180|90","Trapstar|/trapstar/|4/180x58l75nn0/trapstar-16942098467237|180|58","Vans|/vans/|10/180x81l75nn0/vans-71130408000362|180|81","Bvlgari|/bvlgari/|20/180x32l75nn0/22818388916349|180|32","Chanel|/chanel/|36/180x41l75nn0/chanel-35559004835179|180|41","Creed|/creed/|15/180x80l75nn0/creed-34970672240929|180|80","Dolce & Gabbana|/dolce-gabbana/|25/180x32l75nn0/dolce-gabbana-92223792822800|180|32","Giorgio Armani|/giogio-armani/|42/180x54l75nn0/giogio-armani-25248838213160|180|54","Givenchy|/givenchy/|35/155x120l75nn0/givenchy-33225988722270|155|120","Jean Paul Gaultier|/jean-paul-gaultier/|32/180x82l75nn0/jean-paul-gaultier-46425326916314|180|82","Lattafa|/lattafa/|22/93x120l75nn0/lattafa-26929233357495|93|120","Le Labo|/le-labo/|1/80x120l75nn0/le-labo-41561919707323|80|120","Paco Rabanne|/paco-rabanne/|28/180x43l75nn0/paco-rabanne-50731452651267|180|43","Tiziana Terenzi|/tiziana-terenzi/|1/122x120l75nn0/tiziana-terenzi-54880355435978|122|120","Tom Ford|/tom-ford/|27/180x38l75nn0/tom-ford-68774514489094|180|38","Valentino|/valentino/|23/180x41l75nn0/35367458648379|180|41","Victoria's Secret|/victorias-secret/|40/180x58l75nn0/victorias-secret-40046311444730|180|58","Yves Saint Laurent|/yves-saint-laurent/|39/180x52l75nn0/yves-saint-laurent-74959624338530|180|52"];
 var seen={};first.forEach(function(li){var a=li.querySelector('a.catalogCard-a');if(a)seen[norm(a.getAttribute('title')||a.textContent)]=1});
 ALL.forEach(function(r){r=r.split('|');if(seen[norm(r[0])])return;var li=first[0].cloneNode(true),a=li.querySelector('a.catalogCard-a'),b=li.querySelector('.catalogCard-image-i'),t=li.querySelector('.catalogCard-title');
 [].forEach.call(li.querySelectorAll('a[href]'),function(x){x.setAttribute('href',(RU?'/ru':'')+r[1])});a.setAttribute('title',r[0]);if(t)(t.querySelector('.a-link,a')||t).textContent=r[0];
@@ -1997,7 +1997,7 @@ var C=[[/темно.?син|т[её]мно.?син|navy/i,'#1d2b5c'],[/блак�
 function run(){var b=D.querySelector('.product-meta .cs-col');if(!b||b.querySelector('.cs-cdot'))return;var s=b.querySelector('span:not(.product-meta__label)');if(!s)return;var t=s.textContent;if(/[\/,+]|\s(та|і|и)\s|-(біл|чорн|бел|ч[её]рн|син|сір|сер|червон|красн|зел|беж)/i.test(t))return;for(var i=0;i<C.length;i++)if(C[i][0].test(t)){var d=D.createElement('i');d.className='cs-cdot';d.style.background=C[i][1];b.appendChild(d);return}}
 if(window.matchMedia&&matchMedia('(max-width:767px)').matches){run();D.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
 /* смена размера: Хорошоп перерисовывает блок — вернуть строку «Колір» и снова следить за кнопкой «Купити» */
-var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta:not(.cs-colw)'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 20:57): розміри вище за колір */if(keep){if(md){var cw=md.nextElementSibling;if(!cw||!cw.classList.contains('cs-colw')){cw=D.querySelector('.cs-colw')||D.createElement('div');cw.className='product-meta cs-colw';md.parentNode.insertBefore(cw,md.nextSibling)}if(keep.parentNode!==cw)cw.appendChild(keep)}else if(m&&!m.contains(keep))m.appendChild(keep)}
+var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta:not(.cs-colw)'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 22:20, рішення 2501): колір над розмірами */if(keep){if(md){var cw=md.previousElementSibling;if(!cw||!cw.classList.contains('cs-colw')){cw=D.querySelector('.cs-colw')||D.createElement('div');cw.className='product-meta cs-colw';md.parentNode.insertBefore(cw,md)}if(keep.parentNode!==cw)cw.appendChild(keep)}else if(m&&!m.contains(keep))m.appendChild(keep)}
 var b=D.querySelector('.product__block--orderBox .j-buy-button-add,.product__block--orderBox .product-card__buy-button .btn'),bar=D.querySelector('.cs-bar');if(b&&bar&&b!==seen&&'IntersectionObserver' in window){if(io)io.disconnect();seen=b;io=new IntersectionObserver(function(e){bar.classList.toggle('cs-bar--hide',e[e.length-1].isIntersecting)});io.observe(b)}}
 function start(){var r=D.querySelector('.product');if(!r||!D.querySelector('.product__block--orderBox'))return;again();new MutationObserver(function(){if(!q)q=setTimeout(again,60)}).observe(r,{childList:true,subtree:true})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start()}
@@ -2081,3 +2081,18 @@ function put(){if(D.querySelector('.cs-gr'))return;var p=D.querySelector('.cs-pr
  var w=D.createElement('div');w.className='cs-gr'+k;w.innerHTML='<button type="button" class="cs-gr__b l" aria-label="'+T('Назад','Назад')+'" disabled>‹</button><div class="cs-gr__r" tabindex="0">'+A.map(function(a){return card(a[0],M[a[1]][ru?1:0]+' 2026',a[2],1)}).join('')+site()+'</div><button type="button" class="cs-gr__b r" aria-label="'+T('Далі','Дальше')+'">›</button>';p.parentNode.insertBefore(w,p.nextSibling);
  var r=w.children[1],l=w.children[0],n=w.children[2];function u(){l.disabled=r.scrollLeft<8;n.disabled=r.scrollLeft+r.clientWidth>r.scrollWidth-8}l.onclick=function(){r.scrollBy({left:-r.clientWidth,behavior:'smooth'})};n.onclick=function(){r.scrollBy({left:r.clientWidth,behavior:'smooth'})};r.addEventListener('scroll',u,{passive:true});u()}
 var c=0,t=setInterval(function(){put();if(++c>40)clearInterval(t)},300);put()}catch(e){}})();
+
+/* 27.12.2026 (Артем 22:20, рішення 2501; 22:07, 2483): кольори однієї моделі — маленькі фото над розмірами. Натиснули — фото й слово міняються одразу, сторінка іншого кольору відкривається на тому ж місці. Нова модель = новий рядок у G: артикул, адреса, колір укр/рос, фото */
+(function(){try{var D=document,W=window,RU=/^\/ru(\/|$)/.test(location.pathname);
+var G=[[['1538O','/overshot-stone-island-/1768/','Сірий','Серый','19/480x480l85nn0/overshot-stone-island-84143095733074'],['1544U','/overshot-stone-island-/2719/','Хакі','Хаки','17/480x480l85nn0/overshot-stone-island-2716-38903179292624']]];
+function art(){var e=D.querySelector('.product-header__code')||[].filter.call(D.querySelectorAll('.product-meta__item'),function(x){return /Артикул/.test(x.textContent)})[0];return e?e.textContent.replace(/^[^:]*:\s*/,'').trim():''}
+var a=art(),g=a&&G.filter(function(m){return m.some(function(c){return c[0]===a})})[0];if(!g)return;
+function img(p,big){return '/content/images/'+(big?p.replace('480x480l85nn0','1000x1000l95nn0'):p)+'.webp'}
+function row(){var w=D.createElement('span');w.className='cs-cv';g.forEach(function(c){var x=D.createElement('a'),i=new Image(56,56),n=RU?c[3]:c[2],o=(W.__csN||{})[c[1]]===0;x.href=(RU?'/ru':'')+c[1];x.title=n+(o?(RU?' · под заказ':' · під замовлення'):'');x.setAttribute('aria-label',x.title);x.className=(c[0]===a?'on':'')+(o?' ord':'');i.alt='';i.decoding='async';i.src=img(c[4]);x.appendChild(i);
+ if(c[0]===a){x.setAttribute('aria-current','true');x.onclick=function(e){e.preventDefault()}}else{var warm=function(){if(x.__w)return;x.__w=1;var l=D.createElement('link');l.rel='prefetch';l.href=x.href;D.head.appendChild(l);new Image().src=img(c[4],1)};x.addEventListener('pointerenter',warm);x.addEventListener('touchstart',warm,{passive:true});
+ x.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();[].forEach.call(w.children,function(y){y.classList.toggle('on',y===x)});var nm=w.parentNode.querySelector('.cs-cname')||w.parentNode.querySelector('span:not(.product-meta__label):not(.cs-cv)');if(nm)nm.textContent=n;
+  var b=[].filter.call(D.querySelectorAll('.gallery__photo-img,.gallery img'),function(z){var r=z.getBoundingClientRect();return r.width>200&&r.right>0&&r.left<innerWidth})[0];if(b){b.removeAttribute('srcset');b.src=img(c[4],1)}
+  try{sessionStorage.setItem('cs_cv',JSON.stringify({y:Math.round(pageYOffset),t:Date.now()}))}catch(z){}location.replace(x.href)})}
+ w.appendChild(x)});return w}
+function put(){var h=D.querySelector('.product__block--modifications')?D.querySelector('.cs-col'):null;if(!h){var it=D.querySelector('.modification__item--color');h=it&&it.parentNode}if(!h||h.querySelector('.cs-cv'))return;h.classList.add('cs-hascv');h.appendChild(row())}
+put();var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;put()},60)}).observe(D.querySelector('.product')||D.body,{childList:true,subtree:true})}catch(e){}})();
