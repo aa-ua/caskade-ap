@@ -1966,7 +1966,7 @@ var C=[[/темно.?син|т[её]мно.?син|navy/i,'#1d2b5c'],[/блак�
 function run(){var b=D.querySelector('.product-meta .cs-col');if(!b||b.querySelector('.cs-cdot'))return;var s=b.querySelector('span:not(.product-meta__label)');if(!s)return;var t=s.textContent;if(/[\/,+]|\s(та|і|и)\s|-(біл|чорн|бел|ч[её]рн|син|сір|сер|червон|красн|зел|беж)/i.test(t))return;for(var i=0;i<C.length;i++)if(C[i][0].test(t)){var d=D.createElement('i');d.className='cs-cdot';d.style.background=C[i][1];b.appendChild(d);return}}
 if(window.matchMedia&&matchMedia('(max-width:767px)').matches){run();D.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
 /* смена размера: Хорошоп перерисовывает блок — вернуть строку «Колір» и снова следить за кнопкой «Купити» */
-var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta');if(m){var x=m.querySelector('.cs-col');if(x)keep=x;else if(keep)m.appendChild(keep)}
+var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 20:57): розміри вище за колір */if(keep){if(md){if(keep.previousElementSibling!==md)md.parentNode.insertBefore(keep,md.nextSibling)}else if(m&&!m.contains(keep))m.appendChild(keep)}
 var b=D.querySelector('.product__block--orderBox .j-buy-button-add,.product__block--orderBox .product-card__buy-button .btn'),bar=D.querySelector('.cs-bar');if(b&&bar&&b!==seen&&'IntersectionObserver' in window){if(io)io.disconnect();seen=b;io=new IntersectionObserver(function(e){bar.classList.toggle('cs-bar--hide',e[e.length-1].isIntersecting)});io.observe(b)}}
 function start(){var r=D.querySelector('.product');if(!r||!D.querySelector('.product__block--orderBox'))return;again();new MutationObserver(function(){if(!q)q=setTimeout(again,60)}).observe(r,{childList:true,subtree:true})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start()}
@@ -1994,3 +1994,18 @@ if(!add()){var t=setInterval(function(){if(add()||++k>60)clearInterval(t)},250)}
 function f(){var t=D.querySelector('#menu .menu__logo .mm-title-text'),l=D.querySelector('.header__logo-img');if(!t||!l)return false;if(t.querySelector('img'))return true;
  var i=new Image(120,15);i.src=l.currentSrc||l.src;i.alt='Caskade';i.style.cssText='display:block;width:120px;height:auto;margin:0 auto';t.textContent='';t.style.lineHeight='1';t.appendChild(i);return true}
 if(!f()){var t=setInterval(function(){if(f()||++k>60)clearInterval(t)},250)}}catch(e){}})();
+
+/* 27.12.2026 (Артем 20:54): телефон, підказки пошуку — порядок як у розділах: в наявності, сезон, новинки */
+(function(){try{var D=document,W=window;if(!D.querySelector('link[href*="/assets/mobile/"]'))return;
+var RU=/^\/ru(\/|$)/.test(location.pathname),C={},own=0;
+function url(q){var u=W.__csSmart&&W.__csSmart(q,RU);return u||(RU?'/ru':'')+'/katalog/search/filter/sort_popularity=DESC/?q='+encodeURIComponent(q)+'&cs=1'}
+function load(u){return C[u]||(C[u]=fetch(u,{credentials:'same-origin'}).then(function(r){return r.text()}).then(function(h){var d=new DOMParser().parseFromString(h,'text/html');
+ return [].slice.call(d.querySelectorAll('.catalog-card')).slice(0,6).map(function(c){var a=c.querySelector('a.catalog-card__image'),i=c.querySelector('img'),t=c.querySelector('.catalog-card__title'),p=c.querySelector('.catalog-card__price:not(.catalog-card__price--old)');
+  var s=i?((i.getAttribute('srcset')||i.getAttribute('data-srcset')||'').split(',')[0].trim().split(' ')[0]||i.getAttribute('src')||''):'';
+  return a&&t?{h:a.getAttribute('href'),s:s,t:t.textContent.replace(/\s+/g,' ').trim(),p:p?p.textContent.replace(/\s+/g,' ').trim():''}:null}).filter(Boolean)}).catch(function(){delete C[u];return []}))}
+function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+function go(box){var l=box.querySelector('.search-results__list'),i=D.querySelector('.search input[name="q"],.search .input');if(!l||!i||!l.children.length)return;var q=i.value.trim();if(q.length<2||l.getAttribute('data-csq')===q)return;
+ l.setAttribute('data-csq',q);l.style.opacity='0';var t=setTimeout(function(){l.style.opacity=''},1500);
+ load(url(q)).then(function(r){clearTimeout(t);if(i.value.trim()===q&&r.length&&D.contains(l))l.innerHTML=r.map(function(x){return '<a class="product-item" href="'+esc(x.h)+'"><div class="product-item__image"><div class="image"><div class="image__box"><span class="link link--touch"><img class="product-item__img" alt="'+esc(x.t)+'" width="78" height="78" src="'+esc(x.s)+'"></span></div></div></div><div class="product-item__body"><div class="product-item__title">'+esc(x.t)+'</div><div class="product-item__price">'+esc(x.p)+'</div></div></a>'}).join('');l.style.opacity=''})}
+function start(){var box=D.querySelector('#search-results')||D.querySelector('.search-results__content');if(!box)return false;new MutationObserver(function(){go(box)}).observe(box,{childList:true,subtree:true});return true}
+var k=0;if(!start()){var t=setInterval(function(){if(start()||++k>60)clearInterval(t)},250)}}catch(e){}})();
