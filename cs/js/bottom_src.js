@@ -110,6 +110,10 @@ try{
     bar.querySelector('button').textContent = L.buy;
     bar.querySelector('button').addEventListener('click', function(){ buy.click(); });
     document.body.appendChild(bar);
+    /* 27.12 (Артем): iPhone — під смужкою «Купити» не видно сторінку, біле до самого низу екрана */
+    var bst = document.createElement('style');
+    bst.textContent = '.cs-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#fff;pointer-events:none}.cs-bar--hide::after{display:none}';
+    document.head.appendChild(bst);
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function(es){
@@ -1697,11 +1701,9 @@ if(H.classList.contains('cs-ord')){var t=document.body?document.body.innerText:'
 /* 5: вернулись кнопкой «назад» — обновить счётчик корзины */
 window.addEventListener('pageshow',function(e){if(e.persisted)location.reload()});
 /* 3: размер — сначала выбрать */
-/* 27.12: размер, с которым открылась карточка, тоже можно нажать (у Хорошопа он pointer-events:none) */
-var szc=document.createElement('style');szc.textContent='html:not(.cs-szok) .modification__button--active:not(.cs-sz-off){pointer-events:auto!important;cursor:pointer!important}';document.head.appendChild(szc);
 function blk(){var i=document.getElementById('j-mod-prop-volume');return i&&i.closest('.modification')}
 document.addEventListener('click',function(e){var t=e.target;if(!t||!t.closest)return;var b=blk();var sz=t.closest('.modification__button');
-if(sz&&b&&b.contains(sz)){if(sz.classList.contains('modification__button--active'))e.preventDefault();H.classList.add('cs-szok');b.classList.remove('cs-szneed');return}
+if(sz&&b&&b.contains(sz)){H.classList.add('cs-szok');b.classList.remove('cs-szneed');return}
 var buy=t.closest('.j-buy-button-add');if(!buy||H.classList.contains('cs-szok')||!b)return;
 if(b.querySelectorAll('.modification__button').length<2)return;
 if(buy.closest('.popup,.catalogCard,[class*=carousel],[class*=slider],[class*=complect],[class*=kit]'))return;
