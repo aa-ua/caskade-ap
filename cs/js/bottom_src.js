@@ -1120,7 +1120,7 @@ try{
   }
   if (rv && !rv.querySelector('.csh-rv-sum')) {
    var h = rv.querySelector('.h2, .heading');
-   var s = el('div', 'csh-rv-sum', '<span class="st">★★★★★</span><b>5.0</b><span>' + T('· 15 відгуків покупців', '· 15 отзывов покупателей') + '</span><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Усі відгуки', 'Все отзывы') + '</a>');
+   var s = el('div', 'csh-rv-sum', '<span class="st">★★★★★</span><b>5.0</b><span>' + T('· 19 відгуків покупців', '· 19 отзывов покупателей') + '</span><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Усі відгуки', 'Все отзывы') + '</a>');
    if (h) h.parentNode.insertBefore(s, h.nextSibling);
    [].forEach.call(rv.querySelectorAll('.review-item'), function(it){
     var a = it.querySelector('.review-item__avatar'), n = it.querySelector('.review-item__name');
