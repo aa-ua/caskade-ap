@@ -2032,3 +2032,10 @@ function add(){var c=D.querySelector('.order-details__block--discount .coupon')|
  var bt=b.firstChild,bx=b.lastChild,i=bx.firstChild;function sh(){bx.hidden=!S.on;bt.setAttribute('aria-expanded',String(S.on))}i.value=S.num;sh();
  bt.addEventListener('click',function(){S.on=!S.on;sh();if(S.on)i.focus()});i.addEventListener('input',function(){S.num=i.value.replace(/[<>]/g,'').trim()});i.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});c.parentNode.insertBefore(b,c)}
 add();var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(add,120)}).observe(D.documentElement,{childList:true,subtree:true})}catch(e){}})();
+
+/* 27.12.2026 (Артем, рішення 2260 «Да», 2429): теплова карта Microsoft Clarity. Вантажиться після сторінки; оформлення і кабінет приховані повністю */
+(function(){try{var W=window,D=document;if(W.clarity||/^\/admin/.test(location.pathname)||navigator.webdriver)return;
+function go(){if(W.__csClr)return;W.__csClr=1;if(/^\/(ru\/)?(checkout|profile|order)/.test(location.pathname))D.body.setAttribute('data-clarity-mask','true');
+ W.clarity=function(){(W.clarity.q=W.clarity.q||[]).push(arguments)};var s=D.createElement('script');s.async=true;s.src='https://www.clarity.ms/tag/zzrguwgb4i';D.head.appendChild(s)}
+function idle(){W.requestIdleCallback?requestIdleCallback(go,{timeout:2500}):setTimeout(go,1200)}
+if(D.readyState==='complete')idle();else W.addEventListener('load',idle)}catch(e){}})();
