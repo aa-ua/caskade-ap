@@ -81,7 +81,7 @@ function ready(f){if(D.readyState==='loading')D.addEventListener('DOMContentLoad
 function take(j){M=j.m;N=j.n||{};W.__csN=N;W.__csA=j.a;V=j.v||1;S={};for(var k in M)S[M[k]]=1;}
 var c=null;try{localStorage.removeItem('cs_pz2');c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
 if(c&&c.j&&c.j.m){take(c.j);ready(run);}
-if(!c||Date.now()-c.t>36e5){fetch(U+'?v='+Math.floor(Date.now()/9e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){var first=!M;take(j);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}));}catch(e){}if(first)ready(run);else fix(D);}).catch(function(){done();});}
+if(!c||!c.j||!c.j.a||Date.now()-c.t>36e5){fetch(U+'?v='+Math.floor(Date.now()/9e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){var first=!M;take(j);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}));}catch(e){}if(first)ready(run);else fix(D);}).catch(function(){done();});}
 })();</script>
 <!-- /Caskade размер в наличии -->
 
