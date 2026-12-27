@@ -1743,7 +1743,7 @@ var ALL=["Stone Island|/stone-island/|46/180x74l75nn0/stone-island-7534140095974
 var seen={};first.forEach(function(li){var a=li.querySelector('a.catalogCard-a');if(a)seen[norm(a.getAttribute('title')||a.textContent)]=1});
 ALL.forEach(function(r){r=r.split('|');if(seen[norm(r[0])])return;var li=first[0].cloneNode(true),a=li.querySelector('a.catalogCard-a'),b=li.querySelector('.catalogCard-image-i'),t=li.querySelector('.catalogCard-title');
 [].forEach.call(li.querySelectorAll('a[href]'),function(x){x.setAttribute('href',(RU?'/ru':'')+r[1])});a.setAttribute('title',r[0]);if(t)(t.querySelector('.a-link,a')||t).textContent=r[0];
-if(b){b.textContent='';if(r[2]){var i=new Image(+r[3],+r[4]);i.className='catalogCard-img';i.alt=i.title=r[0];i.src=r[2]==='@'?'https://cdn.jsdelivr.net/gh/aa-ua/caskade-ap@__PR__/cs/brands/prada.webp':'/content/images/'+r[2]+'.webp';b.appendChild(i)}}grid.appendChild(li)});
+if(b){b.textContent='';if(r[2]){var i=new Image(+r[3],+r[4]);i.className='catalogCard-img';i.alt=i.title=r[0];i.src=r[2]==='@'?'https://cdn.jsdelivr.net/gh/aa-ua/caskade-ap@a454b52878b77bdb3e702718c613b9a1415c5d45/cs/brands/prada.webp':'/content/images/'+r[2]+'.webp';b.appendChild(i)}}grid.appendChild(li)});
 var pg=document.querySelector('main .pager__load-more');if(pg)pg.style.display='none';build();
 function build(){try{
 grid=document.querySelector('main li .catalogCard.__brand').closest('li').parentElement;var items=[].slice.call(document.querySelectorAll('main li .catalogCard.__brand')).map(function(c){return c.closest('li')});var byN={};items.forEach(function(li){var a=li.querySelector('a.catalogCard-a');var n=a?(a.getAttribute('title')||a.textContent):'';byN[norm(n)]=li;li.setAttribute('data-n',n.trim())});
