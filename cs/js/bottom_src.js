@@ -110,6 +110,10 @@ try{
     bar.querySelector('button').textContent = L.buy;
     bar.querySelector('button').addEventListener('click', function(){ buy.click(); });
     document.body.appendChild(bar);
+    /* 27.12 (Артем): iPhone — під смужкою «Купити» не видно сторінку, біле до самого низу екрана */
+    var bst = document.createElement('style');
+    bst.textContent = '.cs-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:160px;background:#fff;pointer-events:none}.cs-bar--hide::after{display:none}';
+    document.head.appendChild(bst);
 
     if ('IntersectionObserver' in window) {
       new IntersectionObserver(function(es){
