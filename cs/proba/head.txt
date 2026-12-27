@@ -54,7 +54,7 @@ D.addEventListener('DOMContentLoaded',run);})();</script>
 <!-- Caskade: размер в наличии (26.11.2026) + підпис наявності на плитках ПК (27.12.2026). Карта cs/instock.json: m — посилання на розмір в наявності, n — є хоч один розмір (1) чи все під замовлення (0). Claude -->
 <style>.catalogCard-info{position:relative}.catalogCard:not(.__brand) .catalogCard-info{padding-bottom:26px!important}.catalogCard:not(.__brand) .catalogCard-extra{padding-top:10px!important}.cs-nal{position:absolute;left:0;right:0;top:calc(100% - 23px);text-align:center;font-size:12px;line-height:18px;font-weight:500;color:#6b6660;white-space:nowrap;pointer-events:none}.cs-nal:before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;box-sizing:border-box;border:1.5px solid #a39c92;vertical-align:1px}.cs-nal--in{color:#17924e}.cs-nal--in:before{background:#17b260;border-color:#17b260}</style>
 <script>(function(){if(window.__csPz)return;window.__csPz=1;var D=document,R=D.documentElement,W=window;
-var U='https://aa-ua.github.io/caskade-ap/cs/instock.json',K='cs_pz2',M=null,N={},S={},V=0,ru=/^ru/.test(R.lang||'')||/^\/ru\//.test(location.pathname);
+var U='https://aa-ua.github.io/caskade-ap/cs/instock.json',K='cs_pz3',M=null,N={},S={},V=0,ru=/^ru/.test(R.lang||'')||/^\/ru\//.test(location.pathname);
 function done(){R.classList.add('cs-pz-ready');}
 setTimeout(done,2500);
 function norm(p){return p.replace(/^\/ru\//,'/');}
@@ -78,8 +78,8 @@ function fix(root){if(!M)return;lab(root);var as=(root||D).querySelectorAll('a[h
   if(p&&!/наявн|наличи/i.test(p.textContent)&&!/Немає|Нет в наличии/i.test(p.textContent)){p.textContent=ru?'В наличии':'В наявності';p.style.color='#17b260';p.classList.add('cs2-ok','cs-pz');}}}
 function run(){fix(D);done();try{new MutationObserver(function(ms){for(var i=0;i<ms.length;i++)for(var j=0;j<ms[i].addedNodes.length;j++){var n=ms[i].addedNodes[j];if(n.nodeType===1)fix(n);}}).observe(D.body,{childList:true,subtree:true});}catch(e){}}
 function ready(f){if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',f);else f();}
-function take(j){M=j.m;N=j.n||{};W.__csN=N;V=j.v||1;S={};for(var k in M)S[M[k]]=1;}
-var c=null;try{localStorage.removeItem('cs_pz1');c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
+function take(j){M=j.m;N=j.n||{};W.__csN=N;W.__csA=j.a;V=j.v||1;S={};for(var k in M)S[M[k]]=1;}
+var c=null;try{localStorage.removeItem('cs_pz2');c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
 if(c&&c.j&&c.j.m){take(c.j);ready(run);}
 if(!c||Date.now()-c.t>36e5){fetch(U+'?v='+Math.floor(Date.now()/9e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){var first=!M;take(j);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}));}catch(e){}if(first)ready(run);else fix(D);}).catch(function(){done();});}
 })();</script>
