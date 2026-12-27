@@ -454,7 +454,7 @@ try{
    if (o > n && n > 0) { var p = Math.round((1 - n / o) * 100); if (p >= 5) { a.style.position = 'relative'; a.appendChild(el('span', 'cs2-badge', '−' + p + '%')); } }
   }
   var br = li.querySelector('.catalog-card__brand'), tl = li.querySelector('.catalog-card__title .link, .catalog-card__title a');
-  if (br && tl) { var bt = br.textContent.trim(); var tt = tl.textContent.trim(); var re = new RegExp('\\s*' + bt.replace(/[.*+?()|[\]\\]/g, '\\$&') + '\\s*', 'i'); var nt = tt.replace(re, ' ').trim(); if (nt && nt !== tt) tl.textContent = nt; }
+  if (br && tl) { var bt = br.textContent.trim(); var tt = tl.textContent.trim(); var re = new RegExp('\\s*' + bt.replace(/[.*+?()|[\]\\]/g, '\\$&') + '\\s*', 'i'); var nt = tt.replace(re, ' ').replace(/\s+,/g, ',').trim(); if (nt && nt !== tt) tl.textContent = nt; }
   var u = a.getAttribute('href');
   function apply(d){ if (!d) return; idle(function(){ apply0(d); }); }
   function apply0(d){
@@ -1966,7 +1966,7 @@ var C=[[/темно.?син|т[её]мно.?син|navy/i,'#1d2b5c'],[/блак�
 function run(){var b=D.querySelector('.product-meta .cs-col');if(!b||b.querySelector('.cs-cdot'))return;var s=b.querySelector('span:not(.product-meta__label)');if(!s)return;var t=s.textContent;if(/[\/,+]|\s(та|і|и)\s|-(біл|чорн|бел|ч[её]рн|син|сір|сер|червон|красн|зел|беж)/i.test(t))return;for(var i=0;i<C.length;i++)if(C[i][0].test(t)){var d=D.createElement('i');d.className='cs-cdot';d.style.background=C[i][1];b.appendChild(d);return}}
 if(window.matchMedia&&matchMedia('(max-width:767px)').matches){run();D.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
 /* смена размера: Хорошоп перерисовывает блок — вернуть строку «Колір» и снова следить за кнопкой «Купити» */
-var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 20:57): розміри вище за колір */if(keep){if(md){if(keep.previousElementSibling!==md)md.parentNode.insertBefore(keep,md.nextSibling)}else if(m&&!m.contains(keep))m.appendChild(keep)}
+var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta:not(.cs-colw)'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 20:57): розміри вище за колір */if(keep){if(md){var cw=md.nextElementSibling;if(!cw||!cw.classList.contains('cs-colw')){cw=D.querySelector('.cs-colw')||D.createElement('div');cw.className='product-meta cs-colw';md.parentNode.insertBefore(cw,md.nextSibling)}if(keep.parentNode!==cw)cw.appendChild(keep)}else if(m&&!m.contains(keep))m.appendChild(keep)}
 var b=D.querySelector('.product__block--orderBox .j-buy-button-add,.product__block--orderBox .product-card__buy-button .btn'),bar=D.querySelector('.cs-bar');if(b&&bar&&b!==seen&&'IntersectionObserver' in window){if(io)io.disconnect();seen=b;io=new IntersectionObserver(function(e){bar.classList.toggle('cs-bar--hide',e[e.length-1].isIntersecting)});io.observe(b)}}
 function start(){var r=D.querySelector('.product');if(!r||!D.querySelector('.product__block--orderBox'))return;again();new MutationObserver(function(){if(!q)q=setTimeout(again,60)}).observe(r,{childList:true,subtree:true})}
 if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start()}
