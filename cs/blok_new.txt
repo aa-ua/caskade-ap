@@ -1,5 +1,6 @@
-(function(){window.__csPz=0;var s=document.createElement('style');s.textContent=".catalogCard-info{position:relative}.cs-nal{position:absolute;left:0;right:0;top:calc(100% - 12px);text-align:center;font-size:12px;line-height:18px;font-weight:500;color:#6b6660;white-space:nowrap;pointer-events:none}.cs-nal:before{content:\"\";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;box-sizing:border-box;border:1.5px solid #a39c92;vertical-align:1px}.cs-nal--in{color:#17924e}.cs-nal--in:before{background:#17b260;border-color:#17b260}";document.head.appendChild(s);})();
-(function(){if(window.__csPz)return;window.__csPz=1;var D=document,R=D.documentElement,W=window;
+<!-- Caskade: размер в наличии (26.11.2026) + підпис наявності на плитках ПК (27.12.2026). Карта cs/instock.json: m — посилання на розмір в наявності, n — є хоч один розмір (1) чи все під замовлення (0). Claude -->
+<style>.catalogCard-info{position:relative}.cs-nal{position:absolute;left:0;right:0;top:calc(100% - 12px);text-align:center;font-size:12px;line-height:18px;font-weight:500;color:#6b6660;white-space:nowrap;pointer-events:none}.cs-nal:before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;box-sizing:border-box;border:1.5px solid #a39c92;vertical-align:1px}.cs-nal--in{color:#17924e}.cs-nal--in:before{background:#17b260;border-color:#17b260}</style>
+<script>(function(){if(window.__csPz)return;window.__csPz=1;var D=document,R=D.documentElement,W=window;
 var U='https://aa-ua.github.io/caskade-ap/cs/instock.json',K='cs_pz2',M=null,N=null,V=0,ru=/^ru/.test(R.lang||'')||/^\/ru\//.test(location.pathname);
 function done(){R.classList.add('cs-pz-ready');}
 setTimeout(done,2500);
@@ -28,4 +29,4 @@ function take(j){M=j.m;N=j.n||null;V=j.v||1;}
 var c=null;try{localStorage.removeItem('cs_pz1');c=JSON.parse(localStorage.getItem(K)||'null');}catch(e){}
 if(c&&c.j&&c.j.m){take(c.j);ready(run);}
 if(!c||Date.now()-c.t>36e5){fetch(U+'?v='+Math.floor(Date.now()/9e5),{cache:'no-cache'}).then(function(r){return r.json();}).then(function(j){var first=!M;take(j);try{localStorage.setItem(K,JSON.stringify({t:Date.now(),j:j}));}catch(e){}if(first)ready(run);else fix(D);}).catch(function(){done();});}
-})();
+})();</script>
