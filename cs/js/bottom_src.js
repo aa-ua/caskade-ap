@@ -448,6 +448,13 @@ try{
    })(q.shift());
   }
  }
+ /* 27.12.2026 (Артем 21:19, рішення 2492): телефон — під фото розміри, які є в наявності (карта наявності, n = «S M XL»); під замовлення — сітка сірим */
+ function sizesRow(li, a, d){
+  var c = li.querySelector('.catalog-card__content'); if (!c || c.querySelector('.cs2-szl')) return;
+  var k = a.__csO || (a.getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/, '').split(/[?#]/)[0].replace(/^\/ru\//, '/'), n = (W.__csN || {})[k], pr = li.querySelector('.catalog-card__presence'), ord = pr && /замовлен|заказ/i.test(pr.textContent), sz = d.s.filter(function(s){ return s !== 'One size'; }), t = '';
+  if (typeof n === 'string') t = n; else if (sz.length > 1) t = sz.length < 3 ? sz.join(' ') : sz[0] + '–' + sz[sz.length - 1]; else if (d.s.length) t = d.s[0];
+  if (!t) return; var e = el('div', 'cs2-szl' + (ord ? ' is-ord' : '')); e.textContent = t; if (t.split(' ').length > 6) e.style.cssText = 'word-spacing:.12em;font-size:12px'; c.insertBefore(e, c.firstChild);
+ }
  function enhanceCard(li){
   if (li.__cs2) return; li.__cs2 = 1; li.setAttribute('data-cs2', '1');
   var a = li.querySelector('a.catalog-card__image'); if (!a) return;
@@ -463,14 +470,20 @@ try{
   var u = a.getAttribute('href');
   function apply(d){ if (!d) return; idle(function(){ apply0(d); }); }
   function apply0(d){
+   if (mob) { sizesRow(li, a, d); } else {
    var sz = d.s.filter(function(s){ return s !== 'One size'; });
    if (sz.length > 1) { var c = li.querySelector('.catalog-card__content'); var ix = sz.map(function(s){ return SZ.indexOf(s); }); var cont = ix.every(function(v, k){ return v > -1 && (k === 0 || v === ix[k - 1] + 1); }); var txt = (function(a){ if (a.length < 3) return a.join(' · '); var k = function(s){ var i = SZ.indexOf(String(s).toUpperCase()); if (i > -1) return i; var n = parseFloat(String(s).replace(',', '.')); return isNaN(n) ? 999 : 100 + n; }; var b = a.slice().sort(function(x, y){ return k(x) - k(y); }); return b[0] + '–' + b[b.length - 1]; })(sz); if (c && !c.querySelector('.cs2-szl')) c.appendChild(el('div', 'cs2-szl', txt)); }
+   }
    if (d.i.length > 1) {
     var box = a.querySelector('.image__box'); var first = box && box.querySelector('img'); if (!box || !first || box.querySelector('.cs2-gal')) return;
     var g = el('div', 'cs2-gal'); first.style.objectFit = 'contain';
     g.appendChild(first);
     d.i.slice(1).forEach(function(s){ var im = el('img'); im.loading = 'lazy'; im.alt = first.alt || ''; im.src = s; g.appendChild(im); });
     box.appendChild(g);
+    if (mob) { /* 27.12 (Артем 21:19): смужка гортання замість крапок, як у Доміно */
+     var bar = el('div', 'cs2-bar', '<i style="width:' + (100 / d.i.length) + '%"></i>'), bi = bar.firstChild, bt = 0; a.style.position = 'relative'; a.appendChild(bar);
+     g.addEventListener('scroll', function(){ if (bt) return; bt = 1; requestAnimationFrame(function(){ bt = 0; bi.style.transform = 'translateX(' + (g.scrollLeft / (g.clientWidth || 1) * 100) + '%)'; }); }, {passive: true}); return;
+    }
     var dots = el('div', 'cs2-dots', d.i.map(function(_, k){ return '<i' + (k ? '' : ' class="on"') + '></i>'; }).join(''));
     a.style.position = 'relative'; a.appendChild(dots);
     var gk = -1, gt = 0; g.addEventListener('scroll', function(){ if (gt) return; gt = 1; requestAnimationFrame(function(){ gt = 0; var k = Math.round(g.scrollLeft / (g.clientWidth || 1)); if (k === gk) return; gk = k; $$('i', dots).forEach(function(x, j){ x.className = j === k ? 'on' : ''; }); }); }, {passive: true});
@@ -1210,60 +1223,60 @@ try{
 var I={"logo": "<svg class=\"gf__logo\" role=\"img\" aria-label=\"CASKADE\" viewBox=\"0 0 300 38\"><path fill=\"currentColor\" fill-rule=\"evenodd\" d=\"M18.5 38 L0.5 38 L0 38 L0 37.5 L-0 19 L-0 0.5 L0 0 L0.5 -0 L18.5 0 L37 0 L37.5 0.5 L37.5 0.5 L37.5 4.5 L37.5 8.5 L37.5 8.5 L37.5 8.5 L37 9 L36.5 9 L23 9 L9.5 9 L9 9 L9 9.5 L9 19 L9 28.5 L9 29 L9.5 29 L23 29 L36.5 29 L36.5 29 L37 29 L37.5 29.5 L37.5 29.5 L37.5 33.5 L37.5 37.5 L37.5 37.5 L37 38 L18.5 38 Z M48 38 L44 38 L44 38 L43.5 38 L43.5 37.5 L43 37.5 L43 19 L43 0.5 L43.5 0 L44 -0 L62.5 -0 L80.5 -0 L81 0 L81 0.5 L81 19 L81 37.5 L81 38 L80.5 38 L76.5 38 L72.5 38 L72 38 L72 37.5 L72 34.5 L72 31.5 L72 31 L71.5 30.5 L62.5 30.5 L54 30.5 L53.5 30.5 L53 31 L52.5 31 L52.5 31.5 L52.5 34.5 L52.5 37.5 L52 38 L51.5 38 L48 38 Z M105.5 38 L87.5 38 L87 37.5 L86.5 37.5 L87 33.5 L87 29.5 L87 29 L87.5 29 L101 29 L115 29 L115 29 L115.5 28.5 L115.5 28.5 L115.5 28 L115.5 26.5 L115.5 24.5 L115.5 24 L115.5 24 L115 24 L114.5 23.5 L101 23.5 L87.5 23.5 L87.5 23.5 L87 23 L87 23 L87 22.5 L87 11.5 L87 0.5 L87 0 L87.5 -0 L105.5 0 L124 0 L124.5 0.5 L124.5 0.5 L124.5 4 L124.5 7.5 L124.5 8 L124.5 8.5 L124 9 L123.5 9 L110 9 L96.5 9 L96 9 L96 9.5 L96 9.5 L95.5 10 L96 12 L96 13.5 L96 14 L96.5 14.5 L110 14.5 L123.5 14 L123.5 14.5 L124 14.5 L124.5 15 L124.5 15.5 L124.5 26.5 L124.5 37.5 L124.5 37.5 L124 38 L105.5 38 Z M135 38 L131 38 L131 38 L130.5 38 L130.5 37.5 L130 37.5 L130 19 L130 0.5 L130.5 0.5 L130.5 0 L135 0 L139 0 L139 0.5 L139 0.5 L139 7 L139 13.5 L139.5 14 L139.5 14 L140 14 L140.5 14.5 L145.5 14 L150.5 14 L151 14 L151.5 13.5 L152 12.5 L152.5 12 L152.5 11.5 L152.5 11.5 L153 11 L153 10.5 L153.5 10 L153.5 10 L154 9 L154.5 8.5 L155 8 L155 7.5 L155.5 7 L156 6.5 L156 6.5 L156 6 L156.5 5.5 L156.5 5 L157 4.5 L157.5 4 L158 3 L158.5 2 L158.5 2 L158.5 1.5 L159 1 L159.5 0.5 L160 0 L160 0 L164.5 0 L169 -0 L169 0 L169 0.5 L169 1 L169 1.5 L168.5 2 L168 3 L168 3 L168 3 L167.5 3.5 L167 4.5 L167 5 L166.5 5.5 L166.5 6 L166.5 6 L166 6.5 L165.5 7.5 L165.5 7.5 L165.5 8 L165 8.5 L165 9 L164.5 9.5 L164.5 9.5 L163.5 11.5 L162.5 13 L162.5 13.5 L162 14 L162 14 L162 14 L161.5 15 L161 15.5 L161 16 L160.5 16.5 L160.5 16.5 L160.5 17 L160 18 L159 19.5 L159 19.5 L159 19.5 L159.5 20 L160 20.5 L160 21 L160.5 21.5 L160.5 22 L160.5 22 L161 22.5 L161.5 23.5 L161.5 23.5 L161.5 23.5 L162 24.5 L162.5 25 L162.5 25 L162.5 25.5 L163 26 L163.5 27 L163.5 27 L163.5 27.5 L164 28 L164.5 28.5 L164.5 29 L165 29.5 L165 29.5 L165 30 L165.5 30.5 L165.5 31 L166.5 32.5 L167.5 34 L167.5 34 L167.5 34.5 L168 35 L168.5 36 L168.5 36 L168.5 36 L169 36.5 L169.5 37.5 L169.5 37.5 L169.5 38 L169 38 L168.5 38 L164.5 38 L160 38 L160 38 L159.5 37.5 L159 37 L158.5 36 L158.5 36 L158 35.5 L157.5 34.5 L157 33.5 L156.5 33 L156 32.5 L156 32 L155.5 31 L155.5 31 L155 30.5 L154.5 29.5 L154 28.5 L153.5 28 L153.5 27.5 L153 27 L152.5 26.5 L152.5 26 L152 25.5 L151.5 25 L151.5 24 L151 24 L150.5 23.5 L145.5 23.5 L140.5 23.5 L140 24 L139.5 24 L139.5 24 L139 24.5 L139 31 L139 37.5 L139 37.5 L139 38 L135 38 Z M180 38 L176 38 L176 38 L176 38 L175.5 37.5 L175.5 37.5 L175.5 19 L175.5 0.5 L175.5 0.5 L176 0 L194 0 L212.5 -0 L212.5 0 L213 0 L213 0.5 L213 0.5 L213 19 L213 37 L213 37.5 L213 37.5 L213 38 L212.5 38 L209 38 L205 38 L204.5 38 L204 37.5 L204 37.5 L204 37.5 L204 34.5 L204 31 L204 31 L203.5 30.5 L194.5 30.5 L185.5 30.5 L185 31 L184.5 31.5 L184.5 34.5 L184.5 37.5 L184.5 37.5 L184 38 L180 38 Z M238 38 L219.5 38 L219 38 L219 37.5 L219 26.5 L219 15 L219 15 L219.5 14.5 L219.5 14.5 L220 14.5 L223 14.5 L226.5 14.5 L227 14.5 L227.5 14.5 L227.5 15 L228 15 L228 22 L228 28.5 L228 29 L228.5 29 L237.5 29 L247 29 L247.5 29 L247.5 28.5 L247.5 28.5 L248 28 L248 18.5 L247.5 9.5 L247.5 9 L247 9 L233.5 9 L219.5 9 L219.5 9 L219 8.5 L219 4.5 L219 0.5 L219 0 L219.5 0 L237.5 0 L256 0 L256.5 0 L257 0.5 L257 19 L257 37.5 L256.5 37.5 L256 38 L238 38 Z M281.5 38 L263 38 L263 38 L263 38 L262.5 37.5 L262.5 37.5 L262.5 19 L262.5 0.5 L262.5 0.5 L263 0 L281.5 0 L299.5 -0 L300 0 L300 0.5 L300 4.5 L300 8.5 L299.5 9 L299.5 9 L286 9 L272.5 9 L272.5 9 L272 9 L271.5 9.5 L271 9.5 L271 11.5 L271 13.5 L271.5 13.5 L271.5 14 L272 14 L272 14.5 L286 14.5 L299.5 14 L299.5 14.5 L300 15 L300 19 L300 22.5 L300 23 L299.5 23.5 L286 23.5 L272.5 23.5 L272 24 L271.5 24 L271.5 24.5 L271 25 L271 26.5 L271 28.5 L271.5 28.5 L271.5 29 L285.5 29 L299.5 29 L300 29.5 L300 29.5 L300 33.5 L300 37.5 L300 38 L299.5 38 L281.5 38 Z M62.5 22 L71.5 22 L71.5 21.5 L72 21.5 L72 21 L72 20.5 L72 15 L72 9.5 L72 9.5 L71.5 9 L62.5 9 L53 9 L52.5 9 L52.5 9.5 L52.5 15 L52.5 21 L53 21.5 L53.5 22 L62.5 22 Z M194.5 21.5 L203.5 21.5 L204 21.5 L204 21 L204 15.5 L204.5 10 L204 9.5 L204 9.5 L204 9 L203.5 9 L194.5 9 L185 9 L185 9 L184.5 9.5 L184.5 9.5 L184.5 9.5 L184.5 15 L184.5 21 L185 21 L185 21.5 L185.5 21.5 L185.5 21.5 L194.5 21.5 Z\"/></svg>", "tg": "<svg viewBox=\"0 0 24 24\"><path transform=\"translate(-1.1 -0.9)\" d=\"M21.5 4.5 2.9 11.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.6c.2.7 1.1.9 1.6.4l2.6-2.4 4.7 3.5c.6.4 1.4.1 1.6-.6L23 5.8c.2-.9-.7-1.6-1.5-1.3ZM9.6 14.6l-.4 4-1.4-4.6 9.9-6.3-8.1 6.9Z\" fill=\"currentColor\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><circle cx=\"17.3\" cy=\"6.7\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>", "tt": "<svg viewBox=\"0 0 24 24\"><path transform=\"translate(-0.9 -0.7)\" d=\"M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.4-4-1.2v6.2c0 3.6-2.6 5.9-5.8 5.9-3.3 0-5.8-2.5-5.8-5.6 0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.9V3h3.4Z\" fill=\"#25F4EE\"/><path transform=\"translate(0.9 0.7)\" d=\"M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.4-4-1.2v6.2c0 3.6-2.6 5.9-5.8 5.9-3.3 0-5.8-2.5-5.8-5.6 0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.9V3h3.4Z\" fill=\"#FE2C55\"/><path d=\"M16.6 3c.4 2.2 1.8 3.7 4 3.9v3.2c-1.5.1-2.8-.4-4-1.2v6.2c0 3.6-2.6 5.9-5.8 5.9-3.3 0-5.8-2.5-5.8-5.6 0-3.4 2.9-5.9 6.5-5.4v3.3c-1.6-.4-3.2.6-3.2 2.2 0 1.3 1 2.3 2.4 2.3 1.5 0 2.5-1 2.5-2.9V3h3.4Z\" fill=\"#fff\"/></svg>", "ph": "<svg viewBox=\"0 0 24 24\"><path d=\"M6.6 2.8 9 2.3c.6-.1 1.2.2 1.4.8l1.2 3.2c.2.5 0 1.1-.4 1.4L9.4 9.2a12 12 0 0 0 5.4 5.4l1.5-1.8c.4-.4 1-.6 1.5-.4l3.2 1.2c.6.2.9.8.8 1.4l-.5 2.4c-.1.6-.7 1.1-1.3 1.1C10.6 18.5 5.5 13.4 5.5 4.1c0-.6.5-1.2 1.1-1.3Z\" fill=\"currentColor\"/></svg>"};
 function build(){var F=D.querySelector('footer.footer');if(!F||F.querySelector('.gf'))return!!F;
 var ru=/^\/ru(\/|$)/.test(location.pathname),P=ru?'/ru':'',t=function(u,r){return ru?r:u;};
-var g=D.createElement('div');g.className='gf';g.innerHTML='<canvas aria-hidden="true"></canvas><div class="gf__in">'+I.logo+'<p class="gf__sub">store · '+t('Дніпро','Днепр')+'</p><div class="gf__ic"><a class="tg" href="https://t.me/caskade01" target="_blank" rel="noopener" aria-label="Telegram">'+I.tg+'</a><a href="https://www.instagram.com/caskade.store_dp" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="https://www.tiktok.com/@caskade_store" target="_blank" rel="noopener" aria-label="TikTok">'+I.tt+'</a><a href="tel:+380662411521" aria-label="+38 066 241 15 21">'+I.ph+'</a></div><nav class="gf__lk"><a href="'+P+'/oplata-i-dostavka/'+'">'+t('Доставка і оплата','Доставка и оплата')+'</a><a href="'+P+'/obmin-ta-povernennya/'+'">'+t('Обмін і повернення','Обмен и возврат')+'</a><a href="'+P+'/vidhuky-pro-mahazyn/'+'">'+t('Відгуки','Отзывы')+'</a><a href="'+P+'/kontaktna-informatsiya/'+'">'+t('Контакти','Контакты')+'</a></nav><p class="gf__adr">'+t('ТЦ Вавілон · щодня 9:00–21:00','ТЦ Вавилон · ежедневно 9:00–21:00')+'<a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.48376,35.06331" target="_blank" rel="noopener">'+t('Маршрут','Маршрут')+' ↗</a></p></div><div class="gf__cp">© 2026 CASKADE STORE · +38 066 241 15 21</div>';
+var g=D.createElement('div');g.className='gf';g.innerHTML='<canvas aria-hidden="true"></canvas><div class="gf__in">'+I.logo+'<p class="gf__sub">Store · '+t('ДНІПРО','ДНЕПР')+'</p><div class="gf__ic"><a class="tg" href="https://t.me/caskade01" target="_blank" rel="noopener" aria-label="Telegram">'+I.tg+'</a><a href="https://www.instagram.com/caskade.store_dp" target="_blank" rel="noopener" aria-label="Instagram">'+I.ig+'</a><a href="https://www.tiktok.com/@caskade_store" target="_blank" rel="noopener" aria-label="TikTok">'+I.tt+'</a><a href="tel:+380662411521" aria-label="+38 066 241 15 21">'+I.ph+'</a></div><nav class="gf__lk"><a href="'+P+'/oplata-i-dostavka/'+'">'+t('Доставка і оплата','Доставка и оплата')+'</a><a href="'+P+'/obmin-ta-povernennya/'+'">'+t('Обмін і повернення','Обмен и возврат')+'</a><a href="'+P+'/vidhuky-pro-mahazyn/'+'">'+t('Відгуки','Отзывы')+'</a><a href="'+P+'/kontaktna-informatsiya/'+'">'+t('Контакти','Контакты')+'</a></nav><p class="gf__adr">'+t('ТЦ Вавілон · щодня 9:00–21:00','ТЦ Вавилон · ежедневно 9:00–21:00')+'<a href="https://www.google.com/maps/dir/?api=1&amp;destination=48.48376,35.06331" target="_blank" rel="noopener">'+t('Маршрут','Маршрут')+' ↗</a></p></div><div class="gf__cp">© 2026 CASKADE STORE · +38 066 241 15 21</div>';
 F.appendChild(g);var root=g;
 
+/* 27.12.2026 (Артем 21:20, рішення 2495): планета з'являється як раніше (наближення при прокрутці), але живе: повільно обертається, край світиться, по сітці біжать вогники. Логотип і написи спливають по черзі */
 (function(){
-  var foot = root, cv = root.querySelector('canvas'), c = cv.getContext('2d');
-  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
-  var dpr = 1, W = 0, H = 0, raf = 0, cur = null;
-  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, 1.5); if (foot.clientWidth === W && foot.clientHeight === H && nd === dpr) return; /* 2171: без ривка внизу на телефоні */ dpr = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); if (cur) draw(); }
+  var foot = root, cv = root.querySelector('canvas'), c = cv.getContext('2d'), W = 0, H = 0, q = 1, raf = 0, cur = null, on = false, t0 = 0, last = 0, vis = 0;
+  var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, rad = Math.PI / 180;
+  var st = D.createElement('style');
+  st.textContent = '@media (prefers-reduced-motion:no-preference){.gf-w .gf__logo,.gf-w .gf__sub,.gf-w .gf__ic a,.gf-w .gf__lk a,.gf-w .gf__adr,.gf-w .gf__cp{opacity:0;transform:translateY(34px)}.gf-w .gf__ic a{transform:translateY(34px) scale(.6)}'
+   + '.gf-on .gf__logo,.gf-on .gf__sub,.gf-on .gf__ic a,.gf-on .gf__lk a,.gf-on .gf__adr,.gf-on .gf__cp{transition:opacity .7s ease,transform .95s cubic-bezier(.16,1,.3,1)}.gf-on .gf__ic a{transition:opacity .5s ease,transform .8s cubic-bezier(.3,1.45,.5,1)}'
+   + '.gf-on .gf__sub{transition-delay:.14s}.gf-on .gf__ic a:nth-child(1){transition-delay:.26s}.gf-on .gf__ic a:nth-child(2){transition-delay:.34s}.gf-on .gf__ic a:nth-child(3){transition-delay:.42s}.gf-on .gf__ic a:nth-child(4){transition-delay:.5s}'
+   + '.gf-on .gf__lk a:nth-child(1){transition-delay:.6s}.gf-on .gf__lk a:nth-child(2){transition-delay:.67s}.gf-on .gf__lk a:nth-child(3){transition-delay:.74s}.gf-on .gf__lk a:nth-child(4){transition-delay:.81s}.gf-on .gf__adr{transition-delay:.92s}.gf-on .gf__cp{transition-delay:1.05s}}';
+  D.head.appendChild(st);
+  function rnd(i){ var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function lerp(a, b, k){ return a + (b - a) * k; }
-  function progress(){ var r = foot.getBoundingClientRect(); return Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, Math.min(r.height, window.innerHeight)))); }
+  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, 2); if (foot.clientWidth === W && foot.clientHeight === H && nd === q) return; q = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * q); cv.height = Math.round(H * q); if (cur) draw(last); }
   function target(){
-    var p = progress(), mob = W < 700; var sb=foot.querySelector('.gf__sub'),hy=sb?(sb.getBoundingClientRect().bottom-foot.getBoundingClientRect().top+14):0.25*H;
-    p = 1 - Math.pow(1 - p, 2.2);
-    var top = lerp(-0.35 * H, hy, p);
-    var d = Math.max(60, H - top);
-    var fit = ((W / 2 + 40) * (W / 2 + 40) + d * d) / (2 * d);
-    var near = Math.max(W, 420) * (mob ? 5.5 : 3.2);
-    var R = Math.max(fit, Math.exp(lerp(Math.log(near), Math.log(fit), p)));
-    return { R: R, top: top };
+    var r = foot.getBoundingClientRect(), mob = W < 700, p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, Math.min(r.height, window.innerHeight))));
+    var sb = foot.querySelector('.gf__ic'), hy = sb ? sb.offsetTop - 12 : 0.25 * H; p = 1 - Math.pow(1 - p, 2.2);
+    var top = lerp(-0.35 * H, hy, p), fit = W * (mob ? 0.98 : 0.74), near = Math.max(W, 420) * (mob ? 5.5 : 3.2);
+    return {R: Math.exp(lerp(Math.log(near), Math.log(fit), p)), top: top, p: p};
   }
-  var D = Math.PI / 180;
-  function draw(){
-    var R = cur.R * dpr, cx = cv.width / 2, cy = (cur.top + cur.R) * dpr, Hc = cv.height;
-    c.clearRect(0, 0, cv.width, Hc);
-    c.lineWidth = 1 * dpr; c.strokeStyle = 'rgba(255,255,255,0.5)';
-    c.beginPath();
-    for (var k = -10; k <= 10; k++) {
-      var la = k * 8.5 * D, y = cy - R * Math.sin(la), hw = R * Math.cos(la);
-      if (y < -2 || y > Hc + 2) continue;
-      var x0 = Math.max(-2, cx - hw), x1 = Math.min(cv.width + 2, cx + hw);
-      if (x1 > x0) { c.moveTo(x0, y); c.lineTo(x1, y); }
+  var CT = Math.cos(.42), ST = Math.sin(.42);
+  function draw(t){
+    var R = cur.R, cx = W / 2, cy = cur.top + R, mob = W < 700, S = mob ? 40 : 72, B = [], k, m, i, g;
+    c.setTransform(q, 0, 0, q, 0, 0); c.clearRect(0, 0, W, H);
+    g = c.createRadialGradient(cx, cy, R * .985, cx, cy, R * 1.16); g.addColorStop(0, 'rgba(222,190,158,.28)'); g.addColorStop(.25, 'rgba(190,150,115,.1)'); g.addColorStop(1, 'rgba(150,110,80,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    g = c.createLinearGradient(0, cur.top, 0, cur.top + R * .9); g.addColorStop(0, '#0e0d0d'); g.addColorStop(1, '#07080a'); c.fillStyle = g; c.beginPath(); c.arc(cx, cy, R, 0, 7); c.fill();
+    function P(la, lo){ var y = Math.sin(la), cl = Math.cos(la), z = cl * Math.cos(lo); return [cx + R * cl * Math.sin(lo), cy - R * (y * CT - z * ST), y * ST + z * CT]; }
+    for (k = 0; k < 8; k++) B.push(new Path2D());
+    function line(f, n){ var a = f(0), b, z; for (var k = 1; k <= n; k++, a = b) { b = f(k / n); z = (a[2] + b[2]) / 2; if (z <= .004 || (a[1] > H + 9 && b[1] > H + 9) || (a[1] < -9 && b[1] < -9) || (a[0] < -9 && b[0] < -9) || (a[0] > W + 9 && b[0] > W + 9)) continue; var o = B[Math.min(7, Math.floor(Math.pow(z, .6) * Math.min(1, z / .12) * 8))]; o.moveTo(a[0], a[1]); o.lineTo(b[0], b[1]); } }
+    var rot = t * .16;
+    for (m = 0; m < 24; m++) (function(lo, w){ line(function(u){ return P((-80 + w * u) * rad, lo); }, S); })(m * 15 * rad + rot, m % 3 ? 155 : 168);
+    for (m = -5; m <= 5; m++) (function(la){ line(function(u){ return P(la, -Math.PI + 2 * Math.PI * u); }, S * 2); })(m * 15 * rad);
+    c.lineWidth = mob ? .9 : 1; for (k = 0; k < 8; k++) { c.strokeStyle = 'rgba(236,226,214,' + (.08 + .5 * (k + .5) / 8).toFixed(3) + ')'; c.stroke(B[k]); }
+    if (!reduce) for (m = 0; m < (mob ? 9 : 14); m++) {
+      var ph = (t * (.16 + .12 * rnd(m + 20)) + rnd(m + 40)) % 1, v = m % 2, base = v ? Math.floor(rnd(m + 60) * 24) * 15 * rad + rot : (Math.floor(rnd(m + 80) * 6) - 1) * 15 * rad;
+      for (k = 0; k < 24; k++) { var u = ph - k * .0036; if (u < 0) continue; var p = v ? P((80 - 160 * u) * rad, base) : P(base, -Math.PI / 2 + Math.PI * u); if (p[2] < .05 || p[1] > H) continue; c.fillStyle = 'rgba(255,226,192,' + ((k ? .6 : 1) * Math.pow(1 - k / 24, 2) * Math.min(1, p[2] * 2.2)).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], k ? 1.1 : 1.9, 0, 7); c.fill(); }
     }
-    for (var m = 0; m <= 12; m++) {
-      var rx = R * Math.sin(m * 7.5 * D);
-      if (m === 0) { c.moveTo(cx, Math.max(-2, cy - R)); c.lineTo(cx, Math.min(Hc + 2, cy + R)); continue; }
-      c.moveTo(cx + rx, cy); c.ellipse(cx, cy, rx, R, 0, 0, Math.PI * 2);
-    }
-    c.stroke();
-
+    var gl = ((t * .17 + .62) % 1) * 1.5 - .25, E = c.createLinearGradient(0, 0, W, 0), G = c.createLinearGradient(0, 0, W, 0), b;
+    for (k = 0; k <= 24; k++) { b = Math.exp(-Math.pow((k / 24 - gl) / .15, 2)); E.addColorStop(k / 24, 'rgba(255,244,230,' + (.4 + .6 * b).toFixed(3) + ')'); G.addColorStop(k / 24, 'rgba(255,222,188,' + (.05 + .2 * b).toFixed(3) + ')'); }
+    c.beginPath(); c.arc(cx, cy, R, -Math.PI, 0); c.strokeStyle = G; c.lineWidth = 12; c.stroke(); c.lineWidth = 5; c.stroke(); c.strokeStyle = E; c.lineWidth = 1.4; c.stroke();
   }
-  function frame(){
-    raf = 0;
-    var rr = foot.getBoundingClientRect(); if (rr.top > window.innerHeight + 80 || rr.bottom < -80) { cur = null; return; }
-    var tg = target(), k = reduce ? 1 : 0.12;
-    if (!cur) cur = tg;
-    else { cur = { R: Math.exp(lerp(Math.log(cur.R), Math.log(tg.R), k)), top: lerp(cur.top, tg.top, k) }; }
-    draw();
-    if (Math.abs(cur.R - tg.R) / tg.R > 0.0005 || Math.abs(cur.top - tg.top) > 0.3) raf = requestAnimationFrame(frame);
+  function frame(n){
+    raf = 0; var rr = foot.getBoundingClientRect(); if (rr.top > window.innerHeight + 80 || rr.bottom < -80 || D.hidden) { cur = null; last = 0; return; }
+    if (!t0) t0 = n; var tg = target(), dt = last ? Math.min(.1, (n - t0) / 1000 - last) : 0, k = reduce ? 1 : 1 - Math.pow(.88, dt * 60); last = (n - t0) / 1000;
+    if (!cur) cur = tg; else cur = {R: Math.exp(lerp(Math.log(cur.R), Math.log(tg.R), k)), top: lerp(cur.top, tg.top, k)};
+    draw(last);
+    if (!reduce || Math.abs(cur.R - tg.R) / tg.R > .0005 || Math.abs(cur.top - tg.top) > .3) raf = requestAnimationFrame(frame);
   }
   function kick(){ if (!raf) raf = requestAnimationFrame(frame); }
-  resize();
-  window.addEventListener('resize', function(){ resize(); kick(); });
-  window.addEventListener('scroll', kick, { passive: true });
-  kick();
+  resize(); window.addEventListener('resize', function(){ resize(); kick(); }); window.addEventListener('scroll', kick, {passive: true}); D.addEventListener('visibilitychange', kick); kick();
+  /* написи спливають, коли логотип підвалу видно; якщо спостерігача немає — видно одразу */
+  if ('IntersectionObserver' in window && !reduce) { foot.classList.add('gf-w'); var io = new IntersectionObserver(function(e){ if (!e[0].isIntersecting) return; io.disconnect(); foot.classList.add('gf-on'); requestAnimationFrame(function(){ foot.classList.remove('gf-w'); }); setTimeout(function(){ foot.classList.remove('gf-on'); }, 2600); }, {threshold: 0, rootMargin: '0px 0px -60px 0px'}); io.observe(foot.querySelector('.gf__in') || foot); }
 })();
 
 return true;}
