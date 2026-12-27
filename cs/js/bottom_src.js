@@ -1554,7 +1554,7 @@ function get(u){return fetch(u,{credentials:'same-origin'}).then(function(r){ret
  return new DOMParser().parseFromString(t,'text/html');});}
 function own(j){return ((j&&j.response&&j.response.html)||[]).filter(function(x){return !/^associated/.test(x.name);}).map(function(x){return x.content;}).join(' ');}
 var LQ=0,LW=[];function lim(fn){return new Promise(function(res){function go(){LQ++;fn().then(function(v){LQ--;res(v);var n=LW.shift();if(n)n();},function(){LQ--;res(null);var n=LW.shift();if(n)n();});}if(LQ<3)go();else LW.push(go);});}
-function data(u){var key='cs_qs2_'+u;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.d);}catch(e){}
+function data(u){var key='cs_qs3_'+u;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.d);}catch(e){}
  return get(u).then(function(d){var cur=d.querySelector('.j-buy-button-add[id^="j-buy-button-widget-"]');if(!cur||(cur.getAttribute('data-cartproducttype')||'product')!=='product')return null;
   var curId=cur.id.slice(20);var ps=st(tx(d.querySelector('.product-header__availability,.presence-status')));
   var f=d.querySelector('form[data-action*="load-modification"]');var m=null;
@@ -1565,7 +1565,7 @@ function data(u){var key='cs_qs2_'+u;try{var c=JSON.parse(localStorage.getItem(k
   var base={};[].forEach.call(f.querySelectorAll('input[type=hidden][name^="param["]'),function(i){base[i.name]=i.value;});
   var A=window.__csA,ce=d.querySelector('.product-header__code'),L=A&&ce?A[tx(ce).replace(/^[^:]*:\s*/,'')]:undefined,li=typeof L==='string'?L.split(' '):null;
   return {act:act,pn:pn,base:base,sz:btns.map(function(b){var on=b.classList.contains('modification__button--active')||b.classList.contains('is-active'),l=tx(b);return {l:l,v:b.getAttribute('data-value'),s:on?ps:li?(li.indexOf(l.replace(',','.'))>-1?'in':'ord'):L===0?'ord':'',id:on?curId:''};}).filter(function(x){return x.s!==''||!x.id;})};
- }).then(function(r){if(r)try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}));}catch(e){}return r;});}
+ }).then(function(r){if(r&&window.__csA)try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}));}catch(e){}return r;});}
 /* 27.12.2026 (Артем 23:18): номер размера — одним запросом при нажатии «Додати»; отказ сайта — ждём и повторяем */
 function idOf(r,x,n){if(x.id)return Promise.resolve(x.id);var bd=new URLSearchParams();Object.keys(r.base).forEach(function(k){bd.append(k,k==='param['+r.pn+']'?x.v:r.base[k]);});
  return fetch(r.act.replace(/\/$/,'')+'/'+r.pn+'/',{method:'POST',body:bd,credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(q){if(q.status===429&&n<8)return new Promise(function(z){setTimeout(z,2500+2500*n);}).then(function(){return idOf(r,x,n+1);});return q.json().then(function(j){x.id=(own(j).match(/j-buy-button-widget-(\d+)/)||[])[1]||'';return x.id;});});}
