@@ -1238,7 +1238,7 @@ F.appendChild(g);var root=g;
   D.head.appendChild(st);
   function rnd(i){ var x = Math.sin(i * 127.1 + 11.7) * 43758.5453; return x - Math.floor(x); }
   function lerp(a, b, k){ return a + (b - a) * k; }
-  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, foot.clientWidth > 1100 ? 1.25 : 2); if (foot.clientWidth === W && foot.clientHeight === H && nd === q) return; q = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * q); cv.height = Math.round(H * q); if (cur) draw(last); }
+  function resize(){ var nd = Math.min(window.devicePixelRatio || 1, foot.clientWidth > 1800 ? 1 : foot.clientWidth > 1100 ? 1.25 : 2); if (foot.clientWidth === W && foot.clientHeight === H && nd === q) return; q = nd; W = foot.clientWidth; H = foot.clientHeight; cv.width = Math.round(W * q); cv.height = Math.round(H * q); if (cur) draw(last); }
   function target(){
     var r = foot.getBoundingClientRect(), mob = W < 700, p = Math.min(1, Math.max(0, (window.innerHeight - r.top) / Math.max(1, Math.min(r.height, window.innerHeight))));
     var sb = foot.querySelector('.gf__ic'), hy = sb ? sb.offsetTop - 12 : 0.25 * H; p = 1 - Math.pow(1 - p, 2.2);
@@ -1265,7 +1265,7 @@ F.appendChild(g);var root=g;
     c.lineWidth = mob ? .9 : 1; for (k = 0; k < 8; k++) { c.strokeStyle = 'rgba(236,226,214,' + (.08 + .5 * (k + .5) / 8).toFixed(3) + ')'; c.stroke(B[k]); }
     if (!reduce) for (m = 0; m < (mob ? 9 : 14); m++) {
       var ph = (t * (.16 + .12 * rnd(m + 20)) + rnd(m + 40)) % 1, v = m % 2, base = v ? Math.floor(rnd(m + 60) * 24) * 15 * rad + rot : (Math.floor(rnd(m + 80) * 6) - 1) * 15 * rad;
-      for (k = 0; k < 24; k++) { var u = ph - k * .0036; if (u < 0) continue; var p = v ? P((80 - 160 * u) * rad, base) : P(base, -Math.PI / 2 + Math.PI * u); if (p[2] < .05 || p[1] > H) continue; c.fillStyle = 'rgba(255,226,192,' + ((k ? .6 : 1) * Math.pow(1 - k / 24, 2) * Math.min(1, p[2] * 2.2)).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], k ? 1.1 : 1.9, 0, 7); c.fill(); }
+      for (k = 0; k < 16; k++) { var u = ph - k * .0045; if (u < 0) continue; var p = v ? P((80 - 160 * u) * rad, base) : P(base, -Math.PI / 2 + Math.PI * u); if (p[2] < .05 || p[1] > H) continue; c.fillStyle = 'rgba(255,226,192,' + ((k ? .6 : 1) * Math.pow(1 - k / 16, 2) * Math.min(1, p[2] * 2.2)).toFixed(3) + ')'; c.beginPath(); c.arc(p[0], p[1], k ? 1.1 : 1.9, 0, 7); c.fill(); }
     }
     var gl = ((t * .17 + .62) % 1) * 1.5 - .25, E = c.createLinearGradient(0, 0, W, 0), G = c.createLinearGradient(0, 0, W, 0), b;
     for (k = 0; k <= 24; k++) { b = Math.exp(-Math.pow((k / 24 - gl) / .15, 2)); E.addColorStop(k / 24, 'rgba(255,244,230,' + (.4 + .6 * b).toFixed(3) + ')'); G.addColorStop(k / 24, 'rgba(255,222,188,' + (.05 + .2 * b).toFixed(3) + ')'); }
