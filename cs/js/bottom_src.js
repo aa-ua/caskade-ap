@@ -746,6 +746,7 @@ try{
  '.csh-cat{flex:0 0 86px;height:100px;border-radius:8px;background:#f6f0e1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 4px;text-decoration:none}' +
  '.csh-d .csh-cat{height:170px;border-radius:6px;padding:10px 8px;transition:transform .15s}' +
  '.csh-d .csh-cat:hover{transform:translateY(-3px)}' +
+ /* 27.12 21:11 Артем: без рамок */ 'html body .csh-cats .csh-cat.csh-cat{border:0!important;box-shadow:none!important}' +
  '.csh-cat i{flex:none;width:72px;height:72px;background-repeat:no-repeat;background-size:800% 100%;margin:auto 0 2px}' +
  '.csh-d .csh-cat i{width:128px;height:128px}' +
  '.csh-cat span{font:700 9.5px Rubik,"Helvetica Neue",Arial,sans-serif;letter-spacing:1px;text-transform:uppercase;color:#2b2724;margin-top:4px}' +
