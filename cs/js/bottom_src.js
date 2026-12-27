@@ -175,6 +175,9 @@ try{
 })();
 }catch(e){window.console&&console.warn('cs-bottom 2',e)}
 
+/* 27.12.2026 (Артем 21:13): 29, 30 і 31 грудня акція 1+1=3 не діє, з 1 січня знову працює. Дата — за Києвом */
+window.__csPromoOff = function(){ try { var d = new Date(window.__csNow || Date.now()).toLocaleDateString('sv-SE', {timeZone: 'Europe/Kiev'}); return d === '2026-12-29' || d === '2026-12-30' || d === '2026-12-31'; } catch (e) { return false; } };
+
 /* ===== 03. ПІБ приймає лише літери: прибираємо цифри й знаки, щоб замовлення не в ===== */
 try{
 (function(){
@@ -207,8 +210,9 @@ try{
     var way = form.__csWay;
     var c = form.querySelector('textarea[name*="comment"]');
     var n = form.querySelector('input[name*="[delivery_name]"]');
-    if (c && way) {
-      c.value = c.value.replace(/ · (зв'язок|связь): .*$/, '') + ' · ' + TAG + way;
+    var crt = window.__csCert, cw = ru ? 'сертификат' : 'сертифікат';
+    if (c && (way || (crt && crt.on))) {
+      c.value = c.value.replace(/(^| · )(зв'язок|связь): .*$/, '').replace(/(^| · )(сертифікат|сертификат) № .*$/, '') + (crt && crt.on ? ' · ' + cw + ' № ' + (crt.num || '?') : '') + (way ? ' · ' + TAG + way : '');
       c.value = c.value.replace(/^ · /, '');
       c.dispatchEvent(new Event('input', {bubbles:true})); c.dispatchEvent(new Event('change', {bubbles:true}));
       return;
@@ -218,6 +222,7 @@ try{
     var v = n.value.replace(/\s*(·|\(|-)\s*(зв'язок|связь)?:?\s*(Telegram|Viber|WhatsApp|Подзвонити|Позвонить)\)?\s*$/i, '');
     v = v.replace(/[^\p{L}\s'’ʼ\-]/gu, ' ').replace(/\s+/g, ' ').trim();
     if (way && v.indexOf(way) < 0) v = (v ? v + ' ' : '') + way;
+    v = v.replace(/\s*(сертифікат|сертификат)$/i, ''); if (crt && crt.on) v = (v ? v + ' ' : '') + cw;
     if (!v) v = ru ? 'Покупатель' : 'Покупець';
     n.value = v;
     n.dispatchEvent(new Event('input', {bubbles:true})); n.dispatchEvent(new Event('change', {bubbles:true}));
@@ -617,19 +622,25 @@ try{
    });
   }).catch(function(){ return []; }); })).then(function(r){ var items = [].concat.apply([], r).filter(function(x){ return x.u && x.i; }); cache(key, items); draw(items); });
  }
+ function promoOff(){ return window.__csPromoOff ? window.__csPromoOff() : false; }
  function cart(){
   var box = $('#cart'); if (!box) return;
   $$('.cart__box', box).forEach(function(b){ if (/накопичувал|накопительн/i.test(b.textContent)) b.classList.add('cs2-loyal'); });
   var items = $$('.j-cart-product', box); if (!items.length) return;
-  var n = 0, sale = 0, titles = []; function isSale(x){ return [].some.call(x.querySelectorAll('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s'), function(e){ return /\d/.test(e.textContent) && e.offsetParent !== null; }); }
-  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; if (isSale(it)) sale++; else n += (v > 0 ? v : 1); titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
+  var n = 0, sale = 0, titles = [], pr = []; function isSale(x){ return [].some.call(x.querySelectorAll('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s'), function(e){ return /\d/.test(e.textContent) && e.offsetParent !== null; }); }
+  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = it.querySelector('.j-cart-product-cost'), c = ce ? parseInt((ce.textContent || '').replace(/\D/g, ''), 10) || 0 : 0; if (isSale(it)) sale++; else { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(Math.round(c / v)); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
   var pg = box.querySelector('.cs2-prog');
+  /* 27.12.2026 (Артем 21:13, решение 2493): подарок — аксессуар дешевле каждой из двух вещей; 29–31.12 акции нет */
+  if (promoOff()) { if (pg) pg.remove(); crossSell(box.closest('.cart__container') || box, titles); return; }
   if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); at.parentNode.insertBefore(pg, at); }
-  var note = sale ? '<div class="cs2-prog__note" style="font-size:12px;opacity:.75;margin-top:4px">' + T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют') + '</div>' : '';
-  var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('менеджер запропонує подарунок на вибір', 'менеджер предложит подарок на выбор')
-                    : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте подарунок: чохол, шкарпетки, парфуми, окуляри або термопатчі', 'и получите подарок: чехол, носки, парфюм, очки или термопатчи')) + note;
+  pr.sort(function(a, b){ return b - a; }); var lim = pr.length > 1 ? pr[1] : 0;
+  var sm = function(t){ return '<div class="cs2-prog__note" style="font-size:12px;opacity:.75;margin-top:4px">' + t + '</div>'; };
+  var GL = T('парфум, чохол на iPhone, шкарпетки, термопатч або бежевий патч', 'парфюм, чехол на iPhone, носки, термопатч или бежевый патч');
+  var note = sm(T('Подарунок має бути дешевшим за кожну з двох речей', 'Подарок должен быть дешевле каждой из двух вещей')) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
+  var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('оберіть у менеджера подарунок', 'выберите у менеджера подарок') + (lim ? T(' до ', ' до ') + String(lim).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' грн' : '') + ': ' + GL
+                    : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте аксесуар у подарунок: ', 'и получите аксессуар в подарок: ') + GL) + note;
   var w = Math.min(100, Math.round(Math.min(n, 2) / 2 * 100));
-  var sig = n + '|' + sale + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + Math.min(n, 2) + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
+  var sig = n + '|' + sale + '|' + lim + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + Math.min(n, 2) + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
   crossSell(box.closest('.cart__container') || box, titles);
  }
 
@@ -759,7 +770,8 @@ try{
  '.csh-tk img{max-width:none!important;max-height:none!important}';
  D.head.appendChild(el('style', '', css));
 
- var STRIP = '<b>' + T('Акція 1+1=3', 'Акция 1+1=3') + '</b> · ' + T('купуйте 2 речі — подарунок на вибір', 'покупайте 2 вещи — подарок на выбор') + '<span style="opacity:.85">: ' + T('чохол, шкарпетки, парфуми, окуляри або термопатчі', 'чехол, носки, парфюм, очки или термопатчи') + '</span>';
+ var STRIP = window.__csPromoOff && window.__csPromoOff() ? '<b>' + T('Новорічна акція', 'Новогодняя акция') + '</b> · ' + T('знижки до −50%', 'скидки до −50%') + ' · ' + T('29–31 грудня', '29–31 декабря')
+  : '<b>' + T('Акція 1+1=3', 'Акция 1+1=3') + '</b> · ' + T('купуйте 2 речі — аксесуар у подарунок', 'покупайте 2 вещи — аксессуар в подарок') + '<span style="opacity:.85">: ' + T('парфум, чохол на iPhone, шкарпетки, термопатч або бежевий патч', 'парфюм, чехол на iPhone, носки, термопатч или бежевый патч') + '</span>';
  var TILES = [
   [T('Чоловіче', 'Мужское'), P + '/cholovichyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_men_1612c.webp'],
   [T('Жіноче', 'Женское'), P + '/zhinochyi-odiah/', 'https://aa-ua.github.io/caskade-ap/cs/tiles/home_women_1612c.webp']
@@ -2010,3 +2022,13 @@ function go(box){var l=box.querySelector('.search-results__list'),i=D.querySelec
  load(url(q)).then(function(r){clearTimeout(t);if(i.value.trim()===q&&r.length&&D.contains(l))l.innerHTML=r.map(function(x){return '<a class="product-item" href="'+esc(x.h)+'"><div class="product-item__image"><div class="image"><div class="image__box"><span class="link link--touch"><img class="product-item__img" alt="'+esc(x.t)+'" width="78" height="78" src="'+esc(x.s)+'"></span></div></div></div><div class="product-item__body"><div class="product-item__title">'+esc(x.t)+'</div><div class="product-item__price">'+esc(x.p)+'</div></div></a>'}).join('');l.style.opacity=''})}
 function start(){var box=D.querySelector('#search-results')||D.querySelector('.search-results__content');if(!box)return false;new MutationObserver(function(){go(box)}).observe(box,{childList:true,subtree:true});return true}
 var k=0;if(!start()){var t=setInterval(function(){if(start()||++k>60)clearInterval(t)},250)}}catch(e){}})();
+
+/* 27.12.2026 (Артем 21:14, рішення 2494): в оформленні замість купона — «Є сертифікат?». Номер іде в коментар до замовлення */
+(function(){try{var D=document,W=window;var ru=/^ru/.test(D.documentElement.lang||''),co=/^\/(ru\/)?checkout/.test(location.pathname);function T(u,r){return ru?r:u}
+var st=D.createElement('style');st.textContent='.coupon,.cart-discount-coupon,.j-coupon-add-container{display:none!important}.cs-cert{display:block;padding:12px 0;text-align:left}.cs-cert button{all:unset;cursor:pointer;font:500 14px/20px Jost,Arial,sans-serif;color:#1b1a19;border-bottom:1px solid #b9b3ab}.cs-cert button:focus-visible{outline:2px solid #1b1a19;outline-offset:3px}.cs-cert input{display:block;width:100%;box-sizing:border-box;height:44px;margin-top:10px;padding:0 14px;border:1px solid #d5d0c9;border-radius:10px;background:#fff;font:400 16px/20px Jost,Arial,sans-serif;color:#1b1a19}.cs-cert small{display:block;margin-top:6px;font:400 13px/18px Jost,Arial,sans-serif;color:#6f6a63}.cs-cert [hidden]{display:none!important}.order-details__block--discount .cs-cert{padding:14px 16px}';D.head.appendChild(st);
+if(!co)return;var S=W.__csCert=W.__csCert||{on:false,num:''};
+function add(){var c=D.querySelector('.order-details__block--discount .coupon')||D.querySelector('.cart-discount-coupon');if(!c||c.parentNode.querySelector('.cs-cert'))return;
+ var b=D.createElement('div');b.className='cs-cert';b.innerHTML='<button type="button" aria-expanded="false">'+T('Є сертифікат?','Есть сертификат?')+'</button><div hidden><input type="text" autocomplete="off" maxlength="40" aria-label="'+T('Номер сертифіката','Номер сертификата')+'" placeholder="'+T('Номер сертифіката','Номер сертификата')+'"><small>'+T('Менеджер перевірить номер і врахує сертифікат в оплаті.','Менеджер проверит номер и учтёт сертификат в оплате.')+'</small></div>';
+ var bt=b.firstChild,bx=b.lastChild,i=bx.firstChild;function sh(){bx.hidden=!S.on;bt.setAttribute('aria-expanded',String(S.on))}i.value=S.num;sh();
+ bt.addEventListener('click',function(){S.on=!S.on;sh();if(S.on)i.focus()});i.addEventListener('input',function(){S.num=i.value.replace(/[<>]/g,'').trim()});i.addEventListener('keydown',function(e){if(e.key==='Enter')e.preventDefault()});c.parentNode.insertBefore(b,c)}
+add();var t;new MutationObserver(function(){clearTimeout(t);t=setTimeout(add,120)}).observe(D.documentElement,{childList:true,subtree:true})}catch(e){}})();
