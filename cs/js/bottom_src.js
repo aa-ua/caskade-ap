@@ -593,7 +593,7 @@ try{
   var sizes = []; var sm = $$('.product__block--modifications .modification').filter(function(m){ return /Розмір|Размер/.test(((m.querySelector('.modification__title') || {}).textContent || '')); })[0];
   if (sm) sizes = $$('.modification__list a', sm).map(function(a){ return a.textContent.trim(); });
   var art = ''; var am = $$('.product__section--header *').filter(function(x){ return x.children.length === 0 && /Артикул/.test(x.textContent); })[0]; if (am) art = am.textContent.replace(/.*Артикул:?\s*/, '').trim();
-  var rows = [[T('Бренд','Бренд'), brand], [T('Тип','Тип'), type], [T('Колір','Цвет'), color], [T('Розміри','Размеры'), sizes.join(', ')], [T('Артикул','Артикул'), art]].filter(function(r){ return r[1]; });
+  var rows = [[T('Бренд','Бренд'), brand], [T('Тип','Тип'), type.replace(/\s+,/g, ',')], [T('Колір','Цвет'), color], [T('Розміри','Размеры'), sizes.join(', ')], [T('Артикул','Артикул'), art]].filter(function(r){ return r[1]; });
   if (rows.length >= 2) { var t = el('table', 'cs2-chars', rows.map(function(r){ return '<tr><td>' + r[0] + '</td><td>' + r[1] + '</td></tr>'; }).join('')); dsc.appendChild(t); }
   if (txt.scrollHeight > 130) {
    dsc.classList.add('cs2-desc-wrap', 'cs2-closed');
@@ -702,7 +702,7 @@ try{
    '<div class="cs2-foot__shop">📍 ' + T('Магазин у Дніпрі', 'Магазин в Днепре') + '<small>' + T('ТЦ Вавілон · щодня 9:00–21:00', 'ТЦ Вавилон · ежедневно 9:00–21:00') + '</small><div class="cs2-foot__btns"><a href="' + maps + '" target="_blank" rel="noopener">' + T('Маршрут', 'Маршрут') + '</a><a href="tel:+380662411521">' + T('Подзвонити', 'Позвонить') + '</a><a href="' + TG + '" target="_blank" rel="noopener">Telegram</a></div></div>' +
    '<a class="cs2-foot__tg" href="' + TGCH + '" target="_blank" rel="noopener"><span style="width:34px;height:34px;flex:none">' + TGI + '</span><span><b>' + T('Новинки першими', 'Новинки первыми') + '</b><br>' + T('наш Telegram-канал', 'наш Telegram-канал') + '</span><span style="margin-left:auto;font-size:20px">›</span></a>' +
    (soc.length ? '<div class="cs2-foot__soc">' + soc.map(function(s){ return '<a href="' + s[0] + '" target="_blank" rel="noopener">' + (s[1] || 'Соцмережа') + '</a>'; }).join('') + '</div>' : '') +
-   '<div class="cs2-foot__links"><a href="' + P + '/oplata-i-dostavka/'+'">' + T('Оплата і доставка', 'Оплата и доставка') + '</a><a href="' + P + '/obmin-ta-povernennya/'+'">' + T('Обмін 14 днів', 'Обмен 14 дней') + '</a><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Відгуки (5.0 ★)', 'Отзывы (5.0 ★)') + '</a><a href="' + P + '/kontaktna-informatsiya/'+'">' + T('Контакти', 'Контакты') + '</a></div>' +
+   '<div class="cs2-foot__links"><a href="' + P + '/oplata-i-dostavka/'+'">' + T('Оплата і доставка', 'Оплата и доставка') + '</a><a href="' + P + '/obmin-ta-povernennya/'+'">' + T('Обмін 14 днів', 'Обмен 14 дней') + '</a><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Відгуки (4.9 ★)', 'Отзывы (4.9 ★)') + '</a><a href="' + P + '/kontaktna-informatsiya/'+'">' + T('Контакти', 'Контакты') + '</a></div>' +
    '<div class="cs2-foot__pay"><span>VISA</span><span>Mastercard</span><span>Apple Pay</span><span>Google Pay</span><span>' + T('Післяплата', 'Наложенный платёж') + '</span></div>');
   base.parentNode.insertBefore(f, base);
  }
@@ -1159,7 +1159,7 @@ try{
   }
   if (rv && !rv.querySelector('.csh-rv-sum')) {
    var h = rv.querySelector('.h2, .heading');
-   var s = el('div', 'csh-rv-sum', '<span class="st">★★★★★</span><b>5.0</b><span>' + T('· 19 відгуків покупців', '· 19 отзывов покупателей') + '</span><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Усі відгуки', 'Все отзывы') + '</a>');
+   var s = el('div', 'csh-rv-sum', '<span class="st">★★★★★</span><b>4.9</b><span>' + T('· 20 відгуків покупців', '· 20 отзывов покупателей') + '</span><a href="' + P + '/vidhuky-pro-mahazyn/'+'">' + T('Усі відгуки', 'Все отзывы') + '</a>');
    if (h) h.parentNode.insertBefore(s, h.nextSibling);
    [].forEach.call(rv.querySelectorAll('.review-item'), function(it){
     var a = it.querySelector('.review-item__avatar'), n = it.querySelector('.review-item__name');
