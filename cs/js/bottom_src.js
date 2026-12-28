@@ -1476,9 +1476,12 @@ function sync(){var p=pel();var s=st(txt(p));if(!s)return;
 function paint(){try{sync();}catch(e){}var b=block();if(!b){D.documentElement.classList.add('cs-szdone');return;}if(!shown||auto.sw)return;D.documentElement.classList.add('cs-szdone');var btns=b.m.querySelectorAll('.modification__button');var any=0;
  [].forEach.call(btns,function(x){var v=x.getAttribute('data-value');var s=(x.classList.contains('modification__button--active')||x.classList.contains('is-active'))?cur():MAP[v];
   x.classList.toggle('cs-sz-in',s==='in');x.classList.toggle('cs-sz-ord',s==='ord');if(s){any=1;x.title=s==='in'?T('В наявності','В наличии'):T('Під замовлення · 3–20 днів','Под заказ · 3–20 дней');}});
+ /* 28.12 (Артем, «Главный · 223»): размеры под заказ без зачёркивания, под ними подпись про срок. Место под подпись держит шапка сайта — «Купити» не сдвигается */
+ try{var od=[].filter.call(btns,function(x){return x.classList.contains('cs-sz-ord');}).length,cp=b.m.querySelector('.cs-sz-cap'),tx0=btns.length<2||!any||!od?'':od===btns.length?T('Усі розміри — під замовлення, 3–20 днів','Все размеры — под заказ, 3–20 дней'):T('Сірі розміри — під замовлення, 3–20 днів','Серые размеры — под заказ, 3–20 дней');
+ b.m.classList.toggle('cs-allord',!!tx0&&od===btns.length);if(tx0&&!cp){cp=D.createElement('div');cp.className='cs-sz-cap';(b.m.querySelector('.modification__body')||b.m).appendChild(cp);}if(cp)set(cp,tx0);}catch(e){}
  if(any&&!b.m.querySelector('.cs-sz-legend')){var l=D.createElement('div');l.className='cs-sz-legend';l.innerHTML='<span><i></i>'+T('в наявності','в наличии')+'</span><span><i></i>'+T('під замовлення · 3–20 днів','под заказ · 3–20 дней')+'</span>';(b.m.querySelector('.modification__body')||b.m).appendChild(l);}auto(b);}
 /* 16.11: нажатие на размер — сразу подсветка; пока сайт не догрузился — нажатие запоминается и срабатывает само */
-var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}html.mm-opened body{height:auto!important;overflow:visible!important}html.mm-opened{overflow:hidden!important}';(D.head||D.documentElement).appendChild(css);
+var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}';(D.head||D.documentElement).appendChild(css);
 D.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.modification__button');if(!a||a.classList.contains('cs-sz-off'))return;
  if(a.classList.contains('modification__button--active')||a.classList.contains('is-active'))return;
  [].forEach.call(D.querySelectorAll('.cs-sz-tap'),function(x){x.classList.remove('cs-sz-tap');});a.classList.add('cs-sz-tap');
@@ -2175,3 +2178,12 @@ put();var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;
 /* ===== 28.12.2026 (решение 2518): в тексте раздела ссылка на пустой раздел скрыта, а запятая оставалась — убираем вместе ===== */
 try{(function(){var D=document;function go(){[].forEach.call(D.querySelectorAll('p a[href]'),function(a){if(a.__cm)return;a.__cm=1;if(getComputedStyle(a).display!=='none')return;var n=a.nextSibling,p=a.previousSibling;if(!n||!p||n.nodeType!==3||p.nodeType!==3)return;if(/^\s*,/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/^\s*,\s*/,'');}else if(/^\s*\./.test(n.nodeValue))p.nodeValue=p.nodeValue.replace(/\s*,\s*$/,'');});}
 if(D.readyState==='complete')go();else window.addEventListener('load',go);})();}catch(e){}
+
+/* ===== 28.12 (Артем, «Главный · 226»): телефон, карточка товара — круглая кнопка Telegram меньше и ниже (шапка сайта), поверх размеров, цвета и своей же кнопки не стоит ===== */
+try{(function(){var D=document;if(!(matchMedia&&matchMedia('(max-width:767px)').matches)||!D.querySelector('.modification,.product-card__purchase'))return;var q=0;
+function chk(){q=0;var b=D.querySelector('.cs2-tg');if(!b)return;var i=b.querySelector('.cs2-tg__ic')||b,r=i.getBoundingClientRect(),h=0;
+ [].forEach.call(D.querySelectorAll('.modification__body,.cs-asktg,.cs-model,.cs-sz-msg'),function(e){var t=e.getBoundingClientRect();if(t.height&&t.bottom>r.top-6&&t.top<r.bottom+6&&t.right>r.left-6)h=1;});
+ b.classList.toggle('cs-tg-hid',!!h);}
+function go(){if(!q){q=1;requestAnimationFrame(chk);}}
+addEventListener('scroll',go,{passive:true});addEventListener('resize',go);var n=0,iv=setInterval(function(){go();if(++n>20)clearInterval(iv);},500);chk();
+new MutationObserver(go).observe(D.body,{childList:true});})();}catch(e){window.console&&console.warn('cs-tg226',e)}
