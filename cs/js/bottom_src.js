@@ -478,7 +478,7 @@ try{
    if (o > n && n > 0) { var p = Math.round((1 - n / o) * 100); if (p >= 5) { a.style.position = 'relative'; a.appendChild(el('span', 'cs2-badge', '−' + p + '%')); } }
   }
   var br = li.querySelector('.catalog-card__brand'), tl = li.querySelector('.catalog-card__title .link, .catalog-card__title a');
-  if (br && tl) { var bt = br.textContent.trim(); var tt = tl.textContent.trim(); var re = new RegExp('\\s*' + bt.replace(/[.*+?()|[\]\\]/g, '\\$&') + '\\s*', 'i'); var nt = tt.replace(re, ' ').replace(/\s+,/g, ',').trim(); if (nt && nt !== tt) tl.textContent = nt; }
+  if (br && tl) { var bt = br.textContent.trim(); var tt = tl.textContent.trim(); var re = new RegExp('\\s*' + bt.replace(/[.*+?()|[\]\\]/g, '\\$&') + '\\s*', 'i'); var nt = (/\s[xх×]\s/i.test(tt) ? tt : tt.replace(re, ' ')).replace(/\s+,/g, ',').trim(); if (nt && nt !== tt) tl.textContent = nt; }
   var u = a.getAttribute('href');
   function apply(d){ if (!d) return; idle(function(){ apply0(d); }); }
   function apply0(d){
@@ -1478,7 +1478,7 @@ function paint(){try{sync();}catch(e){}var b=block();if(!b){D.documentElement.cl
   x.classList.toggle('cs-sz-in',s==='in');x.classList.toggle('cs-sz-ord',s==='ord');if(s){any=1;x.title=s==='in'?T('В наявності','В наличии'):T('Під замовлення · 3–20 днів','Под заказ · 3–20 дней');}});
  if(any&&!b.m.querySelector('.cs-sz-legend')){var l=D.createElement('div');l.className='cs-sz-legend';l.innerHTML='<span><i></i>'+T('в наявності','в наличии')+'</span><span><i></i>'+T('під замовлення · 3–20 днів','под заказ · 3–20 дней')+'</span>';(b.m.querySelector('.modification__body')||b.m).appendChild(l);}auto(b);}
 /* 16.11: нажатие на размер — сразу подсветка; пока сайт не догрузился — нажатие запоминается и срабатывает само */
-var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}';(D.head||D.documentElement).appendChild(css);
+var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}html.mm-opened body{height:auto!important;overflow:visible!important}html.mm-opened{overflow:hidden!important}';(D.head||D.documentElement).appendChild(css);
 D.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.modification__button');if(!a||a.classList.contains('cs-sz-off'))return;
  if(a.classList.contains('modification__button--active')||a.classList.contains('is-active'))return;
  [].forEach.call(D.querySelectorAll('.cs-sz-tap'),function(x){x.classList.remove('cs-sz-tap');});a.classList.add('cs-sz-tap');
