@@ -35,16 +35,22 @@ try{
   var ru = (document.documentElement.lang || '').indexOf('ru') === 0;
   var L = ru ? {
     d1:'Доставка 1–3 дня', d2:'Новой почтой по Украине',
-    p1:'Оплата при получении', p2:'— предоплата всего 300 грн',
+    p1:'Оплата при получении', p2:'— предоплата от 300 грн',
     r1:'Обмен и возврат 14 дней',
     s1:'Примерить в Днепре', s2:'— ТЦ Вавилон, ежедневно 9:00–21:00',
     buy:'Купить', size:'Размер: '
   } : {
     d1:'Доставка 1–3 дні', d2:'Новою поштою по Україні',
-    p1:'Оплата при отриманні', p2:'— передоплата лише 300 грн',
+    p1:'Оплата при отриманні', p2:'— передоплата від 300 грн',
     r1:'Обмін і повернення 14 днів',
     s1:'Приміряти в Дніпрі', s2:'— ТЦ Вавілон, щодня 9:00–21:00',
     buy:'Купити', size:'Розмір: '
+  };
+
+  /* 28.12.2026 (рішення 2472): річ до 300 грн — передоплати немає, сплачується одразу */
+  window.__csPay = function(){
+    var m = document.querySelector('[itemtype*="schema.org/Product"] [itemprop="offers"] [itemprop="price"]'), v = m ? parseFloat(m.getAttribute('content') || m.textContent.replace(/[^\d.]/g, '')) : 0;
+    return v > 0 && v <= 300 ? (ru ? ['Оплата при заказе', 'вся сумма'] : ['Оплата при замовленні', 'вся сума']) : null;
   };
 
   /* Доставка й повернення для Google (до пропозиції товару) */
@@ -89,6 +95,7 @@ try{
 
     var box = document.querySelector('.product__block--orderBox');
     if (box && !box.querySelector('.cs-trust')) {
+      var sp = window.__csPay(); if (sp) { L.p1 = sp[0]; L.p2 = '— ' + sp[1]; }
       var t = document.createElement('div');
       t.className = 'cs-trust';
       t.innerHTML =
@@ -264,14 +271,15 @@ try{
   if (window.matchMedia && window.matchMedia('(max-width: 767px)').matches) return;
   var ru = (document.documentElement.lang || '').indexOf('ru') === 0;
   var T = ru
-    ? [['🚚','Доставка 1–3 дня','Новой почтой по Украине'],['₴','Оплата при получении','предоплата всего 300 грн'],['↺','Обмен и возврат','14 дней'],['📍','Примерить в Днепре','ТЦ Вавилон, 9:00–21:00']]
-    : [['🚚','Доставка 1–3 дні','Новою поштою по Україні'],['₴','Оплата при отриманні','передоплата лише 300 грн'],['↺','Обмін і повернення','14 днів'],['📍','Приміряти в Дніпрі','ТЦ Вавілон, 9:00–21:00']];
+    ? [['🚚','Доставка 1–3 дня','Новой почтой по Украине'],['₴','Оплата при получении','предоплата от 300 грн'],['↺','Обмен и возврат','14 дней'],['📍','Примерить в Днепре','ТЦ Вавилон, 9:00–21:00']]
+    : [['🚚','Доставка 1–3 дні','Новою поштою по Україні'],['₴','Оплата при отриманні','передоплата від 300 грн'],['↺','Обмін і повернення','14 днів'],['📍','Приміряти в Дніпрі','ТЦ Вавілон, 9:00–21:00']];
   function run(){
     var buy = document.querySelector('.product-order .j-buy-button-add, .product-order .j-buy-button-remove');
     if (!buy) return;
     document.documentElement.classList.add('cs-pc-prod');
     var row = buy.closest('.product-order') || buy.parentElement;
     if (row && !document.querySelector('.cs-dtrust')) {
+      var sp = window.__csPay && window.__csPay(); if (sp) { T[1][1] = sp[0]; T[1][2] = sp[1]; }
       var t = document.createElement('div');
       t.className = 'cs-dtrust';
       t.innerHTML = T.map(function(x){ return '<div><i>' + x[0] + '</i><span><b>' + x[1] + '</b><br>' + x[2] + '</span></div>'; }).join('');
@@ -1181,7 +1189,7 @@ try{
   if (rv && !D.querySelector('.csh-trust')) {
    var tr = el('div', 'csh-trust',
     '<div><i>🚚</i><div><b>' + T('Доставка 1–3 дні', 'Доставка 1–3 дня') + '</b><span>' + T('Новою поштою по всій Україні', 'Новой почтой по всей Украине') + '</span></div></div>' +
-    '<div><i>₴</i><div><b>' + T('Оплата при отриманні', 'Оплата при получении') + '</b><span>' + T('передоплата лише 300 грн', 'предоплата всего 300 грн') + '</span></div></div>' +
+    '<div><i>₴</i><div><b>' + T('Оплата при отриманні', 'Оплата при получении') + '</b><span>' + T('передоплата від 300 грн', 'предоплата от 300 грн') + '</span></div></div>' +
     '<div><i>↺</i><div><b>' + T('Обмін і повернення', 'Обмен и возврат') + '</b><span>' + T('протягом 14 днів', 'в течение 14 дней') + '</span></div></div>' +
     '<div><i>📍</i><div><b>' + T('Приміряти в Дніпрі', 'Примерить в Днепре') + '</b><span>' + T('ТЦ Вавілон, щодня 9:00–21:00', 'ТЦ Вавилон, ежедневно 9:00–21:00') + '</span></div></div>');
    rv.parentNode.insertBefore(tr, rv);
@@ -2027,6 +2035,9 @@ try{(function(){
 try{(function(){var D=document;
 var C=[[/темно.?син|т[её]мно.?син|navy/i,'#1d2b5c'],[/блакит|голуб/i,'#8fc1e6'],[/син/i,'#1f3270'],[/темно.?зелен|т[её]мно.?зел[её]н/i,'#1f4a35'],[/хакі|хаки|олив/i,'#6b6b42'],[/мʼят|м.?ят|мят|ментол/i,'#a9dcc6'],[/салат|лайм/i,'#b6d957'],[/зелен|зел[её]н/i,'#2f7d4a'],[/бірюз|бирюз/i,'#3fb5b0'],[/графіт|графит|антрац/i,'#45484d'],[/темно.?сір|т[её]мно.?сер/i,'#5c5f63'],[/сріб|серебр/i,'#c4c7cb'],[/сір|сер/i,'#9a9da1'],[/чорн|ч[её]рн/i,'#111'],[/молоч|айвор|ivory|кремов/i,'#f3eee2'],[/біл|бел/i,'#fff'],[/беж|пісоч|песоч/i,'#d9c5a3'],[/кемел|карамел|camel/i,'#b98a55'],[/корич|шокол/i,'#6b4630'],[/бордо|вишн|марсал/i,'#6d1a2b'],[/корал|персик/i,'#f58f76'],[/помаранч|оранж/i,'#ee7d22'],[/жовт|ж[её]лт|гірчи|горчи/i,'#efc030'],[/рожев|розов|пудр/i,'#f0a5bd'],[/фіолет|фиолет|бузк|сирен|лаванд|пурпур/i,'#7d5aa6'],[/золот/i,'#c9a14a'],[/червон|красн/i,'#c22a2a']];
 function run(){var b=D.querySelector('.product-meta .cs-col');if(!b||b.querySelector('.cs-cdot'))return;var s=b.querySelector('span:not(.product-meta__label)');if(!s)return;var t=s.textContent;if(/[\/,+]|\s(та|і|и)\s|-(біл|чорн|бел|ч[её]рн|син|сір|сер|червон|красн|зел|беж)/i.test(t))return;for(var i=0;i<C.length;i++)if(C[i][0].test(t)){var d=D.createElement('i');d.className='cs-cdot';d.style.background=C[i][1];b.appendChild(d);return}}
+/* 28.12.2026 (рішення 2519): на комп'ютері кружки тих самих кольорів, що й на телефоні */
+function pc(){[].forEach.call(D.querySelectorAll('.product__modifications .modification__color'),function(e){if(e.__kr)return;e.__kr=1;var a=e.closest('[title]'),t=a?a.getAttribute('title'):'';if(!t||/[\/,+]|\s(та|і|и)\s/i.test(t))return;for(var i=0;i<C.length;i++)if(C[i][0].test(t)){e.style.setProperty('background-color',C[i][1],'important');return}})}
+if(D.documentElement.classList.contains('csd')){pc();D.addEventListener('DOMContentLoaded',pc);var pq=0;new MutationObserver(function(){if(!pq)pq=setTimeout(function(){pq=0;pc()},60)}).observe(D.documentElement,{childList:true,subtree:true})}
 if(window.matchMedia&&matchMedia('(max-width:767px)').matches){run();D.addEventListener('DOMContentLoaded',run);window.addEventListener('load',run);
 /* смена размера: Хорошоп перерисовывает блок — вернуть строку «Колір» и снова следить за кнопкой «Купити» */
 var keep=null,io=null,seen=null,q=0;function again(){q=0;run();var m=D.querySelector('.product-meta:not(.cs-colw)'),x=m&&m.querySelector('.cs-col'),md=D.querySelector('.product__block--modifications');if(x){if(keep&&keep!==x&&keep.parentNode)keep.parentNode.removeChild(keep);keep=x}/* 27.12 (Артем 22:20, рішення 2501): колір над розмірами */if(keep){if(md){var cw=md.previousElementSibling;if(!cw||!cw.classList.contains('cs-colw')){cw=D.querySelector('.cs-colw')||D.createElement('div');cw.className='product-meta cs-colw';md.parentNode.insertBefore(cw,md)}if(keep.parentNode!==cw)cw.appendChild(keep)}else if(m&&!m.contains(keep))m.appendChild(keep)}
