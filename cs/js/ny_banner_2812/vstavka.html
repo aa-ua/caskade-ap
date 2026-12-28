@@ -1,0 +1,9 @@
+<!-- Caskade: новогодний баннер 29–31.12 на главной (решение 2498). Сам появляется 29.12 в 00:00 и исчезает 01.01 в 00:00 -->
+<style id="cs-ny2812">.cs-ny{display:block;margin:12px auto 10px;border-radius:14px;overflow:hidden;line-height:0}.cs-ny img{width:100%;height:auto;display:block}@media (max-width:767px){.cs-ny{margin:8px 0 10px}html.cs2 .csh-top .cs-ny{margin:8px 16px 10px}}</style>
+<script>(function(){if(window.__csNy)return;window.__csNy=1;var D=document,p=location.pathname;if(!/^\/(ru\/?)?$/.test(p))return;var n=Date.now();if(location.hash!=='#ny-proba'&&(n<Date.UTC(2026,11,28,22)||n>=Date.UTC(2026,11,31,22)))return;
+var ru=/^\/ru/.test(p),U='https://cdn.jsdelivr.net/gh/aa-ua/caskade-ap@ec2e833e8570b12686e169bf13af615ba4da09ba/cs/ny2812_',S=ru?'_ru':'',T=ru?'Новогодняя акция, до −50%, 29–31 декабря включительно':'Новорічна акція, до −50%, 29–31 грудня включно';
+function put(){if(D.querySelector('.cs-ny'))return 1;var t=D.querySelector('.csh-tiles');if(!t)return 0;var a=D.createElement('a');a.className='cs-ny';a.href=(ru?'/ru':'')+'/katalog/';
+a.innerHTML='<picture><source media="(max-width:767px)" srcset="'+U+'m'+S+'.webp" width="1170" height="800"><img src="'+U+'d'+S+'.webp" alt="'+T+'" width="2400" height="900" fetchpriority="high"></picture>';a.querySelector('img').onerror=function(){a.remove()};
+t.parentNode.insertBefore(a,t);return 1}
+if(!put()){var o=new MutationObserver(function(){if(put())o.disconnect()});o.observe(D.documentElement,{childList:true,subtree:true});D.addEventListener('DOMContentLoaded',function(){put();o.disconnect()})}})();</script>
+<!-- /новогодний баннер -->
