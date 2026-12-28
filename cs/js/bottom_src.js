@@ -641,6 +641,24 @@ try{
   }).catch(function(){ return []; }); })).then(function(r){ var items = [].concat.apply([], r).filter(function(x){ return x.u && x.i; }); cache(key, items); draw(items); });
  }
  function promoOff(){ return window.__csPromoOff ? window.__csPromoOff() : false; }
+ /* 28.12.2026 (Артем 13:13, решение 2493, вариант В): корзина сама называет, что можно взять в подарок. С 1 января 2027 */
+ function promo27(){ return (window.__csNow || Date.now()) >= Date.UTC(2026, 11, 31, 22) || location.hash === '#akciya-proba'; }
+ function giftList(k){ var a = [T('шкарпетки', 'носки'), T('парфум', 'парфюм'), T('патч', 'патч'), T('чохол', 'чехол')].slice(0, k); return a.length > 1 ? a.slice(0, -1).join(', ') + T(' або ', ' или ') + a[a.length - 1] : a[0]; }
+ function giftCount(c){ return c > 400 ? 4 : c > 300 ? 3 : c > 290 ? 2 : c >= 200 ? 1 : 0; }
+ function sockMin(done){ var key = 'sockmin' + (ru ? 'ru' : ''), c = cache(key); if (c) return c.v; if (sockMin.q) return 0; sockMin.q = 1;
+  fetch(P + '/aksesuary/shkarpetky/', {credentials: 'same-origin'}).then(function(r){ return r.text(); }).then(function(h){ var d = new DOMParser().parseFromString(h, 'text/html'), m = 0;
+   $$('li.goods__item', d).forEach(function(li){ if (!/В наявності|В наличии/.test(li.textContent)) return; $$('.catalog-card__price', li).forEach(function(e){ (e.textContent.replace(/[\s\u00a0]/g, '').match(/\d+(?=грн)/g) || []).forEach(function(x){ x = +x; if (x && (!m || x < m)) m = x; }); }); });
+   cache(key, {v: m}); done(); }).catch(function(){}); return 0; }
+ function gift27(n, lo, lim, big, sock){
+  var B = function(t){ return '<b>' + t + '</b>'; }, L = function(t){ return '<div style="margin-top:4px">' + t + '</div>'; }, add = 2 - Math.min(big, 2);
+  var more = T(add === 1 ? 'Додайте річ від 200 грн, і шкарпетки будуть у подарунок' : 'Додайте 2 речі від 200 грн, і шкарпетки будуть у подарунок', add === 1 ? 'Добавьте вещь от 200 грн, и носки будут в подарок' : 'Добавьте 2 вещи от 200 грн, и носки будут в подарок');
+  if (n >= 2) { var k = giftCount(lim); if (!k && sock && sock < lim) k = 1;
+   return k ? '🎁 ' + B(T('У подарунок можна взяти: ', 'В подарок можно взять: ') + giftList(k)) + L(k > 1 ? T('Який саме — оберіть у менеджера', 'Какой именно — выберите у менеджера') : T('Які саме — оберіть у менеджера', 'Какие именно — выберите у менеджера')) : '🎁 ' + B(more); }
+  if (n === 1 && lo < 200) return '🎁 ' + B(more);
+  var rows = [[401, 4, ''], [301, 3, '301–400'], [291, 2, '291–300'], [200, 1, '200–290']].filter(function(r){ return n < 1 || r[1] <= giftCount(lo); });
+  return '🎁 ' + B(n === 1 ? T('Додайте ще 1 річ, а третю візьміть у подарунок', 'Добавьте ещё 1 вещь, а третью возьмите в подарок') : T('Додайте 2 речі, а третю візьміть у подарунок', 'Добавьте 2 вещи, а третью возьмите в подарок')) +
+   L(n === 1 ? T('Якщо друга річ коштує:', 'Если вторая вещь стоит:') : T('Якщо дешевша з двох коштує:', 'Если более дешёвая из двух стоит:')) +
+   rows.map(function(r, i){ return '<div>' + B((i ? r[2] : T('від ', 'от ') + r[0]) + ' грн') + ' — ' + giftList(r[1]) + '</div>'; }).join(''); }
  function cart(){
   var box = $('#cart'); if (!box) return;
   $$('.cart__box', box).forEach(function(b){ if (/накопичувал|накопительн/i.test(b.textContent)) b.classList.add('cs2-loyal'); });
@@ -657,8 +675,11 @@ try{
   var note = (n >= 2 && lim ? '' : sm(T('Подарунок має бути дешевшим за кожну з двох речей', 'Подарок должен быть дешевле каждой из двух вещей'))) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
   var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('оберіть у менеджера подарунок', 'выберите у менеджера подарок') + (lim ? T(', дешевший за ', ' дешевле ') + String(lim).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' грн' : '') + ': ' + GL
                     : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте аксесуар у подарунок: ', 'и получите аксессуар в подарок: ') + GL) + note;
-  var w = Math.min(100, Math.round(Math.min(n, 2) / 2 * 100));
-  var sig = n + '|' + sale + '|' + lim + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + Math.min(n, 2) + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
+  var lo = pr[0] || 0, big = pr.filter(function(x){ return x >= 200; }).length, sock = lim && lim < 200 ? sockMin(function(){ pg.__sig = ''; cart(); }) : 0;
+  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
+  var stp = Math.min(n, 2); if (promo27() && n > 1 && lo && !giftCount(lim) && !(sock && sock < lim)) stp = Math.min(big, 1);
+  var w = Math.round(stp / 2 * 100);
+  var sig = n + '|' + sale + '|' + lim + '|' + lo + '|' + big + '|' + sock + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + stp + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
   crossSell(box.closest('.cart__container') || box, titles);
  }
 
