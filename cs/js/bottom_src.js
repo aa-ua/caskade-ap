@@ -2159,3 +2159,7 @@ function row(){var w=D.createElement('span');w.className='cs-cv';g.forEach(funct
  w.appendChild(x)});if(g.length>4&&innerWidth<768)w.style.cssText='flex:1 0 100%;margin:10px 0 0';return w}
 function put(){var h=D.querySelector('.product__block--modifications')?D.querySelector('.cs-col'):null;if(!h){var it=D.querySelector('.modification__item--color');h=it&&it.parentNode}if(!h||h.querySelector('.cs-cv'))return;h.classList.add('cs-hascv');if(g.length>4)h.style.flexWrap='wrap';h.appendChild(row())}
 put();var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;put()},60)}).observe(D.querySelector('.product')||D.body,{childList:true,subtree:true})}catch(e){}})();
+
+/* ===== 28.12.2026 (решение 2518): в тексте раздела ссылка на пустой раздел скрыта, а запятая оставалась — убираем вместе ===== */
+try{(function(){var D=document;function go(){[].forEach.call(D.querySelectorAll('p a[href]'),function(a){if(a.__cm)return;a.__cm=1;if(getComputedStyle(a).display!=='none')return;var n=a.nextSibling,p=a.previousSibling;if(!n||!p||n.nodeType!==3||p.nodeType!==3)return;if(/^\s*,/.test(n.nodeValue)){n.nodeValue=n.nodeValue.replace(/^\s*,\s*/,'');}else if(/^\s*\./.test(n.nodeValue))p.nodeValue=p.nodeValue.replace(/\s*,\s*$/,'');});}
+if(D.readyState==='complete')go();else window.addEventListener('load',go);})();}catch(e){}
