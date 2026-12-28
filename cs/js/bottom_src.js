@@ -1103,6 +1103,15 @@ try{
  function run(){
   [].forEach.call(D.querySelectorAll('.modification'), function(m){
    var tt = m.querySelector('.modification__title'); if (!tt || !/Розмір|Размер/.test(tt.textContent)) return;
+   var tg = D.querySelector('.cs-asktg');
+   var cl = [].slice.call(m.querySelectorAll('.modification__button')).map(function(x){ return x.textContent.trim().toUpperCase(); });
+   if (tg && !D.querySelector('.cs-model') && cl.length && cl.every(function(x){ return SZ.indexOf(x) > -1; })) {
+    var n = D.createElement('div'); n.className = 'cs-model';
+    var hw = csHW(); /* 23.12 Решение 2347: рост и вес — свои у каждой модели; [0,0] — без роста и веса */
+    n.innerHTML = (hw ? (hw[0] ? T('Модель на фото: зріст ' + hw[0] + ' см, вага ' + hw[1] + ' кг. ', 'Модель на фото: рост ' + hw[0] + ' см, вес ' + hw[1] + ' кг. ') : '') : T('Модель на фото: зріст ~180 см, вага 70–80 кг. ', 'Модель на фото: рост ~180 см, вес 70–80 кг. ')) + '<a href="' + TG + '" target="_blank" rel="noopener">' + T('Допомогти з розміром', 'Помочь с размером') + '</a>';
+    /* 28.12 решение 2517: текст о модели — всегда последним, под кнопкой Telegram; размеры и «Купить» не сдвигает */
+    tg.parentNode.insertBefore(n, tg.nextSibling);
+   }
    var list = m.querySelector('.modification__list'); if (!list || list.querySelector('.cs-sz-off') || list.__csOff) return;
    var btns = [].slice.call(list.querySelectorAll('.modification__button'));
    var have = btns.map(function(b){ return b.textContent.trim().toUpperCase(); });
@@ -1125,12 +1134,6 @@ try{
     var next = null;
     for (var k = 0; k < btns.length; k++) { if (SZ.indexOf(have[k]) > i) { next = btns[k]; break; } }
     list.insertBefore(s, next); list.insertBefore(D.createTextNode(' '), s); list.insertBefore(D.createTextNode(' '), s.nextSibling);
-   }
-   if (!m.querySelector('.cs-model')) {
-    var n = D.createElement('div'); n.className = 'cs-model';
-    var hw = csHW(); /* 23.12 Решение 2347: рост и вес — свои у каждой модели; [0,0] — без роста и веса */
-    n.innerHTML = (hw ? (hw[0] ? T('Модель на фото: зріст ' + hw[0] + ' см, вага ' + hw[1] + ' кг. ', 'Модель на фото: рост ' + hw[0] + ' см, вес ' + hw[1] + ' кг. ') : '') : T('Модель на фото: зріст ~180 см, вага 70–80 кг. ', 'Модель на фото: рост ~180 см, вес 70–80 кг. ')) + '<a href="' + TG + '" target="_blank" rel="noopener">' + T('Допомогти з розміром', 'Помочь с размером') + '</a>';
-    (m.querySelector('.modification__body') || m).appendChild(n);
    }
   });
  }
