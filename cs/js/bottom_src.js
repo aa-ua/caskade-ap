@@ -452,6 +452,7 @@ try{
  var SZ = ['XXS','XS','S','M','L','XL','XXL','2XL','3XL','4XL','5XL','6XL'];
  function szo(a, b){ var x = SZ.indexOf(a), y = SZ.indexOf(b); return x > -1 && y > -1 ? x - y : (parseFloat(a) || 0) - (parseFloat(b) || 0); }
  function sizesRow(li, a, d){
+  if (!W.__csN && (li.__szw = (li.__szw || 0) + 1) < 40) { setTimeout(function(){ sizesRow(li, a, d); }, 150); return; } /* 28.12: перший візит — чекаємо карту наявності, інакше розмірів не видно */
   var c = li.querySelector('.catalog-card__content'); if (!c || c.querySelector('.cs2-szl')) return;
   var k = a.__csO || (a.getAttribute('href') || '').replace(/^https?:\/\/[^\/]+/, '').split(/[?#]/)[0].replace(/^\/ru\//, '/'), n = (W.__csN || {})[k], pr = li.querySelector('.catalog-card__presence'), ord = pr && /замовлен|заказ/i.test(pr.textContent), sz = d.s.filter(function(s){ return s !== 'One size'; }).sort(szo);
   var all = sz.length > 2 ? sz[0] + '–' + sz[sz.length - 1] : sz.join(' '), have = !ord && typeof n === 'string' ? n.split(' ').filter(function(x){ return x && x !== 'One'; }).sort(szo) : [];
@@ -1554,7 +1555,7 @@ function get(u){return fetch(u,{credentials:'same-origin'}).then(function(r){ret
  return new DOMParser().parseFromString(t,'text/html');});}
 function own(j){return ((j&&j.response&&j.response.html)||[]).filter(function(x){return !/^associated/.test(x.name);}).map(function(x){return x.content;}).join(' ');}
 var LQ=0,LW=[];function lim(fn){return new Promise(function(res){function go(){LQ++;fn().then(function(v){LQ--;res(v);var n=LW.shift();if(n)n();},function(){LQ--;res(null);var n=LW.shift();if(n)n();});}if(LQ<3)go();else LW.push(go);});}
-function data(u){var key='cs_qs2_'+u;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.d);}catch(e){}
+function data(u){var key='cs_qs3_'+u;try{var c=JSON.parse(localStorage.getItem(key)||'null');if(c&&Date.now()-c.t<1800000)return Promise.resolve(c.d);}catch(e){}
  return get(u).then(function(d){var cur=d.querySelector('.j-buy-button-add[id^="j-buy-button-widget-"]');if(!cur||(cur.getAttribute('data-cartproducttype')||'product')!=='product')return null;
   var curId=cur.id.slice(20);var ps=st(tx(d.querySelector('.product-header__availability,.presence-status')));
   var f=d.querySelector('form[data-action*="load-modification"]');var m=null;
@@ -1565,7 +1566,7 @@ function data(u){var key='cs_qs2_'+u;try{var c=JSON.parse(localStorage.getItem(k
   var base={};[].forEach.call(f.querySelectorAll('input[type=hidden][name^="param["]'),function(i){base[i.name]=i.value;});
   var A=window.__csA,ce=d.querySelector('.product-header__code'),L=A&&ce?A[tx(ce).replace(/^[^:]*:\s*/,'')]:undefined,li=typeof L==='string'?L.split(' '):null;
   return {act:act,pn:pn,base:base,sz:btns.map(function(b){var on=b.classList.contains('modification__button--active')||b.classList.contains('is-active'),l=tx(b);return {l:l,v:b.getAttribute('data-value'),s:on?ps:li?(li.indexOf(l.replace(',','.'))>-1?'in':'ord'):L===0?'ord':'',id:on?curId:''};}).filter(function(x){return x.s!==''||!x.id;})};
- }).then(function(r){if(r)try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}));}catch(e){}return r;});}
+ }).then(function(r){if(r&&window.__csA)try{localStorage.setItem(key,JSON.stringify({t:Date.now(),d:r}));}catch(e){}return r;});}
 /* 27.12.2026 (Артем 23:18): номер размера — одним запросом при нажатии «Додати»; отказ сайта — ждём и повторяем */
 function idOf(r,x,n){if(x.id)return Promise.resolve(x.id);var bd=new URLSearchParams();Object.keys(r.base).forEach(function(k){bd.append(k,k==='param['+r.pn+']'?x.v:r.base[k]);});
  return fetch(r.act.replace(/\/$/,'')+'/'+r.pn+'/',{method:'POST',body:bd,credentials:'same-origin',headers:{'X-Requested-With':'XMLHttpRequest'}}).then(function(q){if(q.status===429&&n<8)return new Promise(function(z){setTimeout(z,2500+2500*n);}).then(function(){return idOf(r,x,n+1);});return q.json().then(function(j){x.id=(own(j).match(/j-buy-button-widget-(\d+)/)||[])[1]||'';return x.id;});});}
@@ -2069,7 +2070,9 @@ if(D.readyState==='complete')idle();else W.addEventListener('load',idle)}catch(e
 (function(){try{var D=document,ru=/^ru/.test(D.documentElement.lang||'');function T(u,r){return ru?r:u}
 var U='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('Caskade Store, Сонячна набережна 2, Дніпро');
 var M={12:['грудень','декабрь'],11:['листопад','ноябрь'],8:['серпень','август'],7:['липень','июль']};
-var A=[['Александр Михненко',12,'Замовлення отримав , дякую,якість хороша ,буду у Вас одягатися.'],
+var A=[['Егор Лазарев',12,'Отличное и комфортное место'],
+['Ваня Солоха',12,'Дуже круто☺️'],
+['Александр Михненко',12,'Замовлення отримав , дякую,якість хороша ,буду у Вас одягатися.'],
 ['Екатерина Черновол',11,'Замовляли куртку для дитини! Якість супер, товар відповідає опису, дуже приємні консультанти! Гарних Вам клієнтів і побільше!'],
 ['Даніл Волошин',11,'Чудовий сервіс, ніхто не пристає як зазвичай буває, приємна атмосфера та класні речі'],
 ['Dima Kaban',11,'Помогли подобрать размер, очень оперативно. Качество отличное Очень рад'],
@@ -2091,15 +2094,22 @@ var c=0,t=setInterval(function(){put();if(++c>40)clearInterval(t)},300);put()}ca
 
 /* 27.12.2026 (Артем 22:20, рішення 2501; 22:07, 2483): кольори однієї моделі — маленькі фото над розмірами. Натиснули — фото й слово міняються одразу, сторінка іншого кольору відкривається на тому ж місці. Нова модель = новий рядок у G: артикул, адреса, колір укр/рос, фото */
 (function(){try{var D=document,W=window,RU=/^\/ru(\/|$)/.test(location.pathname);
-var G=[[['1538O','/overshot-stone-island-/1768/','Сірий','Серый','19/480x480l85nn0/overshot-stone-island-84143095733074'],['1544U','/overshot-stone-island-/2719/','Хакі','Хаки','17/480x480l85nn0/overshot-stone-island-2716-38903179292624']]];
+var G=[[['1538O','/overshot-stone-island-/1768/','Сірий','Серый','19/480x480l85nn0/overshot-stone-island-84143095733074'],['1544U','/overshot-stone-island-/2719/','Хакі','Хаки','17/480x480l85nn0/overshot-stone-island-2716-38903179292624']],
+/* 28.12: п'ять моделей після «Всё отлично» (2501); пари звірені по фото */
+[['9361F2','/zhyletka-c.p.company/6859/','Чорний','Чёрный','10/480x480l85nn0/75433189167935'],['9365I2','/zhyletka-c.p.company/6866/','Графітовий','Графитовый','17/480x480l85nn0/41377561308406'],['9367P2','/zhyletka-c.p.company/6873/','Хакі','Хаки','24/480x480l85nn0/52036724143286'],['9372J2','/zhyletka-c.p.company/6880/','Сірий','Серый','31/480x480l85nn0/50867526853785']],
+[['1422D','/kurtka-c.p.-company-/2114/','Чорний','Чёрный','15/480x480l85nn0/11330231314402'],['1417V','/kurtka-c.p.-company-/2034/','Сірий','Серый','35/480x480l85nn0/63561643677016'],['1419Y','/kurtka-c.p.-company-/2792/','Блакитний','Голубой','43/480x480l85nn0/kurtka-c.p.-company-2792-66971627714336'],['1420V','/kurtka-c.p.-company-/2778/','Синій','Синий','29/480x480l85nn0/86097590958267'],['1421A','/kurtka-c.p.-company-/2797/','Хакі','Хаки','48/480x480l85nn0/94384629584963']],
+[['1790A','/futbolka-stone-island/926/','Чорний','Чёрный','27/427x640l85nn0/69123747282504'],['1787W','/futbolka-polo-c.p.company/914/','Білий','Белый','15/427x640l85nn0/futbolka-stone-island-97854372257966'],['1791Q','/futbolka-stone-island/7010/','Антрацитовий','Антрацитовый','11/480x480l85nn0/futbolka-stone-island-94581775402212'],['1789A','/futbolka-stone-island/922/','Графітовий','Графитовый','23/427x640l85nn0/futbolka-stone-island-42600511299149'],['1893A','/futbolka-stone-island/1740/','Хакі','Хаки','41/427x640l85nn0/futbolka-stone-island-61404454902858'],['7667V1','/futbolka-stone-island/6214/','Ментоловий','Ментоловый','15/427x640l85nn0/68328514670552'],['1788A','/futbolka-stone-island/918/','Блакитний','Голубой','19/427x640l85nn0/futbolka-stone-island-74561525303741'],['1869P','/futbolka-stone-island/2623/','Рожевий','Розовый','24/480x480l85nn0/futbolka-stone-island-55405478086928']],
+[['9456U1','/vitrivka-stone-island/7688/','Сірий','Серый','39/480x480l85nn0/vtrvka-stone-island-34213085699509'],['9449Z1','/vitrivka-stone-island/7695/','Хакі','Хаки','46/480x480l85nn0/vtrvka-stone-island-35150857655920']],
+[['11785T2','/shtany-sportyvni-jordan-siri/','Сірий','Серый','1/480x480l85nn0/35387582702142'],['11791V2','/shtany-sportyvni-jordan-chorni/','Чорний','Чёрный','8/480x480l85nn0/70979389100505']]];
 function art(){var e=D.querySelector('.product-header__code')||[].filter.call(D.querySelectorAll('.product-meta__item'),function(x){return /Артикул/.test(x.textContent)})[0];return e?e.textContent.replace(/^[^:]*:\s*/,'').trim():''}
+if(/жіноч|женск/i.test((D.querySelector('.breadcrumbs')||{textContent:''}).textContent))return;/* жіноча копія: ті самі артикули */
 var a=art(),g=a&&G.filter(function(m){return m.some(function(c){return c[0]===a})})[0];if(!g)return;
-function img(p,big){return '/content/images/'+(big?p.replace('480x480l85nn0','1000x1000l95nn0'):p)+'.webp'}
-function row(){var w=D.createElement('span');w.className='cs-cv';g.forEach(function(c){var x=D.createElement('a'),i=new Image(56,56),n=RU?c[3]:c[2],o=(W.__csN||{})[c[1]]===0;x.href=(RU?'/ru':'')+c[1];x.title=n+(o?(RU?' · под заказ':' · під замовлення'):'');x.setAttribute('aria-label',x.title);x.className=(c[0]===a?'on':'')+(o?' ord':'');i.alt='';i.decoding='async';i.src=img(c[4]);x.appendChild(i);
+function img(p,big){return '/content/images/'+(big?p.replace('480x480l85nn0','1000x1000l95nn0').replace('427x640l85nn0','1000x1500l95mc0'):p)+'.webp'}
+function row(){var w=D.createElement('span');w.className='cs-cv';g.forEach(function(c){var x=D.createElement('a'),i=new Image(56,56),n=RU?c[3]:c[2],y=(W.__csN||{})[c[1]],o=(y===undefined?(W.__csA||{})[c[0]]:y)===0;x.href=(RU?'/ru':'')+c[1];x.title=n+(o?(RU?' · под заказ':' · під замовлення'):'');x.setAttribute('aria-label',x.title);x.className=(c[0]===a?'on':'')+(o?' ord':'');i.alt='';i.decoding='async';if(/427x640/.test(c[4]))i.style.cssText='object-fit:cover;object-position:50% 38%';i.src=img(c[4]);x.appendChild(i);
  if(c[0]===a){x.setAttribute('aria-current','true');x.onclick=function(e){e.preventDefault()}}else{var warm=function(){if(x.__w)return;x.__w=1;var l=D.createElement('link');l.rel='prefetch';l.href=x.href;D.head.appendChild(l);new Image().src=img(c[4],1)};x.addEventListener('pointerenter',warm);x.addEventListener('touchstart',warm,{passive:true});
  x.addEventListener('click',function(e){if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();[].forEach.call(w.children,function(y){y.classList.toggle('on',y===x)});var nm=w.parentNode.querySelector('.cs-cname')||w.parentNode.querySelector('span:not(.product-meta__label):not(.cs-cv)');if(nm)nm.textContent=n;
   var b=[].filter.call(D.querySelectorAll('.gallery__photo-img,.gallery img'),function(z){var r=z.getBoundingClientRect();return r.width>200&&r.right>0&&r.left<innerWidth})[0];if(b){b.removeAttribute('srcset');b.src=img(c[4],1)}
   try{sessionStorage.setItem('cs_cv',JSON.stringify({y:Math.round(pageYOffset),t:Date.now()}))}catch(z){}location.replace(x.href)})}
- w.appendChild(x)});return w}
-function put(){var h=D.querySelector('.product__block--modifications')?D.querySelector('.cs-col'):null;if(!h){var it=D.querySelector('.modification__item--color');h=it&&it.parentNode}if(!h||h.querySelector('.cs-cv'))return;h.classList.add('cs-hascv');h.appendChild(row())}
+ w.appendChild(x)});if(g.length>4&&innerWidth<768)w.style.cssText='flex:1 0 100%;margin:10px 0 0';return w}
+function put(){var h=D.querySelector('.product__block--modifications')?D.querySelector('.cs-col'):null;if(!h){var it=D.querySelector('.modification__item--color');h=it&&it.parentNode}if(!h||h.querySelector('.cs-cv'))return;h.classList.add('cs-hascv');if(g.length>4)h.style.flexWrap='wrap';h.appendChild(row())}
 put();var q=0;new MutationObserver(function(){if(!q)q=setTimeout(function(){q=0;put()},60)}).observe(D.querySelector('.product')||D.body,{childList:true,subtree:true})}catch(e){}})();
