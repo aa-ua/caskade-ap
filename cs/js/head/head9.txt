@@ -198,7 +198,7 @@ W.__csPct=function(o,n){var r=Math.round((1-n/o)*100),a=[r,r+1,r-1],i;for(i=0;i<
 var A=D.getElementsByClassName('product-sticker__item--discount'),B=D.getElementsByClassName('productSticker-item __discount');
 function num(e){return e?parseInt(e.textContent.replace(/\D/g,''),10)||0:0;}
 function one(e){if(e.__csP)return;var c=e.closest('.catalog-card,.catalogCard')||D.querySelector('.product-card__price-box,.product-price__box');if(!c)return;
-var o=num(c.querySelector('.catalog-card__price--old,.catalogCard-oldPrice,.product-card__old-price,.product-price__old-price')),n=num(c.querySelector('.catalog-card__price:not(.catalog-card__price--old),.catalogCard-price,.product-card__price--new,.product-price__item--new'));if(!(o>n&&n>0))return;
+var o=num(c.querySelector('.catalog-card__old-price,.catalog-card__price--old,.catalogCard-oldPrice,.product-card__old-price,.product-price__old-price')),n=num(c.querySelector('.catalog-card__price:not(.catalog-card__price--old),.catalogCard-price,.product-card__price--new,.product-price__item--new'));if(!(o>n&&n>0))return;
 e.__csP=1;var t=e.querySelector('.product-sticker__content,.productSticker-content');if(!t)return;var m=t.textContent.match(/(\d+)\s*%/);if(!m)return;var p=W.__csPct(o,n);if(p!==+m[1]&&Math.abs(p-m[1])<2)t.textContent='\u2212'+p+'%';}
 function run(){var i;for(i=0;i<A.length;i++)one(A[i]);for(i=0;i<B.length;i++)one(B[i]);}
 if(W.MutationObserver)new MutationObserver(run).observe(D.documentElement,{childList:true,subtree:true});D.addEventListener('DOMContentLoaded',run);})();</script>
