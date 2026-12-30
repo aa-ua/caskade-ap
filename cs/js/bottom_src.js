@@ -1483,7 +1483,7 @@ function paint(){try{sync();}catch(e){}var b=block();if(!b){D.documentElement.cl
  b.m.classList.toggle('cs-allord',!!tx0&&od===btns.length);if(tx0&&!cp){cp=D.createElement('div');cp.className='cs-sz-cap';(b.m.querySelector('.modification__body')||b.m).appendChild(cp);}if(cp)set(cp,tx0);}catch(e){}
  if(any&&!b.m.querySelector('.cs-sz-legend')){var l=D.createElement('div');l.className='cs-sz-legend';l.innerHTML='<span><i></i>'+T('в наявності','в наличии')+'</span><span><i></i>'+T('під замовлення · 3–20 днів','под заказ · 3–20 дней')+'</span>';(b.m.querySelector('.modification__body')||b.m).appendChild(l);}auto(b);}
 /* 16.11: нажатие на размер — сразу подсветка; пока сайт не догрузился — нажатие запоминается и срабатывает само */
-var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}';(D.head||D.documentElement).appendChild(css);
+var css=D.createElement('style');css.textContent='.modification__button.cs-sz-tap{box-shadow:inset 0 0 0 2px #151515!important;opacity:.75}html.mm-opened body{height:auto!important;overflow:visible!important}html.mm-opened{overflow:hidden!important}';(D.head||D.documentElement).appendChild(css);
 D.addEventListener('click',function(e){var a=e.target&&e.target.closest&&e.target.closest('.modification__button');if(!a||a.classList.contains('cs-sz-off'))return;
  if(a.classList.contains('modification__button--active')||a.classList.contains('is-active'))return;
  [].forEach.call(D.querySelectorAll('.cs-sz-tap'),function(x){x.classList.remove('cs-sz-tap');});a.classList.add('cs-sz-tap');
