@@ -673,7 +673,7 @@ try{
   $$('.cart__box', box).forEach(function(b){ if (/накопичувал|накопительн/i.test(b.textContent)) b.classList.add('cs2-loyal'); });
   var items = $$('.j-cart-product', box); if (!items.length) return;
   var n = 0, sale = 0, titles = [], pr = []; function isSale(x){ return [].some.call(x.querySelectorAll('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s'), function(e){ return /\d/.test(e.textContent) && e.offsetParent !== null; }); }
-  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ if (isSale(it)) sale++; else { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
+  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && !e.closest('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s') && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ /* 31.12.2026 (CRM 77, рішення 2570): з 1 січня речі зі знижкою теж рахуються */ if (isSale(it)) sale++; if (!isSale(it) || promo27()) { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
   var pg = box.querySelector('.cs2-prog');
   /* 27.12.2026 (Артем 21:13, решение 2493): подарок — аксессуар дешевле каждой из двух вещей; 29–31.12 акции нет */
   if (promoOff()) { if (pg) pg.remove(); crossSell(box.closest('.cart__container') || box, titles); return; }
@@ -685,7 +685,7 @@ try{
   var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('оберіть у менеджера подарунок', 'выберите у менеджера подарок') + (lim ? T(', дешевший за ', ' дешевле ') + String(lim).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' грн' : '') + ': ' + GL
                     : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте аксесуар у подарунок: ', 'и получите аксессуар в подарок: ') + GL) + note;
   var lo = pr[0] || 0, big = pr.filter(function(x){ return x >= 200; }).length, sock = lim && lim < 200 ? sockMin(function(){ pg.__sig = ''; cart(); }) : 0;
-  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
+  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Акція діє і на товари зі знижкою', 'Акция действует и на товары со скидкой')) : '');
   var stp = Math.min(n, 2); if (promo27() && n > 1 && lo && !giftCount(lim) && !(sock && sock < lim)) stp = Math.min(big, 1);
   var w = Math.round(stp / 2 * 100);
   var sig = n + '|' + sale + '|' + lim + '|' + lo + '|' + big + '|' + sock + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + stp + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
