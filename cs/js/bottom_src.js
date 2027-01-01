@@ -677,7 +677,7 @@ try{
   var pg = box.querySelector('.cs2-prog');
   /* 27.12.2026 (Артем 21:13, решение 2493): подарок — аксессуар дешевле каждой из двух вещей; 29–31.12 акции нет */
   if (promoOff()) { if (pg) pg.remove(); crossSell(box.closest('.cart__container') || box, titles); return; }
-  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); at.parentNode.insertBefore(pg, at); }
+  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); if (!at) { /* 01.01.2027 (рішення 2578): комп'ютер — рядок у таблиці кошика над підсумком */ var tf = box.querySelector('.cart-foot'); if (!tf) return; var tb = D.createElement('tbody'); tb.className = 'cs2-progrow'; tb.innerHTML = '<tr><td colspan="4" style="padding:14px 20px"></td></tr>'; tf.parentNode.insertBefore(tb, tf); tb.querySelector('td').appendChild(pg); } else at.parentNode.insertBefore(pg, at); }
   pr.sort(function(a, b){ return b - a; }); var lim = pr.length > 1 ? pr[1] : 0;
   var sm = function(t){ return '<div class="cs2-prog__note" style="font-size:12px;opacity:.75;margin-top:4px">' + t + '</div>'; };
   var GL = T('парфум, чохол на iPhone, шкарпетки, термопатч або бежевий патч', 'парфюм, чехол на iPhone, носки, термопатч или бежевый патч');
@@ -689,7 +689,7 @@ try{
   var stp = Math.min(n, 2); if (promo27() && n > 1 && lo && !giftCount(lim) && !(sock && sock < lim)) stp = Math.min(big, 1);
   var w = Math.round(stp / 2 * 100);
   var sig = n + '|' + sale + '|' + lim + '|' + lo + '|' + big + '|' + sock + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + stp + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
-  crossSell(box.closest('.cart__container') || box, titles);
+  if (box.querySelector('.cart__content, .cart__summary')) crossSell(box.closest('.cart__container') || box, titles); /* на комп'ютері вже є «Рекомендуємо придбати» */
  }
 
  /* ===== 5. Меню ===== */
