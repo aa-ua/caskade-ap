@@ -673,11 +673,11 @@ try{
   $$('.cart__box', box).forEach(function(b){ if (/накопичувал|накопительн/i.test(b.textContent)) b.classList.add('cs2-loyal'); });
   var items = $$('.j-cart-product', box); if (!items.length) return;
   var n = 0, sale = 0, titles = [], pr = []; function isSale(x){ return [].some.call(x.querySelectorAll('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s'), function(e){ return /\d/.test(e.textContent) && e.offsetParent !== null; }); }
-  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ if (isSale(it)) sale++; else { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
+  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && !e.closest('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s') && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ /* 31.12.2026 (CRM 77, рішення 2570): з 1 січня речі зі знижкою теж рахуються */ if (isSale(it)) sale++; if (!isSale(it) || promo27()) { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
   var pg = box.querySelector('.cs2-prog');
   /* 27.12.2026 (Артем 21:13, решение 2493): подарок — аксессуар дешевле каждой из двух вещей; 29–31.12 акции нет */
   if (promoOff()) { if (pg) pg.remove(); crossSell(box.closest('.cart__container') || box, titles); return; }
-  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); at.parentNode.insertBefore(pg, at); }
+  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); if (!at) { /* 01.01.2027 (рішення 2578): комп'ютер — рядок у таблиці кошика над підсумком */ var tf = box.querySelector('.cart-foot'); if (!tf) return; var tb = D.createElement('tbody'); tb.className = 'cs2-progrow'; tb.innerHTML = '<tr><td colspan="4" style="padding:14px 20px"></td></tr>'; tf.parentNode.insertBefore(tb, tf); tb.querySelector('td').appendChild(pg); } else at.parentNode.insertBefore(pg, at); }
   pr.sort(function(a, b){ return b - a; }); var lim = pr.length > 1 ? pr[1] : 0;
   var sm = function(t){ return '<div class="cs2-prog__note" style="font-size:12px;opacity:.75;margin-top:4px">' + t + '</div>'; };
   var GL = T('парфум, чохол на iPhone, шкарпетки, термопатч або бежевий патч', 'парфюм, чехол на iPhone, носки, термопатч или бежевый патч');
@@ -685,11 +685,11 @@ try{
   var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('оберіть у менеджера подарунок', 'выберите у менеджера подарок') + (lim ? T(', дешевший за ', ' дешевле ') + String(lim).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' грн' : '') + ': ' + GL
                     : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте аксесуар у подарунок: ', 'и получите аксессуар в подарок: ') + GL) + note;
   var lo = pr[0] || 0, big = pr.filter(function(x){ return x >= 200; }).length, sock = lim && lim < 200 ? sockMin(function(){ pg.__sig = ''; cart(); }) : 0;
-  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
+  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Акція діє і на товари зі знижкою', 'Акция действует и на товары со скидкой')) : '');
   var stp = Math.min(n, 2); if (promo27() && n > 1 && lo && !giftCount(lim) && !(sock && sock < lim)) stp = Math.min(big, 1);
   var w = Math.round(stp / 2 * 100);
   var sig = n + '|' + sale + '|' + lim + '|' + lo + '|' + big + '|' + sock + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + stp + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
-  crossSell(box.closest('.cart__container') || box, titles);
+  if (box.querySelector('.cart__content, .cart__summary')) crossSell(box.closest('.cart__container') || box, titles); /* на комп'ютері вже є «Рекомендуємо придбати» */
  }
 
  /* ===== 5. Меню ===== */
@@ -1413,7 +1413,7 @@ function add(){var pc=D.querySelector('.pagination-container');var grid=D.queryS
    [].forEach.call(g2.querySelectorAll(':scope > .catalog-grid__item'),function(it){grid.appendChild(D.importNode(it,true));});
    var pc2=d.querySelector('.pagination-container');if(pc2){pc.innerHTML=pc2.innerHTML;}else{pc.innerHTML='';}
    add();}).catch(function(){location.href=a.href;});});}
-window.__csMoreAdd=add;if(D.readyState!=='loading')add();else D.addEventListener('DOMContentLoaded',add);})();
+if(D.readyState!=='loading')add();else D.addEventListener('DOMContentLoaded',add);})();
 }catch(e){window.console&&console.warn('cs-bottom 18',e)}
 
 /* ===== 19. __csMenu18 18.10 ===== */
@@ -2245,62 +2245,3 @@ try{
  run();new MutationObserver(run).observe(D.documentElement,{childList:true,subtree:true});
 })();
 }catch(e){window.console&&console.warn('cs-bottom allbr',e)}
-
-/* ===== __csOnly222 («Главный · 222» / 2426 п. 1, «Да» 28.12): фільтр «Тільки в наявності», ПК і телефон ===== */
-try{
-(function(){
- if(window.__csOnly)return;window.__csOnly=1;
- var D=document,W=window,H=D.documentElement,ru=(H.lang||'').indexOf('ru')===0;
- function T(u,r){return ru?r:u;}
- function norm(p){return p.replace(/^\/ru\//,'/');}
- function base(){return norm(location.pathname).replace(/filter\/.*$/,'');}
- var KEY='cs_only',on=false,tries=0,stamp='';
- try{on=sessionStorage.getItem(KEY)===base();}catch(e){}
- function grid(){return D.querySelector('.catalog-grid')||D.querySelector('.goods__list,.j-catalog-list')||(D.querySelector('li.goods__item.j-catalog-card')||{}).parentNode;}
- function items(){return [].slice.call(D.querySelectorAll('.catalog-grid > .catalog-grid__item, main li.goods__item.j-catalog-card')).filter(function(x){return !x.closest('.cs-pv,.viewed,.recent,[class*=slider],[class*=carousel]')&&!x.querySelector('.__brand');});}
- function panel(){return D.querySelector('section.filter')||D.querySelector('.filter-panel .filter');}
- function sizes(){var o=[];[].forEach.call(D.querySelectorAll('section.filter .filter-section, .filter-panel .filter-group'),function(g){
-   if(!/^\s*(Розмір|Размер)/.test(g.textContent))return;
-   [].forEach.call(g.querySelectorAll('.filter-check.__active, .filter-item.is-active'),function(a){var t=((a.querySelector('.filter-title,.filter-item__text')||a).textContent||'').replace(/\s+/g,' ').trim(),q=a.querySelector('.filter-item__quantity,.filter-quantity');if(q)t=t.replace(q.textContent.trim(),'').trim();t=t.replace(/^(3[5-9]|4\d)\d{1,4}$/,'$1').replace(/^(\d?X{0,3}[SML]L?)\d+$/,'$1');if(t)o.push(t.toUpperCase());});});
-  return o;}
- function state(it,sz){var N=W.__csN;if(!N)return -1;var a=it.querySelector('.catalogCard-title a[href], a.catalog-card__image, a[href]');if(!a)return -1;
-  var p=norm(a.pathname),k=a.__csO||p,v=N[k];if(v===undefined)v=N[p];
-  var l=it.querySelector('.cs-nal,.catalog-card__presence'),s=l?l.textContent:'',L=/замовлен|заказ/i.test(s)?0:/наявн|наличи/i.test(s)&&!/Немає|Нет/i.test(s)?1:-1;
-  if(typeof v==='string'&&v&&sz.length){var h=v.toUpperCase().split(' ');return sz.some(function(x){return h.indexOf(x)>=0;})?1:0;}
-  if(v===0)return 0;if(v)return 1;return L;}
- function css(){if(D.getElementById('cs-only-css'))return;var y=D.createElement('style');y.id='cs-only-css';
-  y.textContent='.cs-only{display:flex;align-items:center;justify-content:space-between;width:100%;box-sizing:border-box;margin:0;padding:13px 0;border:0;border-bottom:1px solid #ececec;background:none;font:inherit;font-size:13px;font-weight:500;color:#111;text-align:left;cursor:pointer}.cs-only i{flex:0 0 40px;position:relative;height:22px;border-radius:11px;background:#cfcfcf;transition:background .18s}.cs-only i:after{content:"";position:absolute;left:2px;top:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .18s}.cs-only[aria-checked=true] i{background:#17924e}.cs-only[aria-checked=true] i:after{transform:translateX(18px)}.cs-only:focus-visible{outline:2px solid #111;outline-offset:2px}'
-  +'.cs-only-chip{display:inline-flex;align-items:center;gap:7px;margin:0;padding:6px 12px;border:0;border-radius:14px;background:#efefef;font:inherit;font-size:12px;line-height:16px;color:#111;cursor:pointer;white-space:nowrap}.cs-only-chip b{font-weight:400;font-size:15px;line-height:12px}.cs-only-line{padding:10px 16px 4px}'
-  +'html.cs-only-in .cs-only-0{display:none!important}html.cs-only-end .pagination-container,html.cs-only-end main .pager{display:none!important}'
-  +'.cs-only-no{padding:36px 16px;text-align:center;font-size:15px;line-height:1.5;color:#333}.cs-only-no button{display:inline-block;margin-top:14px;padding:11px 20px;border:1px solid #111;border-radius:2px;background:#fff;font:inherit;font-size:14px;color:#111;cursor:pointer}';
-  D.head.appendChild(y);}
- function set(v){on=v;tries=0;try{v?sessionStorage.setItem(KEY,base()):sessionStorage.removeItem(KEY);}catch(e){}paint();}
- function cls(c,v){if(H.classList.contains(c)!==v)H.classList.toggle(c,v);}
- function mark(){var f=panel(),g=items();if(!f||!g.length)return;css();
-  var b=f.querySelector('.cs-only');if(!b){b=D.createElement('button');b.type='button';b.className='cs-only';b.setAttribute('role','switch');b.innerHTML='<span>'+T('Тільки в наявності','Только в наличии')+'</span><i></i>';b.addEventListener('click',function(e){e.preventDefault();e.stopPropagation();set(!on);});
-   var s=f.querySelector('.filter-section,.filter-group');s.parentNode.insertBefore(b,s);}
-  if(b.getAttribute('aria-checked')!==String(on))b.setAttribute('aria-checked',String(on));}
- function chip(){var c=D.querySelector('.cs-only-chip');if(!on){if(c){var w=c.closest('.cs-only-line');(w||c).remove();}return;}
-  if(c)return;c=D.createElement('button');c.type='button';c.className='cs-only-chip';c.innerHTML=T('Тільки в наявності','Только в наличии')+' <b>×</b>';c.addEventListener('click',function(){set(false);});
-  var bar=D.querySelector('.cs-bh21-bar'),f=bar&&bar.querySelector('.cs-fbtn');
-  if(f){var q=bar.querySelector('.csd-chips');bar.insertBefore(c,(q||f).nextSibling);c.style.marginRight='auto';if(q)q.style.marginRight='10px';return;}
-  var g=grid();if(!g)return;var l=D.createElement('div');l.className='cs-only-line';l.appendChild(c);g.parentNode.insertBefore(l,g);}
- function pc(){ /* після вибору фільтра сайт перемальовує список: повертаємо кнопку «Показати ще» і обрані фільтри в рядок */
-  if(!H.classList.contains('csd'))return;if(W.__csMoreAdd&&!D.querySelector('.cs-more a'))W.__csMoreAdd();
-  var bar=D.querySelector('.cs-bh21-bar'),f=bar&&bar.querySelector('.cs-fbtn'),q=[].filter.call(D.querySelectorAll('.csd-chips'),function(x){return !bar||!bar.contains(x);})[0];
-  if(f&&q&&q.querySelector('a')){[].forEach.call(bar.querySelectorAll('.csd-chips'),function(x){x.remove();});bar.insertBefore(q,f.nextSibling);}
-  else if(f&&!/\/filter\/.*=/.test(location.pathname)&&bar.querySelector('.csd-chips'))bar.querySelector('.csd-chips').remove();}
- function paint(){pc();mark();var g=items();if(!g.length||!panel())return;
-  cls('cs-only-in',on);chip();
-  var no=D.querySelector('.cs-only-no');if(!on){cls('cs-only-end',false);if(no)no.remove();return;}
-  if(!W.__csN)return;
-  var st=location.pathname+location.search;if(st!==stamp){stamp=st;tries=0;}
-  var sz=sizes(),vis=0,tail=0;g.forEach(function(x){var s=state(x,sz);if(x.classList.contains('cs-only-0')!==(s===0))x.classList.toggle('cs-only-0',s===0);if(s===0)tail++;else{vis++;tail=0;}});
-  var end=tail>=8,m=D.querySelector('.cs-more a, .j-catalog-load-more-btn');cls('cs-only-end',end);
-  if(!end&&m&&vis<12&&tries<8&&!m.__busy){tries++;setTimeout(function(){if(on)m.click();},60);}
-  var z=vis===0&&(end||!m||tries>=8);if(z&&!no){no=D.createElement('div');no.className='cs-only-no';no.innerHTML='<div>'+T('Зараз у цьому розділі все під замовлення, 3–20 днів.','Сейчас в этом разделе всё под заказ, 3–20 дней.')+'</div><button type="button">'+T('Показати всі','Показать все')+'</button>';no.querySelector('button').addEventListener('click',function(){set(false);});var gr=grid();gr.parentNode.insertBefore(no,gr.nextSibling);}else if(!z&&no)no.remove();
-  var ok=D.querySelector('.filter-panel .btn--primary');if(ok){var x=T('Показати в наявності','Показать в наличии'),e=ok.querySelector('.btn__text')||ok;if(e.textContent.trim()!==x&&e.children.length===0)e.textContent=x;}}
- function start(){if(!items().length)return;paint();var q=0;new MutationObserver(function(){if(q)return;q=1;setTimeout(function(){q=0;paint();},120);}).observe(D.body,{childList:true,subtree:true});[400,1200,2600].forEach(function(t){setTimeout(paint,t);});}
- if(D.readyState==='loading')D.addEventListener('DOMContentLoaded',start);else start();
-})();
-}catch(e){window.console&&console.warn('cs-bottom only',e)}
