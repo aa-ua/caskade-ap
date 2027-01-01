@@ -673,11 +673,11 @@ try{
   $$('.cart__box', box).forEach(function(b){ if (/накопичувал|накопительн/i.test(b.textContent)) b.classList.add('cs2-loyal'); });
   var items = $$('.j-cart-product', box); if (!items.length) return;
   var n = 0, sale = 0, titles = [], pr = []; function isSale(x){ return [].some.call(x.querySelectorAll('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s'), function(e){ return /\d/.test(e.textContent) && e.offsetParent !== null; }); }
-  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && !e.closest('[class*="__old"],[class*="--old"],[class*="old-price"],[class*="price-old"],del,s') && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ /* 31.12.2026 (CRM 77, рішення 2570): з 1 січня речі зі знижкою теж рахуються */ if (isSale(it)) sale++; if (!isSale(it) || promo27()) { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
+  items.forEach(function(it){ var inp = it.querySelector('input'); var v = inp ? parseInt(inp.value, 10) : 1; v = v > 0 ? v : 1; var ce = $$('*', it).filter(function(e){ return !e.children.length && /^\s*\d[\d\s\u00a0]*грн\.?\s*$/.test(e.textContent); })[0], c = ce ? parseInt(ce.textContent.replace(/\D/g, ''), 10) || 0 : 0; /* цена за одну */ if (isSale(it)) sale++; else { n += v; for (var q = 0; q < Math.min(v, 2); q++) pr.push(c); } titles.push(((it.querySelector('.cart-item__link') || {}).textContent || '')); });
   var pg = box.querySelector('.cs2-prog');
   /* 27.12.2026 (Артем 21:13, решение 2493): подарок — аксессуар дешевле каждой из двух вещей; 29–31.12 акции нет */
   if (promoOff()) { if (pg) pg.remove(); crossSell(box.closest('.cart__container') || box, titles); return; }
-  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); if (!at) { /* 01.01.2027 (рішення 2578): комп'ютер — рядок у таблиці кошика над підсумком */ var tf = box.querySelector('.cart-foot'); if (!tf) return; var tb = D.createElement('tbody'); tb.className = 'cs2-progrow'; tb.innerHTML = '<tr><td colspan="4" style="padding:14px 20px"></td></tr>'; tf.parentNode.insertBefore(tb, tf); tb.querySelector('td').appendChild(pg); } else at.parentNode.insertBefore(pg, at); }
+  if (!pg) { pg = el('div', 'cs2-prog'); var at = box.querySelector('.cart__summary') || box.querySelector('.cart__content'); at.parentNode.insertBefore(pg, at); }
   pr.sort(function(a, b){ return b - a; }); var lim = pr.length > 1 ? pr[1] : 0;
   var sm = function(t){ return '<div class="cs2-prog__note" style="font-size:12px;opacity:.75;margin-top:4px">' + t + '</div>'; };
   var GL = T('парфум, чохол на iPhone, шкарпетки, термопатч або бежевий патч', 'парфюм, чехол на iPhone, носки, термопатч или бежевый патч');
@@ -685,11 +685,11 @@ try{
   var html = (n >= 2 ? '🎁 <b>' + T('Акція 1+1=3:', 'Акция 1+1=3:') + '</b> ' + T('оберіть у менеджера подарунок', 'выберите у менеджера подарок') + (lim ? T(', дешевший за ', ' дешевле ') + String(lim).replace(/(\d)(?=(\d{3})+$)/g, '$1 ') + ' грн' : '') + ': ' + GL
                     : '🎁 <b>' + T('Додайте ще 1 річ', 'Добавьте ещё 1 вещь') + '</b> — ' + T('і отримайте аксесуар у подарунок: ', 'и получите аксессуар в подарок: ') + GL) + note;
   var lo = pr[0] || 0, big = pr.filter(function(x){ return x >= 200; }).length, sock = lim && lim < 200 ? sockMin(function(){ pg.__sig = ''; cart(); }) : 0;
-  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Акція діє і на товари зі знижкою', 'Акция действует и на товары со скидкой')) : '');
+  if (promo27() && !(n && !lo)) html = gift27(n, lo, lim, big, sock) + (sale ? sm(T('Товари зі знижкою (SALE) в акції не беруть участі', 'Товары со скидкой (SALE) в акции не участвуют')) : '');
   var stp = Math.min(n, 2); if (promo27() && n > 1 && lo && !giftCount(lim) && !(sock && sock < lim)) stp = Math.min(big, 1);
   var w = Math.round(stp / 2 * 100);
   var sig = n + '|' + sale + '|' + lim + '|' + lo + '|' + big + '|' + sock + '|' + ru; if (pg.__sig !== sig) { pg.__sig = sig; pg.innerHTML = html + '<div class="cs2-prog__bar"><i style="width:' + w + '%"></i></div><div class="cs2-prog__meta"><span>' + stp + ' ' + T('з', 'из') + ' 2</span><span>' + T('подарунок', 'подарок') + ' 🎁</span></div>'; }
-  if (box.querySelector('.cart__content, .cart__summary')) crossSell(box.closest('.cart__container') || box, titles); /* на комп'ютері вже є «Рекомендуємо придбати» */
+  crossSell(box.closest('.cart__container') || box, titles);
  }
 
  /* ===== 5. Меню ===== */
@@ -2206,3 +2206,42 @@ function list(){[].forEach.call(D.querySelectorAll('.catalogCard-price,.products
 function run(){try{page();list()}catch(e){}H.classList.add('cs-obr-ok')}
 if(D.readyState!=='loading')run();else D.addEventListener('DOMContentLoaded',run);
 var q=0;new MutationObserver(function(){if(q)return;q=1;setTimeout(function(){q=0;list()},60)}).observe(D.body||H,{childList:true,subtree:true})})();}catch(e){window.console&&console.warn('cs-obr',e)}
+
+/* ===== __csAllBr (решение 2385, п. 2): под кнопками товара — «Усі куртки Nike ACG» ===== */
+try{
+(function(){
+ if(window.__csAllBr)return;window.__csAllBr=true;
+ var D=document,ru=(D.documentElement.lang||'').indexOf('ru')===0,P=ru?'/ru':'';
+ /* страницы «вид + бренд», где 1–2 вещи: ссылку не показываем */
+ var X='shapky:emporio-armani the-north-face arcteryx dickies burberry polo-ralph-lauren supreme prada lacoste calvin-klein loro-piana nike-acg on;kepky:the-north-face arcteryx nike loro-piana;rukavytsi:stone-island the-north-face nike;sharfy:stone-island carhartt burberry;riukzaky:stone-island c.p.-company carhartt;futbolky:chrome-hearts patagonia balenciaga;kofty:palm-angels amiri the-north-face off-white;shtany:palm-angels chrome-hearts carhartt manto the-north-face jordan nike calvin-klein;shorty:under-armour the-north-face nike hugo-boss tommy-hilfiger big-boy;kaptsi:new-balance jordan nike louis-vuitton dior;panamy:nike;zhyletky:stussy the-north-face moncler polo-ralph-lauren palace nike-acg;krosivky:asics jordan dior;remeni:stone-island coach the-north-face dickies calvin-klein;hamantsi:dickies goyard lacoste calvin-klein;okuliary:burberry;zip-khudi:nike off-white;svetry:stussy polo-ralph-lauren nike-acg;khudi:c.p.-company the-north-face;olimpiiky:palm-angels stone-island;sportyvni-shtany:palm-angels the-north-face jordan;neilonovi-shtany:manto;dzhynsy:chrome-hearts carhartt calvin-klein;sumky:karl-lagerfeld trapstar bape new-balance;maiky:c.p.-company;zymovi-shtany:nike;kofty-na-flisi:amiri the-north-face nike;sorochky:stone-island c.p.-company;balaklavy:stone-island supreme'.split(';');
+ var J=' the-north-face nike carhartt nike-acg c.p.-company stone-island ';
+ function mk(){
+  var b=D.querySelectorAll('.breadcrumbs a[href]'),a=b.length&&b[b.length-1];if(!a)return null;
+  var u=a.getAttribute('href').replace(/^https?:\/\/[^\/]+/,''),m=u.match(/^(?:\/ru)?\/([a-z0-9.\-]+)\/$/);if(!m||b.length<4)return null;
+  var s=m[1],n=a.textContent.replace(/\s+/g,' ').trim(),i,c,k;
+  var j=s.match(/^(?:(?:zymovi-|demisezonni-|dzhynsovi-)?kurtky|vitrivky|anoraky|overshoty)-(.+)$/);
+  if(j){if(J.indexOf(' '+j[1]+' ')<0)return null;
+   n=(ru?'куртки ':'куртки ')+n.replace(/^[^A-Za-z]+/,'');u=P+'/kurtky-'+j[1]+'/';}
+  else{
+   for(i=0;i<X.length;i++){c=X[i].split(':');k=' '+c[1]+' ';
+    if(s.indexOf(c[0]+'-')===0&&k.indexOf(' '+s.slice(c[0].length+1)+' ')>=0)return null;
+    if(s.slice(-c[0].length-1)==='-'+c[0]&&k.indexOf(' '+s.slice(0,-c[0].length-1)+' ')>=0)return null;}
+   if(!/[A-Za-z]/.test(n)||!/[А-Яа-яІіЇїЄєҐґ]/.test(n))return null;
+   m=n.match(/^([^А-Яа-яІіЇїЄєҐґ]+) ([А-Яа-яІіЇїЄєҐґ].*)$/);if(m)n=m[2]+' '+m[1];
+   n=n.charAt(0).toLowerCase()+n.slice(1);
+  }
+  return [u,(ru?'Все ':'Усі ')+n];
+ }
+ var R;
+ function run(){
+  if(D.querySelector('.cs-allbr'))return;
+  var t=D.querySelector('.cs-asktg');if(!t)return;
+  if(R===undefined)R=mk();if(!R)return;
+  if(!D.getElementById('cs-allbr-css')){var y=D.createElement('style');y.id='cs-allbr-css';
+   y.textContent='.cs-allbr{grid-column:1/-1;order:10;flex:0 0 100%;margin:10px 0 0!important;font-size:14px;line-height:1.35}.cs-allbr a{display:inline-block;padding:4px 0;color:#111!important;text-decoration:underline;text-underline-offset:3px}.cs-allbr a:hover{text-decoration:none}';D.head.appendChild(y);}
+  var e=D.createElement('div'),a=D.createElement('a');e.className='cs-allbr';a.href=R[0];a.textContent=R[1]+' ›';e.appendChild(a);
+  var q=D.querySelector('.cs-model');q=q&&q.parentNode===t.parentNode?q:t;q.parentNode.insertBefore(e,q.nextSibling);
+ }
+ run();new MutationObserver(run).observe(D.documentElement,{childList:true,subtree:true});
+})();
+}catch(e){window.console&&console.warn('cs-bottom allbr',e)}
